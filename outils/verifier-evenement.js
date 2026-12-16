@@ -84,7 +84,7 @@ if (!Array.isArray(data.items) || !data.items.length) errors.push('Aucun éléme
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   const BASE = 'http://127.0.0.1:' + server.address().port + '/';
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
+  const ctx = await browser.newContext({ viewport: { width: 1500, height: 1000 }, serviceWorkers: 'block' });
   const consoleErr = [];
   const ev = JSON.parse(JSON.stringify(data)); delete ev.retex; ev.id = 'everif'; ev.liveCode = 'VERIF1';
   await ctx.addInitScript(d => {

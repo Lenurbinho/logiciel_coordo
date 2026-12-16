@@ -14,7 +14,17 @@
    - le message envoyé depuis la régie apparaît.
 5. Simuler un retard (ne pas topper pendant plusieurs minutes) : vérifier l'alerte
    « contrainte fixe menacée » et les propositions de rattrapage.
-6. Couper le wifi d'un téléphone 30 secondes, le remettre : le poste doit se resynchroniser seul.
+6. Coupures réseau :
+   - Mettre un téléphone en mode avion 30 s : grand bandeau rouge « PAS DE RÉSEAU depuis… ».
+     Faire 2 tops pendant ce temps. Rétablir le réseau : le téléphone doit rattraper seul en
+     quelques secondes et le bandeau disparaître.
+   - Couper le wifi de la régie : bandeau « RÉGIE HORS LIGNE — N modifications en attente ».
+     Continuer à topper. Après ~40 s, les téléphones affichent « AUCUNE NOUVELLE DE LA RÉGIE ».
+     Rétablir : les tops faits hors ligne arrivent sur les téléphones.
+   - Régie toujours coupée : recharger la page (F5). Elle doit se rouvrir là où elle en était.
+     Faire un top, rétablir le réseau : rien n'est perdu.
+   - Fermer la page d'un téléphone, le passer en mode avion, rouvrir le lien : la page s'ouvre
+     avec le dernier état reçu (ne marche qu'après une première ouverture avec réseau).
 7. Annuler un top, supprimer une ligne, changer une durée : vérifier que les postes suivent.
 8. Verrouillage : vérifier « 🔒 Écriture verrouillée » en régie. Sur un 2e ordinateur, ouvrir
    `live.html?regie=1&code=XXXXXX` : il doit être en LECTURE SEULE (un TOP n'a aucun effet).

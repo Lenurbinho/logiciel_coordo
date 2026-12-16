@@ -732,6 +732,9 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------------- Démarrage ---------------- */
+/* Copie hors connexion (voir sw.js) : uniquement sur un site web, pas en double-cliquant le fichier */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 load();
 render();
 setStatus('Prêt');

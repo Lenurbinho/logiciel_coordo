@@ -1,8 +1,10 @@
 /* Test automatique du verrouillage de l'écriture à la régie, sur le simulateur Firebase
-   (jamais sur la vraie base). Usage (outils installés hors du projet, rien à ajouter au dépôt) :
+   (jamais sur la vraie base).
+   Usage : installer le simulateur HORS du projet, y copier outils/tests/firebase.json et
+   database.rules.json, puis lancer depuis ce dossier :
      mkdir -p /tmp/emu && cd /tmp/emu && npm i firebase-tools@13
-     cd <dépôt>/outils/tests && /tmp/emu/node_modules/.bin/firebase emulators:exec \
-       --project demo-coordo --only database,auth "node verrou-regie.js ../.. /tmp"
+     cp <dépôt>/outils/tests/firebase.json <dépôt>/database.rules.json .
+     npx firebase emulators:exec --project demo-coordo --only database,auth "node <dépôt>/outils/tests/verrou-regie.js <dépôt> /tmp"
    Scénario : régie officielle, poste, tentatives d'écriture pirates, 2e régie sans puis avec la clé. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');

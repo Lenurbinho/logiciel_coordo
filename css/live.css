@@ -198,3 +198,11 @@ table.jt tr.skipped td{opacity:.45;text-decoration:line-through}
 .lock-banner { background: #7f1d1d; color: #fff; border: 2px solid #f87171; border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; font-weight: 700; font-size: 1.05rem; }
 #rk-box input { width: 100%; margin: 6px 0; }
 #rk-box code { user-select: all; }
+
+/* Bandeau d'état du réseau (en haut, bien visible) */
+.netbar{display:none}
+.netbar.on{display:block;position:sticky;top:0;z-index:40;padding:12px 16px;font-weight:800;font-size:1.05rem;line-height:1.35;text-align:center;letter-spacing:.01em}
+.netbar.on.ko{background:#b91c1c;color:#fff;animation:netpulse 1.6s infinite}
+.netbar.on.warn{background:#d97706;color:#111}
+@keyframes netpulse{0%,100%{background:#b91c1c}50%{background:#7f1d1d}}
+.conn.warn{background:#d97706;color:#111}

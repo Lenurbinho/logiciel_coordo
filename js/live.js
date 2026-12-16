@@ -54,24 +54,45 @@ const Sync = {
   mode: 'local', offset: 0, connected: true, db: null, listeners: [], last: {},
   // Verrouillage : seule la régie qui détient la « clé régie » peut écrire (voir docs/firebase.md).
   // lock : 'ok' (écriture autorisée), 'readonly' (pas de clé / clé refusée), 'open' (auth anonyme
-  // pas activée dans Firebase : écriture non verrouillée), '' (poste / journal : lecture seule).
+  // pas activée dans Firebase : écriture non verrouillée), 'pending' (identification en attente
+  // du réseau), '' (poste / journal : lecture seule).
   lock: '', lockMsg: '',
+  // Robustesse réseau
+  wantFb: false,          // une configuration Firebase existe : on ne retombe jamais en mode local
+  everConnected: false, since: 0, lastNudge: 0,
+  pending: 0, pendingSince: 0, dirty: {},   // écritures en attente (régie)
+  hb: 0, gotData: false,                    // dernier signal de vie de la régie (heure serveur, ms)
   key() { return 'coordo.live.data.' + CODE; },
   async init() {
     const fc = fbConfig();
+    this.wantFb = !!fc;
     if (fc) {
+      this.mode = 'connecting'; showConn();
+      // Charger Firebase ; sans réseau au démarrage, on réessaie (jamais de bascule muette en local)
+      for (;;) {
+        try {
+          await loadOnce('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js');
+          await loadOnce('https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js');
+          if (ROLE === 'regie') await loadOnce('https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js');
+          break;
+        } catch (e) {
+          this.fbError = String(e.message || e); this.connected = false; this.since = this.since || Date.now(); showConn();
+          await new Promise(r => setTimeout(r, 4000));
+        }
+      }
       try {
-        await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js');
-        await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js');
         firebase.initializeApp(fc.cfg);
         this.db = firebase.database();
         // Tests automatiques uniquement : simulateur Firebase local (jamais défini en usage normal)
         if (window.COORDO_FIREBASE_EMU) this.db.useEmulator('127.0.0.1', window.COORDO_FIREBASE_EMU.db);
-        this.mode = 'firebase'; this.cfgFrom = fc.from;
+        this.mode = 'firebase'; this.cfgFrom = fc.from; this.fbError = '';
         this.db.ref('.info/serverTimeOffset').on('value', s => { this.offset = s.val() || 0; });
-        this.db.ref('.info/connected').on('value', s => { this.connected = !!s.val(); showConn(); });
+        this.db.ref('.info/connected').on('value', s => this.setConnected(!!s.val()));
+        this.watchNetwork();
         if (ROLE === 'regie') await this.claim();
-        this.db.ref('events/' + CODE).on('value', s => this.emit(s.val() || {}), e => { console.warn(e); this.fbError = String(e.message || e); });
+        this.db.ref('events/' + CODE + '/hb').on('value', s => { this.hb = s.val() || 0; });
+        this.db.ref('events/' + CODE).on('value', s => { this.gotData = true; this.emit(s.val() || {}); }, e => { console.warn(e); this.fbError = String(e.message || e); });
+        if (ROLE === 'regie') setInterval(() => this.heartbeat(), 10000);
         return;
       } catch (e) { console.error(e); this.fbError = String(e.message || e); }
     }
@@ -79,25 +100,72 @@ const Sync = {
     window.addEventListener('storage', e => { if (e.key === this.key()) this.emit(this.readLocal()); });
     setTimeout(() => this.emit(this.readLocal()), 0);
   },
+  setConnected(c) {
+    if (c) {
+      const out = this.everConnected && this.since ? Date.now() - this.since : 0;
+      this.connected = true; this.everConnected = true; this.since = 0;
+      if (out > 5000 && ROLE === 'regie') onReconnect(out);
+      if (ROLE === 'regie' && this.lock === 'pending') this.claim();
+    } else { this.connected = false; if (!this.since) this.since = Date.now(); }
+    showConn();
+  },
+  /* Réseau : détection immédiate des coupures annoncées par l'appareil, et reconnexion forcée
+     (sinon Firebase peut attendre jusqu'à 30 s entre deux tentatives). */
+  watchNetwork() {
+    window.addEventListener('offline', () => { this.connected = false; this.since = this.since || Date.now(); showConn(); });
+    window.addEventListener('online', () => this.nudge(true));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !this.connected) this.nudge(true); });
+    setInterval(() => { if (!this.connected && Date.now() - this.lastNudge > 5000) this.nudge(); }, 1000);
+  },
+  nudge(force) {
+    if (!this.db) return;
+    if (!force && Date.now() - this.lastNudge < 5000) return;
+    this.lastNudge = Date.now();
+    try { this.db.goOffline(); this.db.goOnline(); } catch (e) {}
+  },
+  heartbeat() {
+    if (this.mode !== 'firebase' || !this.connected || !(this.lock === 'ok' || this.lock === 'open')) return;
+    this.db.ref('events/' + CODE + '/hb').set(firebase.database.ServerValue.TIMESTAMP).catch(() => {});
+  },
+  waitConnected(ms) {
+    return new Promise(r => { if (this.connected && this.everConnected) return r(true); const t0 = Date.now();
+      const i = setInterval(() => { if (this.connected && this.everConnected) { clearInterval(i); r(true); } else if (Date.now() - t0 > ms) { clearInterval(i); r(false); } }, 100); });
+  },
   /* La régie s'identifie (compte anonyme Firebase) puis prouve qu'elle connaît la clé régie :
      secrets/<code> = clé (posée une seule fois, illisible) ; admins/<code>/<uid> = clé (acceptée
      seulement si elle est identique). Les règles Firebase n'autorisent ensuite l'écriture dans
-     events/<code> qu'aux appareils inscrits dans admins/<code>. */
+     events/<code> qu'aux appareils inscrits dans admins/<code>.
+     Sans réseau : l'identification attend le retour du réseau (lock « pending ») ; les tops faits
+     entre-temps sont gardés et envoyés dès qu'elle aboutit. */
   async claim() {
+    if (this.claiming) return; this.claiming = true;
+    try { await this.claimNow(); } finally { this.claiming = false; }
+    if (this.lock === 'ok' || this.lock === 'open') this.flushDirty();
+    showConn();
+  },
+  async claimNow() {
     const rk = regieKey();
-    try {
-      await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js');
-      if (window.COORDO_FIREBASE_EMU) firebase.auth().useEmulator('http://127.0.0.1:' + window.COORDO_FIREBASE_EMU.auth, { disableWarnings: true });
-      const cred = await firebase.auth().signInAnonymously();
-      this.uid = cred.user.uid;
-    } catch (e) {
+    if (window.COORDO_FIREBASE_EMU) firebase.auth().useEmulator('http://127.0.0.1:' + window.COORDO_FIREBASE_EMU.auth, { disableWarnings: true });
+    const auth = firebase.auth();
+    const user = await new Promise(r => { const u = auth.onAuthStateChanged(x => { u(); r(x); }); });
+    try { this.uid = user ? user.uid : (await auth.signInAnonymously()).user.uid; }
+    catch (e) {
+      if (e.code === 'auth/network-request-failed') { this.lock = 'pending'; this.lockMsg = 'Identification de la régie en attente du réseau.'; return; }
       // Connexion anonyme pas activée dans la console Firebase : on reste comme avant (non verrouillé)
       this.lock = 'open'; this.lockMsg = 'Connexion anonyme non activée dans Firebase (' + (e.code || e.message) + ').';
       return;
     }
     if (!rk) { this.lock = 'readonly'; this.lockMsg = 'Aucune clé régie sur cet appareil.'; return; }
+    const okKey = 'coordo.regieok.' + CODE;
+    if (localStorage.getItem(okKey) === this.uid + '|' + rk) {
+      // Déjà reconnue sur cet appareil : on peut topper tout de suite, même sans réseau
+      this.lock = 'ok'; this.lockMsg = '';
+      this.db.ref('admins/' + CODE + '/' + this.uid).set(rk).catch(() => {});
+      return;
+    }
+    if (!(await this.waitConnected(8000))) { this.lock = 'pending'; this.lockMsg = 'Identification de la régie en attente du réseau.'; return; }
     try { await this.db.ref('secrets/' + CODE).set(rk); } catch (e) { /* clé déjà posée : normal */ }
-    try { await this.db.ref('admins/' + CODE + '/' + this.uid).set(rk); this.lock = 'ok'; this.lockMsg = ''; }
+    try { await this.db.ref('admins/' + CODE + '/' + this.uid).set(rk); this.lock = 'ok'; this.lockMsg = ''; localStorage.setItem(okKey, this.uid + '|' + rk); }
     catch (e) {
       // Règles pas encore mises à jour (pas de chemin admins) : on regarde si l'écriture reste ouverte
       if (await this.writeOpen()) { this.lock = 'open'; this.lockMsg = 'Règles Firebase pas encore mises à jour.'; }
@@ -107,6 +175,10 @@ const Sync = {
   async writeOpen() {
     try { await this.db.ref('events/' + CODE + '/ping').set(Date.now()); await this.db.ref('events/' + CODE + '/ping').remove(); return true; } catch (e) { return false; }
   },
+  flushDirty() {
+    const d = this.dirty; this.dirty = {};
+    Object.keys(d).forEach(k => this.set(k, d[k]));
+  },
   readLocal() { try { return JSON.parse(localStorage.getItem(this.key()) || '{}'); } catch (e) { return {}; } },
   now() { return Date.now() + this.offset; },
   set(path, val) {
@@ -114,26 +186,77 @@ const Sync = {
       flash('Régie en lecture seule : colle la clé régie (Plan & synchronisation) pour prendre la main');
       return this.emit(this.last); // on annule la modification locale
     }
-    if (this.mode === 'firebase') return this.db.ref('events/' + CODE + '/' + path).set(clean(val))
-      .catch(e => { console.warn(e); flash('⚠ Écriture refusée par Firebase : ' + (e.code || e.message)); this.emit(this.last); });
+    // Firebase pas encore prêt ou régie pas encore identifiée : on garde, on enverra plus tard
+    if (this.wantFb && (this.mode !== 'firebase' || this.lock === 'pending' || (ROLE === 'regie' && !this.lock))) { this.dirty[path] = clean(val); showConn(); return; }
+    if (this.mode === 'firebase') {
+      if (!this.pending) this.pendingSince = Date.now();
+      this.pending++;
+      return this.db.ref('events/' + CODE + '/' + path).set(clean(val))
+        .catch(e => { console.warn(e); flash('⚠ Écriture refusée par Firebase : ' + (e.code || e.message)); this.emit(this.last); })
+        .finally(() => { this.pending = Math.max(0, this.pending - 1); if (!this.pending) this.pendingSince = 0; });
+    }
     const d = this.readLocal(); d[path] = val; localStorage.setItem(this.key(), JSON.stringify(d)); this.emit(d);
   },
+  waiting() { return this.pending + Object.keys(this.dirty).length; },
   on(cb) { this.listeners.push(cb); },
   emit(d) { this.last = d; this.listeners.forEach(cb => cb(d)); },
 };
 function clean(o) { return JSON.parse(JSON.stringify(o, (k, v) => (v === undefined ? null : v))); }
+const loadedScripts = {};
+function loadOnce(src) {
+  if (loadedScripts[src]) return Promise.resolve();
+  return loadScript(src).then(() => { loadedScripts[src] = true; }, e => { document.querySelectorAll('script[src="' + src + '"]').forEach(x => x.remove()); throw e; });
+}
 function loadScript(src) { return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('Chargement impossible : ' + src)); document.head.appendChild(s); }); }
+const fmtAge = ms => { const t = Math.max(0, Math.floor(ms / 1000)); return Math.floor(t / 60) + ':' + pad(t % 60); };
+const HB_STALE = 35000; // la régie envoie un signal toutes les 10 s : au-delà de 35 s sans signal, on prévient
+/* Petit voyant en bas à droite + grand bandeau en haut quand quelque chose ne va pas */
 function showConn() {
   const el = $('conn'); if (!el) return;
-  if (Sync.mode === 'local') { el.className = 'conn local'; el.textContent = 'MODE LOCAL (même navigateur uniquement)'; return; }
-  el.className = 'conn ' + (Sync.connected ? 'ok' : 'ko');
-  el.textContent = Sync.connected ? 'EN LIGNE' : 'CONNEXION PERDUE — reconnexion…';
+  let pill = '', cls = '', bar = '', barCls = '';
+  const now = Date.now();
+  if (Sync.mode === 'local' && !Sync.wantFb) { cls = 'local'; pill = 'MODE LOCAL (même navigateur uniquement)'; }
+  else if (Sync.mode !== 'firebase') {
+    cls = 'ko'; pill = 'CONNEXION EN COURS…';
+    bar = ROLE === 'regie' ? `⚠ RÉGIE HORS LIGNE${Sync.since ? ' depuis ' + fmtAge(now - Sync.since) : ''} — connexion au serveur en cours. Tu peux topper : tout sera envoyé au retour du réseau.`
+      : `⚠ PAS DE RÉSEAU${Sync.since ? ' depuis ' + fmtAge(now - Sync.since) : ''} — connexion en cours…`;
+    barCls = 'ko';
+  } else if (!Sync.connected) {
+    cls = 'ko'; pill = 'HORS LIGNE — reconnexion…'; barCls = 'ko';
+    const w = Sync.waiting();
+    bar = ROLE === 'regie'
+      ? `⚠ RÉGIE HORS LIGNE depuis ${fmtAge(now - (Sync.since || now))} — continue à topper : ${w ? w + ' modification(s) en attente, envoyée(s)' : 'tout sera envoyé'} dès le retour du réseau. Les postes ne voient pas tes derniers tops.`
+      : `⚠ PAS DE RÉSEAU depuis ${fmtAge(now - (Sync.since || now))} — affichage basé sur le dernier top reçu. Reconnexion automatique…`;
+  } else {
+    cls = 'ok'; pill = 'EN LIGNE';
+    if (ROLE === 'regie') {
+      if (Sync.lock === 'pending') { barCls = 'warn'; bar = '⏳ Identification de la régie en cours… Tes tops sont gardés et seront envoyés juste après.'; }
+      else if (Sync.pending && Sync.pendingSince && now - Sync.pendingSince > 6000) {
+        cls = 'ko'; pill = 'ENVOI BLOQUÉ'; barCls = 'ko';
+        bar = `⚠ ENVOI BLOQUÉ depuis ${fmtAge(now - Sync.pendingSince)} — ${Sync.pending} modification(s) pas encore reçues par le serveur (réseau faible ?). Continue : elles partiront dès que possible.`;
+      }
+    } else if (Sync.hb && PLAN) {
+      const age = Sync.now() - Sync.hb;
+      if (age > HB_STALE) {
+        cls = 'warn'; pill = 'RÉGIE MUETTE'; barCls = 'warn';
+        bar = `⚠ AUCUNE NOUVELLE DE LA RÉGIE depuis ${fmtAge(age)} — réseau de la régie (ou de cet appareil) coupé ? Les tops affichés ne sont peut-être plus à jour.`;
+      }
+    }
+  }
+  if (el.className !== 'conn ' + cls) el.className = 'conn ' + cls;
+  if (el.textContent !== pill) el.textContent = pill;
+  let nb = $('netbar');
+  if (!nb) { nb = document.createElement('div'); nb.id = 'netbar'; document.body.prepend(nb); }
+  const c = 'netbar' + (bar ? ' on ' + barCls : '');
+  if (nb.className !== c) nb.className = c;
+  if (nb.textContent !== bar) nb.textContent = bar;
 }
+setInterval(showConn, 500);
 
 /* ---------------- Données partagées ---------------- */
 let PLAN = null;           // { event, postes, rows, publishedAt }
 let LIVE = blankLive();    // { cur, curStart, adj, hist, log, msg }
-function blankLive() { return { cur: -1, curStart: 0, adj: {}, hist: [], log: {}, msg: null, journal: [], notes: {} }; }
+function blankLive() { return { rev: 0, cur: -1, curStart: 0, adj: {}, hist: [], log: {}, msg: null, journal: [], notes: {} }; }
 function normLive(l) { l = Object.assign(blankLive(), l || {}); l.adj = l.adj || {}; l.hist = l.hist || []; l.log = l.log || {}; l.journal = l.journal || []; l.notes = l.notes || {}; return l; }
 const plainLabel = r => r ? r.label + (r.of ? ' — ' + r.of : '') : '';
 /* Journal : chaque action de la régie est notée avec son heure (pour le RETEX) */
@@ -263,18 +386,39 @@ function regieInit() {
     </div>
     <div id="rowmenu" class="rowmenu hidden"></div>
   </div>`;
-  let first = true;
+  let first = true, offlineStart = false;
+  const bk = readBackup();
+  // Démarrage sans réseau : on reprend tout de suite la copie de secours de ce navigateur
+  setTimeout(() => {
+    if (!first || !Sync.wantFb || Sync.gotData) return;
+    const p = localPlan && (!bk || (localPlan.publishedAt || 0) >= (bk.planAt || 0)) ? localPlan : (bk && bk.plan);
+    if (!p) return;
+    PLAN = p; if (bk && bk.live && (bk.planAt || 0) === (PLAN.publishedAt || 0)) LIVE = normLive(bk.live);
+    offlineStart = true; regieRender(true); renderLinks();
+  }, 2500);
   Sync.on(d => {
     const remotePlan = d.plan || null;
     if (first) {
       first = false;
-      if (localPlan && (!remotePlan || (localPlan.publishedAt || 0) > (remotePlan.publishedAt || 0))) {
-        PLAN = localPlan; LIVE = normLive(d.live);
-        if (remotePlan) remapLive(remotePlan, localPlan);
-        Sync.set('plan', PLAN); Sync.set('live', LIVE);
-        return;
-      }
+      // 1. Quel conducteur ? Celui de l'éditeur s'il est plus récent que celui du serveur
+      let plan = remotePlan, pushPlan = false;
+      if (localPlan && (!remotePlan || (localPlan.publishedAt || 0) > (remotePlan.publishedAt || 0))) { plan = localPlan; pushPlan = true; }
+      else if (!remotePlan && bk && bk.plan) { plan = bk.plan; pushPlan = true; }
+      const offlineLive = offlineStart ? LIVE : null;
+      LIVE = normLive(d.live); PLAN = plan;
+      if (pushPlan && remotePlan) remapLive(remotePlan, plan);
+      // 2. Tops faits sans réseau (page rechargée, régie coupée) plus récents que le serveur ?
+      const local = offlineLive || (bk && bk.live ? normLive(bk.live) : null);
+      let pushL = pushPlan;
+      if (PLAN && local && bk && (bk.planAt || 0) === (PLAN.publishedAt || 0) && (local.rev || 0) > (LIVE.rev || 0)) { LIVE = local; pushL = true; }
+      if (pushPlan) Sync.set('plan', PLAN);
+      if (pushL) Sync.set('live', LIVE);
+      if (PLAN) saveBackup();
+      regieRender(true); renderLinks();
+      return;
     }
+    // Des modifications attendent d'être envoyées : on garde la version locale
+    if (Object.keys(Sync.dirty).length) { regieRender(true); return; }
     if (remotePlan) PLAN = remotePlan; else if (localPlan && !PLAN) PLAN = localPlan;
     LIVE = normLive(d.live);
     regieRender(true);
@@ -292,7 +436,16 @@ function remapLive(oldPlan, newPlan) {
   const ids = new Set(newPlan.rows.map(r => r.id));
   Object.keys(LIVE.adj).forEach(k => { if (!ids.has(k)) delete LIVE.adj[k]; });
 }
-function pushLive() { Sync.set('live', LIVE); }
+function pushLive() {
+  if (Sync.lock === 'readonly') return Sync.set('live', LIVE); // refusé : ni numéro de version ni copie de secours
+  LIVE.rev = (LIVE.rev || 0) + 1; saveBackup(); Sync.set('live', LIVE);
+}
+/* Copie de secours de la régie (dans ce navigateur) : rien n'est perdu si la page est rechargée
+   sans réseau ; au retour du réseau, la version la plus récente (rev) l'emporte. */
+const backupKey = () => 'coordo.live.backup.' + CODE;
+function saveBackup() { try { localStorage.setItem(backupKey(), JSON.stringify({ at: Date.now(), planAt: PLAN ? PLAN.publishedAt || 0 : 0, plan: PLAN, live: LIVE })); } catch (e) {} }
+function readBackup() { try { return JSON.parse(localStorage.getItem(backupKey()) || 'null'); } catch (e) { return null; } }
+function onReconnect(ms) { if (!PLAN) return; jlog({ type: 'net', val: Math.round(ms / 1000) }); pushLive(); }
 function nextIndex(from) { const rows = PLAN.rows; for (let i = from + 1; i < rows.length; i++) { const a = LIVE.adj[rows[i].id]; if (!(a && a.skip)) return i; } return -1; }
 function top(toIndex) {
   if (!PLAN) return;
@@ -440,7 +593,7 @@ function regieEvents() {
   $('btn-reset').onclick = () => {
     if (!confirm('Remettre le live à zéro ? (tous les tops, suppressions, messages et notes seront effacés)')) return;
     if (LIVE.journal.length && confirm('Archiver d\'abord le journal de ce live (pour le RETEX) ?')) archiveLive('avant remise à zéro');
-    LIVE = blankLive(); pushLive();
+    LIVE = Object.assign(blankLive(), { rev: LIVE.rev || 0 }); pushLive();
   };
   $('note-add').onclick = () => { const r = LIVE.cur >= 0 ? PLAN.rows[LIVE.cur] : null; addNote($('note-text').value, r ? r.id : null); $('note-text').value = ''; };
   $('note-text').addEventListener('keydown', e => { if (e.key === 'Enter') $('note-add').click(); });
@@ -523,7 +676,16 @@ function posteInit() {
     <div id="ps-list"></div>
     <button id="ps-wake" class="b small wake">Garder l'écran allumé</button>
   </div>`;
-  Sync.on(d => { if (d.plan) PLAN = d.plan; LIVE = normLive(d.live); posteRender(true); });
+  // Dernier état reçu, gardé sur l'appareil : affiché si la page est rouverte sans réseau
+  const lastKey = 'coordo.poste.last.' + CODE;
+  Sync.on(d => {
+    if (d.plan) PLAN = d.plan; LIVE = normLive(d.live); posteRender(true);
+    if (Sync.mode === 'firebase' && PLAN) { try { localStorage.setItem(lastKey, JSON.stringify({ plan: PLAN, live: LIVE, hb: d.hb || 0 })); } catch (e) {} }
+  });
+  setTimeout(() => {
+    if (!Sync.wantFb || Sync.gotData) return;
+    try { const l = JSON.parse(localStorage.getItem(lastKey) || 'null'); if (l && l.plan) { PLAN = l.plan; LIVE = normLive(l.live); Sync.hb = Sync.hb || l.hb || 0; posteRender(true); } } catch (e) {}
+  }, 2500);
   setInterval(() => posteRender(false), 250);
   $('ps-wake').onclick = async () => { try { await navigator.wakeLock.request('screen'); $('ps-wake').textContent = 'Écran maintenu allumé ✓'; } catch (e) { $('ps-wake').textContent = 'Non disponible sur cet appareil'; } };
   document.addEventListener('click', e => { if (e.target.closest('[data-ack]')) { localStorage.setItem('coordo.ack.' + CODE + '.' + POSTE, e.target.closest('[data-ack]').dataset.ack); posteRender(true); } });
@@ -580,6 +742,7 @@ function journalText(e) {
     case 'msg': return `💬 Message à ${esc(posteName(e.to))} : « ${esc(e.text)} »`;
     case 'note': return `📝 <b>${esc(e.text)}</b>${e.label ? ' <span class="muted">— ' + esc(e.label) + '</span>' : ''}`;
     case 'plan': return '🔄 Conducteur rechargé depuis l\'éditeur';
+    case 'net': return `📶 Coupure réseau de la régie : ${fmtD(e.val)} (tops gardés puis envoyés au retour du réseau)`;
     default: return esc(e.type);
   }
 }
@@ -698,6 +861,9 @@ function accueilInit() {
 }
 
 /* ---------------- Démarrage ---------------- */
+/* Copie hors connexion (voir sw.js) : uniquement sur un site web, pas en double-cliquant le fichier */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 (async function start() {
   if (ROLE === 'accueil') { accueilInit(); return; }
   if (ROLE === 'journal') { journalInit(); if (JR.archive) { document.title = 'Coordo — Journal'; return; } }
