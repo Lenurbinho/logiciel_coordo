@@ -195,6 +195,11 @@ function computeTimes() {
   });
   return times;
 }
+// « ÉPREUVE » dans une étape de routine = nom de l'épreuve (ex. PRÉSENTATION FINALE 60m HAIES JH).
+function stepLabel(label, name) {
+  const n = String(name || '').toUpperCase().replace(/(\d)M\b/g, '$1m');
+  return n ? String(label || '').replace(/(^|[^\wÀ-ÿ])[ÉEée]preuve(?![\wÀ-ÿ])/gi, (m, a) => a + n) : label;
+}
 function buildRows() {
   const times = computeTimes();
   const rows = []; const spans = []; let order = 0;
@@ -209,7 +214,7 @@ function buildRows() {
     const r = routineById(it.routine) || { before: [], after: [], main: {} };
     const pre = r.before.reduce((a, s) => a + (s.dur || 0), 0);
     let c = t - pre;
-    r.before.forEach(s => { push({ t: c, dur: s.dur, kind: s.kind || 'autre', label: s.label, cues: s.cues || {}, sub: true }); c += s.dur || 0; });
+    r.before.forEach(s => { push({ t: c, dur: s.dur, kind: s.kind || 'autre', label: stepLabel(s.label, it.name), cues: s.cues || {}, sub: true }); c += s.dur || 0; });
     const title = (it.type === 'concours' ? 'DÉBUT ' : '') + it.name;
     const mainCues = Object.assign({}, r.main || {}, stripEmpty(it.cues || {}));
     push({ t, dur: it.type === 'concours' ? 0 : it.dur, kind: 'main', label: title, naming: it.naming, wavelight: it.wavelight, notes: it.notes,
@@ -219,7 +224,7 @@ function buildRows() {
       push({ t: t + (it.dur || 0), dur: 0, kind: 'info', label: 'Fin estimée — ' + it.name, cues: {}, sub: true });
     } else {
       let a = t + (it.dur || 0);
-      r.after.forEach(s => { push({ t: a, dur: s.dur, kind: s.kind || 'resultat', label: s.label, cues: s.cues || {}, sub: true }); a += s.dur || 0; });
+      r.after.forEach(s => { push({ t: a, dur: s.dur, kind: s.kind || 'resultat', label: stepLabel(s.label, it.name), cues: s.cues || {}, sub: true }); a += s.dur || 0; });
     }
   });
   rows.sort((x, y) => x.t - y.t || x.ord - y.ord);
@@ -399,7 +404,7 @@ function renderRoutines() {
       ${cols.map(p => `<td><input data-step="${ri}|${part}|${si}" data-k="cue:${p.id}" value="${esc((s.cues || {})[p.id] || '')}"></td>`).join('')}
       <td class="actions"><button class="btn icon" data-act="step-up" data-ref="${ri}|${part}|${si}">↑</button><button class="btn icon danger" data-act="step-del" data-ref="${ri}|${part}|${si}">✕</button></td></tr>`).join('');
   return `<div class="panel"><h2>Routines</h2>
-    <p class="hint">Une routine = l'enchaînement type autour d'une épreuve. Les étapes « avant » sont placées à rebours depuis l'heure de départ (comme les formules de ton Google Sheets). Durées par paliers de 15" (ex : 0'30, 1'15, 2'15). Modifier une routine met à jour toutes les épreuves qui l'utilisent.</p>
+    <p class="hint">Une routine = l'enchaînement type autour d'une épreuve. Les étapes « avant » sont placées à rebours depuis l'heure de départ (comme les formules de ton Google Sheets). Durées par paliers de 15" (ex : 0'30, 1'15, 2'15). Modifier une routine met à jour toutes les épreuves qui l'utilisent. Le mot « ÉPREUVE » dans un nom d'étape est remplacé par le nom de l'épreuve (ex. « PRÉSENTATION ÉPREUVE » → « PRÉSENTATION FINALE 60m HAIES JH »).</p>
     ${S.routines.map((r, ri) => `<div class="routine">
       <div class="routine-head"><input data-rname="${ri}" value="${esc(r.name)}">
         <span class="muted">Avant : ${fmtD(r.before.reduce((a, s) => a + s.dur, 0)) || '0'} · Utilisée par ${S.items.filter(i => i.routine === r.id).length} épreuve(s)</span>
@@ -671,7 +676,7 @@ function livePlan() {
     count[r.itemId] = (count[r.itemId] || 0) + 1;
     return { id: r.itemId + '_' + count[r.itemId], itemId: r.itemId, t: r.t, dur: r.dur || 0, kind: r.kind, label: r.label,
       cues: stripEmpty(r.cues || {}), fixed: !!r.fixed, prio: r.prio || 'essentiel', main: !!r.main, sub: !!r.sub,
-      of: r.sub ? (names[r.itemId] || '') : '', naming: r.naming || '', wavelight: r.wavelight || '', notes: r.notes || '', type: r.type || (r.main ? 'bloc' : '') };
+      of: r.sub && !String(r.label).includes(stepLabel('ÉPREUVE', names[r.itemId])) ? (names[r.itemId] || '') : '', naming: r.naming || '', wavelight: r.wavelight || '', notes: r.notes || '', type: r.type || (r.main ? 'bloc' : '') };
   });
   if (!S.liveCode) { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; S.liveCode = Array.from({ length: 6 }, () => a[Math.floor(Math.random() * a.length)]).join(''); save(); flushSave(); }
   // clé régie : secret qui seul permet d'écrire dans le live (gardé dans l'événement, jamais dans le plan partagé)

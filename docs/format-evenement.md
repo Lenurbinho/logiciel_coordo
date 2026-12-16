@@ -67,6 +67,10 @@ Format d'une routine personnalisée :
   "after":  [ { "label": "ANNONCE RÉSULTAT", "dur": 30, "kind": "resultat", "cues": { "speaker": "RÉSULTAT" } } ] }
 ```
 `kind` : `presentation`, `startlist`, `lineup`, `resultat`, `autre`.
+
+Dans un `label` d'étape, le mot `ÉPREUVE` est remplacé automatiquement par le nom de l'épreuve
+(« PRÉSENTATION ÉPREUVE » → « PRÉSENTATION FINALE 60m HAIES JH »), dans le conducteur, le live,
+l'impression et l'Excel. Garder « PRÉSENTATION ÉPREUVE » dans les routines.
 Le plus simple pour personnaliser : copier les routines par défaut depuis `DEFAULT_ROUTINES`
 dans `js/app.js` et les adapter.
 
