@@ -77,6 +77,19 @@ vérification → livraison).
   (incluses dans l'export .json de l'événement).
 - `js/firebase-config.js` : config Firebase (null = mode local). Mode d'emploi : `docs/firebase.md`.
 
+- `sw.js` : copie hors connexion (service worker, GitHub Pages uniquement) : fichiers du
+  logiciel « réseau d'abord », bibliothèques Firebase / QR « copie d'abord ». Changer `CACHE`
+  (`coordo-v1` → `v2`…) seulement si on veut forcer l'effacement des anciennes copies.
+- Robustesse réseau (`js/live.js`, objet `Sync`) : bandeau `#netbar`, signal de vie régie
+  `events/<code>/hb` toutes les 10 s (poste : alerte au-delà de 35 s), reconnexion forcée
+  (`goOffline/goOnline`), écritures en attente (`pending`, `dirty`), copie de secours régie
+  `coordo.live.backup.<code>` avec numéro de version `LIVE.rev` (la plus récente l'emporte),
+  dernier état du poste `coordo.poste.last.<code>`, régie déjà reconnue `coordo.regieok.<code>`.
+- Tests sur le simulateur Firebase : `outils/tests/verrou-regie.js` (17 contrôles) et
+  `outils/tests/reseau.js` (20 contrôles). À relancer après toute modification de `js/live.js`.
+  Mode d'emploi en tête des fichiers.
+- `FEUILLE-DE-ROUTE.md` : feuille de route lisible par Alexandre (fait / à faire / idées).
+  **La tenir à jour à chaque séance**, en cohérence avec ce fichier.
 - `evenements/` : événements préparés par Claude (.json). `outils/verifier-evenement.js` :
   vérification automatique d'un fichier événement (Playwright, sans installation).
 
@@ -109,6 +122,8 @@ Voir `docs/cahier-des-charges.md`.
   .europe-west1.firebasedatabase.app` ; s'il est refusé par le proxy, l'ajouter à
   l'environnement « logiciel_coordo » (déjà fait : `s-gke-euw1-nssi3-6`).
 - Aucun retour terrain enregistré à ce jour.
+- Idées d'évolutions proposées à Alexandre : voir `FEUILLE-DE-ROUTE.md` § 6 (rien lancé sans
+  son accord).
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
   preparer-evenement, format documenté, script de vérification). Pas encore utilisé sur un
   vrai événement.
@@ -119,8 +134,8 @@ Voir `docs/cahier-des-charges.md`.
 2. **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne
    (voir `docs/protocole-test.md`) et corriger.
 3. ~~Verrouiller l'écriture à la régie~~ (fait et vérifié sur la vraie base le 16/12/2026).
-4. **Robustesse réseau** : que se passe-t-il si la connexion tombe en régie ou sur un poste ?
-   Reprise automatique, indicateur de connexion bien visible.
+4. ~~Robustesse réseau~~ (fait le 16/12/2026 : bandeaux, signal de vie, reconnexion rapide,
+   tops hors ligne conservés, pages rouvrables sans réseau ; 20 contrôles OK sur la vraie base).
 5. **Plan B papier** : s'assurer que l'impression PDF et l'export Excel du conducteur restent
    propres et lisibles (A4 paysage, en-têtes répétés).
 6. Ensuite seulement : améliorations issues du terrain (import de l'Excel réel, modèles de

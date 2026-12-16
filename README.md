@@ -2,6 +2,8 @@
 
 Outil de topage pour événements sportifs (athlétisme en priorité).
 
+👉 **Où en est le projet, ce qui reste à faire, les idées d'évolution : [`FEUILLE-DE-ROUTE.md`](FEUILLE-DE-ROUTE.md).**
+
 ## Ouvrir l'outil
 - En ligne : https://lenurbinho.github.io/logiciel_coordo/
 - Ou en local : double-cliquer sur `index.html`.
