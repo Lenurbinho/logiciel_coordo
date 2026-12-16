@@ -14,6 +14,8 @@ Outil de coordination (« topage ») pour événements sportifs, surtout l'athl�
 - Projet **indépendant** du projet CIS speaker (ne pas mélanger).
 
 ## Façon de travailler (Claude Code)
+- **Parler uniquement en français** à Alexandre, toujours (messages, explications, points
+  d'étape, questions, résumés). Demande explicite d'Alexandre du 16/12/2026.
 - Travailler directement dans ce dépôt : modifier les fichiers, tester, puis résumer en
   français simple ce qui a changé et ce qu'Alexandre doit tester.
 - Toujours vérifier avant de dire « c'est fait » : ouvrir la page dans un navigateur de test
@@ -97,9 +99,15 @@ Voir `docs/cahier-des-charges.md`.
 - Verrouillage de l'écriture à la régie (16/12/2026) : clé régie secrète (`regieKey` de
   l'événement, `coordo.regiekey.<code>` dans le navigateur) + connexion anonyme Firebase +
   règles `database.rules.json` (secrets/, admins/, events/). Testé sur le simulateur Firebase
-  (`outils/tests/verrou-regie.js`, 17 contrôles OK). Tant que la connexion anonyme et les
-  règles ne sont pas activées dans la console, la régie marche comme avant et affiche
-  « ⚠ Écriture NON verrouillée ». Procédure : `docs/firebase.md` § 5.
+  (`outils/tests/verrou-regie.js`, 17 contrôles OK) puis **activé sur la vraie base le
+  16/12/2026** (connexion anonyme + règles publiées par Alexandre ; mêmes 17 contrôles OK).
+  Procédure : `docs/firebase.md` § 5. Conséquences : une écriture sans connexion (ex.
+  `curl -X DELETE`) est refusée ; pour effacer des données de test, passer par la régie
+  (`firebase.database().ref('events/<CODE>').remove()`). Les entrées `secrets/` et `admins/`
+  ne peuvent pas être effacées (voulu).
+- Réseau des tests Claude : Firebase redirige parfois vers un serveur `s-gke-euw1-…
+  .europe-west1.firebasedatabase.app` ; s'il est refusé par le proxy, l'ajouter à
+  l'environnement « logiciel_coordo » (déjà fait : `s-gke-euw1-nssi3-6`).
 - Aucun retour terrain enregistré à ce jour.
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
   preparer-evenement, format documenté, script de vérification). Pas encore utilisé sur un
@@ -110,8 +118,7 @@ Voir `docs/cahier-des-charges.md`.
    en 4G et en wifi (`docs/protocole-test.md`), depuis le site en ligne (GitHub Pages).
 2. **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne
    (voir `docs/protocole-test.md`) et corriger.
-3. ~~Verrouiller l'écriture~~ (code fait le 16/12/2026). Reste : Alexandre active la connexion
-   anonyme puis publie `database.rules.json` (`docs/firebase.md` § 5), Claude vérifie.
+3. ~~Verrouiller l'écriture à la régie~~ (fait et vérifié sur la vraie base le 16/12/2026).
 4. **Robustesse réseau** : que se passe-t-il si la connexion tombe en régie ou sur un poste ?
    Reprise automatique, indicateur de connexion bien visible.
 5. **Plan B papier** : s'assurer que l'impression PDF et l'export Excel du conducteur restent
