@@ -26,3 +26,7 @@ L'accueil liste tous les événements gardés dans le navigateur : ouvrir, dupli
 - Journal / RETEX : chaque top, avance/retard, suppression, changement de durée, message et note est enregistré ; page de bilan avec export Excel, impression et archivage.
 - Synchronisation entre appareils : Firebase — voir `docs/firebase.md`. Sans configuration :
   mode local (onglets d'un même navigateur).
+
+## Faire préparer un événement par Claude
+Envoyer à Claude Code l'horaire et les documents de l'événement : il pose les questions
+manquantes et renvoie un fichier `.json` prêt à importer. Mode d'emploi : `docs/envoyer-mes-documents.md`.

@@ -37,6 +37,21 @@ Outil de coordination (« topage ») pour événements sportifs, surtout l'athl�
   routines présentation → start-list → line-up → épreuve → résultat, calcul à rebours
   depuis l'heure de l'épreuve).
 
+## Préparer un événement à partir de documents (usage principal)
+Quand Alexandre envoie des documents (horaire, ancien conducteur, contraintes TV, plan
+partenaires, mails…) ou demande de « préparer / monter » un événement : suivre le skill
+`.claude/skills/preparer-evenement/SKILL.md` (lire → questions groupées → fichier .json →
+vérification → livraison).
+- Format du fichier : `docs/format-evenement.md`. Exemple de référence : `js/demo.js`.
+- Fichiers produits : `evenements/AAAA-MM-JJ_nom-court.json` (un par événement).
+- Vérification obligatoire avant livraison : `node outils/verifier-evenement.js <fichier>`
+  (format, conducteur, chevauchements, LIVE régie + poste, erreurs console, captures).
+- Ne jamais inventer une heure TV / contrainte fixe ou un naming : demander.
+- Ne jamais modifier l'horaire officiel pour supprimer un chevauchement : le signaler.
+- Livraison : envoyer le .json + la capture du conducteur ; Alexandre l'ouvre avec
+  Mes événements → « 📂 Importer un fichier .json… ». Mode d'emploi côté Alexandre :
+  `docs/envoyer-mes-documents.md`.
+
 ## Technique
 - Site statique (HTML/CSS/JS sans outil de build), hébergeable sur GitHub Pages.
 - Données d'un événement = un objet JSON (sauvegarde locale + fichier .json).
@@ -60,6 +75,9 @@ Outil de coordination (« topage ») pour événements sportifs, surtout l'athl�
   (incluses dans l'export .json de l'événement).
 - `js/firebase-config.js` : config Firebase (null = mode local). Mode d'emploi : `docs/firebase.md`.
 
+- `evenements/` : événements préparés par Claude (.json). `outils/verifier-evenement.js` :
+  vérification automatique d'un fichier événement (Playwright, sans installation).
+
 Voir `docs/cahier-des-charges.md`.
 
 ## État du projet (16/12/2026)
@@ -71,6 +89,9 @@ Voir `docs/cahier-des-charges.md`.
   hors du même navigateur. Bloquant pour un vrai événement.
 - Sécurité V1 : le code live à 6 caractères donne accès en lecture et, techniquement, en écriture.
 - Aucun retour terrain enregistré à ce jour.
+- 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
+  preparer-evenement, format documenté, script de vérification). Pas encore utilisé sur un
+  vrai événement.
 
 ## Feuille de route (par priorité)
 1. **Brancher Firebase** (Alexandre crée le projet, voir `docs/firebase.md`, Claude inscrit la
