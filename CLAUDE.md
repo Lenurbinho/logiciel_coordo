@@ -106,12 +106,12 @@ Voir `docs/cahier-des-charges.md`.
 ## État du projet (16/12/2026)
 - Fait (14-15/11/2026) : module Conducteur V1, module Live (régie, postes, rattrapage,
   messages, QR codes), « Mes événements », journal / RETEX.
-- Testé en local par Claude (aucune erreur console sur le parcours démo). **Jamais testé en
-  conditions réelles ni sur plusieurs appareils.**
+- Testé en local par Claude (aucune erreur console sur le parcours démo). Testé sur vrais téléphones
+  le 16/12/2026 ; pas encore utilisé sur un vrai événement.
 - Firebase **configuré** le 16/12/2026 (projet `coordo-1bbf3`, base europe-west1, config dans
   `js/firebase-config.js`). Testé par Claude avec deux navigateurs séparés : top → poste en
-  ~0,15 s, messages OK, horloges identiques, aucune erreur console. **Pas encore testé sur de
-  vrais téléphones.** Les règles de la base n'autorisent que `events/<code>` (pas de liste
+  ~0,15 s, messages OK, horloges identiques, aucune erreur console. **Testé sur vrais téléphones par
+  Alexandre le 16/12/2026 : les 9 étapes de `docs/protocole-test.md` confirmées.** Les règles de la base n'autorisent que `events/<code>` (pas de liste
   des codes possible).
 - Tests Claude : l'environnement cloud « logiciel_coordo » autorise la base Firebase et
   www.gstatic.com. `outils/verifier-evenement.js` force le mode local (n'écrit jamais dans la
@@ -129,7 +129,8 @@ Voir `docs/cahier-des-charges.md`.
 - Réseau des tests Claude : Firebase redirige parfois vers un serveur `s-gke-euw1-…
   .europe-west1.firebasedatabase.app` ; s'il est refusé par le proxy, l'ajouter à
   l'environnement « logiciel_coordo » (déjà fait : `s-gke-euw1-nssi3-6`).
-- Aucun retour terrain enregistré à ce jour.
+- Retours d'Alexandre (16/12/2026) : test sur vrais téléphones concluant (9 étapes OK),
+  plan B papier (PDF, fiches, Excel) validé. Aucun problème signalé.
 - Idées d'évolutions proposées à Alexandre : voir `FEUILLE-DE-ROUTE.md` § 6 (rien lancé sans
   son accord).
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
@@ -137,8 +138,8 @@ Voir `docs/cahier-des-charges.md`.
   vrai événement.
 
 ## Feuille de route (par priorité)
-1. ~~Brancher Firebase~~ (fait le 16/12/2026). Reste : tester régie + 2-3 vrais téléphones
-   en 4G et en wifi (`docs/protocole-test.md`), depuis le site en ligne (GitHub Pages).
+1. ~~Brancher Firebase et tester sur vrais téléphones~~ (fait le 16/12/2026 : 9 étapes
+   confirmées par Alexandre).
 2. **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne
    (voir `docs/protocole-test.md`) et corriger.
 3. ~~Verrouiller l'écriture à la régie~~ (fait et vérifié sur la vraie base le 16/12/2026).

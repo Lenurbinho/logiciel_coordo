@@ -84,7 +84,7 @@ rebours à la seconde et ce qui vient après.
 
 ## 4. En cours 🔧
 
-Rien en cours : la suite dépend de ton test sur vrais téléphones (voir § 5).
+Rien en cours : prochaine étape, la répétition à blanc (voir § 5).
 
 ---
 
@@ -92,7 +92,7 @@ Rien en cours : la suite dépend de ton test sur vrais téléphones (voir § 5).
 
 | # | Tâche | Qui | État |
 |---|---|---|---|
-| 1 | **Test sur vrais téléphones** : régie + 2-3 téléphones, un en 4G, un en wifi (`docs/protocole-test.md`) | Alexandre | ⏳ à faire |
+| 1 | **Test sur vrais téléphones** : régie + 2-3 téléphones, un en 4G, un en wifi (`docs/protocole-test.md`) | Alexandre | ✅ fait le 16/12/2026 : les 9 étapes confirmées |
 | 2 | **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne | Alexandre, puis Claude corrige | ⏳ à faire |
 | 6 | **Premier vrai événement préparé par Claude** à partir de tes documents | Alexandre envoie, Claude prépare | ⏳ à faire |
 
@@ -162,4 +162,4 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 |---|---|
 | 14/11/2026 | Conducteur V1, module Live (régie, postes, rattrapage, messages, QR codes) |
 | 15/11/2026 | Mes événements, journal / RETEX, affichage « en avance » |
-| 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel) |
+| 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel). Test sur vrais téléphones concluant (9 étapes OK) et plan B papier validé par Alexandre |
