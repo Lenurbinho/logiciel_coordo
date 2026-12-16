@@ -119,15 +119,32 @@ table.prog tr:hover td{background:#f7f9fc}
 
 /* ---------- Impression ---------- */
 .print-only{display:none}
+/* colonne « Réel » : vide, seulement sur papier (noter les heures à la main) */
+table.cond .reel{display:none}
+.print-postes{display:none}
 @media print{
-  @page{size:A4 landscape;margin:8mm}
+  @page{size:A4 landscape;margin:11mm 8mm 10mm}
   body{background:#fff;font-size:10px}
   .no-print,.topbar,.toolbar,.alertbox{display:none !important}
   .print-only{display:block}
   main{padding:0;max-width:none}
-  table.cond{font-size:9.5px}
+  .cond-head{margin-bottom:4px}
+  .cond-head h1{font-size:16px}
+  table.cond{font-size:9.5px;width:100%}
+  table.cond thead{display:table-header-group}
   table.cond thead th{position:static}
-  table.cond tr{page-break-inside:avoid}
+  table.cond tr{break-inside:avoid;page-break-inside:avoid}
+  table.cond .reel{display:table-cell;width:15mm;min-width:15mm}
+  table.cond td.reel{background:#fff !important}
+  table.cond.single td.cue{width:38%}
+  table.cond td.n{width:7mm}
+  tr.clash td.t{outline:none}
+  .clashmsg{display:none}
+  tr.dim td{opacity:.45}
+  /* fiches de tous les postes : une fiche par poste, chacune sur de nouvelles pages */
+  body.printing-postes .print-main{display:none}
+  body.printing-postes .print-postes{display:block}
+  .poste-sheet + .poste-sheet{break-before:page;page-break-before:always}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .steps td:first-child{min-width:250px}

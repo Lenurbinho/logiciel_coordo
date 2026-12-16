@@ -10,7 +10,7 @@
    ===================================================================== */
 const CACHE = 'coordo-v1';
 const SHELL = ['./', 'index.html', 'live.html', 'css/style.css', 'css/live.css',
-  'js/app.js', 'js/demo.js', 'js/live.js', 'js/firebase-config.js'];
+  'js/app.js', 'js/demo.js', 'js/xlsx.js', 'js/live.js', 'js/firebase-config.js'];
 const LIBS = [
   'https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js',
   'https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js',

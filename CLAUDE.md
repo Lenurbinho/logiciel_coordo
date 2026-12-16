@@ -93,6 +93,11 @@ vérification → livraison).
   Mode d'emploi en tête des fichiers.
 - `FEUILLE-DE-ROUTE.md` : feuille de route lisible par Alexandre (fait / à faire / idées).
   **La tenir à jour à chaque séance**, en cohérence avec ce fichier.
+- Conducteur : `condView()` (lignes d'une vue) partagé par l'écran (`condTable`), l'impression
+  (`doPrint` : marges de page `@page` avec titre et « Page X / Y », colonne `.reel` visible
+  seulement à l'impression, fiches postes `.print-postes`) et l'Excel (`xlsxSheet`).
+- `js/xlsx.js` : fabrication d'un vrai .xlsx sans bibliothèque (zip sans compression, styles,
+  volets figés, titres répétés, mise en page A4 paysage, en-tête / pied de page).
 - `evenements/` : événements préparés par Claude (.json). `outils/verifier-evenement.js` :
   vérification automatique d'un fichier événement (Playwright, sans installation).
 
@@ -139,7 +144,7 @@ Voir `docs/cahier-des-charges.md`.
 3. ~~Verrouiller l'écriture à la régie~~ (fait et vérifié sur la vraie base le 16/12/2026).
 4. ~~Robustesse réseau~~ (fait le 16/12/2026 : bandeaux, signal de vie, reconnexion rapide,
    tops hors ligne conservés, pages rouvrables sans réseau ; 20 contrôles OK sur la vraie base).
-5. **Plan B papier** : s'assurer que l'impression PDF et l'export Excel du conducteur restent
-   propres et lisibles (A4 paysage, en-têtes répétés).
+5. ~~Plan B papier~~ (fait le 16/12/2026 : PDF avec en-têtes / pieds de page et colonne
+   « Réel », fiches de tous les postes, vrai export .xlsx un onglet par poste).
 6. Ensuite seulement : améliorations issues du terrain (import de l'Excel réel, modèles de
    routines supplémentaires, etc.).

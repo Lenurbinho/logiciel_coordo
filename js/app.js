@@ -418,36 +418,64 @@ function renderRoutines() {
 }
 
 /* ---------- Onglet Conducteur ---------- */
-function renderConducteur() {
+/* Lignes du conducteur pour une vue (complète ou un poste) : partagé par l'écran, l'impression
+   et l'export Excel, pour qu'ils soient toujours identiques. */
+function condView(single, hideEmpty) {
   const { rows, spans } = buildRows();
   const postes = S.postes.filter(p => p.visible);
-  const single = ui.view !== 'tous' ? S.postes.find(p => p.id === ui.view) : null;
   const showP = single ? [single] : postes;
   const zones = single ? [] : S.zones.filter(z => S.items.some(i => i.zone === z.id && i.type !== 'bloc'));
-  const clashes = rows.filter(r => r.clash);
-  const fixed = rows.filter(r => r.fixed && r.main);
-  const first = rows.length ? rows[0].t : null, last = rows.length ? Math.max(...rows.map(r => r.t + (r.dur || 0))) : null;
-  // groupes de colonnes (bandeau)
   const groups = []; showP.forEach(p => { const g = p.group || ''; if (groups.length && groups[groups.length - 1].g === g) groups[groups.length - 1].n++; else groups.push({ g, n: 1 }); });
-  let n = 0;
-  const body = rows.map(r => {
+  const lines = []; let n = 0;
+  rows.forEach(r => {
     const hasCue = showP.some(p => r.cues && r.cues[p.id]);
-    const dim = single && !hasCue && !r.main;
-    if (single && ui.hideEmpty && !hasCue && !r.main) return '';
+    if (single && hideEmpty && !hasCue && !r.main) return;
     n++;
+    const zcells = zones.map(z => {
+      if (r.zone === z.id && r.main) return { text: r.zoneText, start: true };
+      const sp = spans.find(s => s.zone === z.id && r.t > s.from && r.t < s.to);
+      return sp ? { text: sp.name, on: true } : null;
+    });
+    lines.push({ r, n, dim: single && !hasCue && !r.main, zcells });
+  });
+  return { rows, showP, zones, groups, lines };
+}
+function condTable(single, hideEmpty, id) {
+  const { showP, zones, groups, lines } = condView(single, hideEmpty);
+  const body = lines.map(({ r, n, dim, zcells }) => {
     const cls = ['k-' + r.kind, r.fixed ? 'fixe' : '', r.clash ? 'clash' : '', 'prio-' + (r.prio || ''), dim ? 'dim' : ''].join(' ');
     const label = `${esc(r.label)}${r.naming ? ` <span class="tag naming">${esc(r.naming)}</span>` : ''}${r.fixed ? ' <span class="tag fixe">FIXE</span>' : ''}${r.main && r.prio === 'secondaire' ? ' <span class="tag sec">secondaire</span>' : ''}${r.main && r.prio === 'sacrifiable' ? ' <span class="tag sac">sacrifiable</span>' : ''}`
       + (r.wavelight ? `<span class="wl">Wave light : ${esc(r.wavelight)}</span>` : '')
       + (r.notes ? `<span class="note">${esc(r.notes)}</span>` : '')
       + (r.clash ? `<span class="clashmsg">⚠ chevauche « ${esc(r.clashWith)} » de ${fmtD(r.clash)}</span>` : '');
-    const zcells = zones.map(z => {
-      if (r.zone === z.id && r.main) return `<td class="zone start">${esc(r.zoneText)}</td>`;
-      const sp = spans.find(s => s.zone === z.id && r.t > s.from && r.t < s.to);
-      return sp ? `<td class="zone on">│ ${esc(sp.name)}</td>` : '<td class="zone"></td>';
-    }).join('');
-    return `<tr class="${cls}" data-item="${r.itemId}"><td class="n">${n}</td><td class="t">${fmtT(r.t)}</td><td class="d">${fmtD(r.dur)}</td><td class="a">${label}</td>
-      ${showP.map(p => `<td class="cue">${esc((r.cues || {})[p.id] || '')}</td>`).join('')}${zcells}</tr>`;
+    const zc = zcells.map(c => !c ? '<td class="zone"></td>' : (c.start ? `<td class="zone start">${esc(c.text)}</td>` : `<td class="zone on">│ ${esc(c.text)}</td>`)).join('');
+    return `<tr class="${cls}" data-item="${r.itemId}"><td class="n">${n}</td><td class="t">${fmtT(r.t)}</td><td class="reel"></td><td class="d">${fmtD(r.dur)}</td><td class="a">${label}</td>
+      ${showP.map(p => `<td class="cue">${esc((r.cues || {})[p.id] || '')}</td>`).join('')}${zc}</tr>`;
   }).join('');
+  return `<table class="cond${single ? ' single' : ''}"${id ? ` id="${id}"` : ''}>
+    <thead>
+      <tr class="groups"><th colspan="5">ACTION</th>${groups.map(g => `<th colspan="${g.n}">${esc(g.g)}</th>`).join('')}${zones.length ? `<th colspan="${zones.length}">COMPÉTITION</th>` : ''}</tr>
+      <tr><th>N°</th><th>Heure</th><th class="reel" title="À remplir à la main en cas de panne">Réel</th><th>Durée</th><th>Action</th>${showP.map(p => `<th>${esc(p.label)}</th>`).join('')}${zones.map(z => `<th>${esc(z.label)}</th>`).join('')}</tr>
+    </thead>
+    <tbody>${body || `<tr><td colspan="${5 + showP.length + zones.length}" class="muted">Le programme est vide.</td></tr>`}</tbody>
+  </table>`;
+}
+function condHead(single) {
+  const { rows } = buildRows();
+  const fixed = rows.filter(r => r.fixed && r.main);
+  const first = rows.length ? rows[0].t : null, last = rows.length ? Math.max(...rows.map(r => r.t + (r.dur || 0))) : null;
+  return `<div class="cond-head">
+    <div><h1>${esc(S.event.name)}${single ? ' — ' + esc(single.label) : ''}</h1>
+      <div class="sub">${esc(S.event.lieu)}${S.event.date ? ' · ' + dateLong() : ''}</div></div>
+    <div class="summary">${first != null ? `<span>Début <b>${fmtT(first)}</b></span><span>Fin <b>${fmtT(last)}</b></span>` : ''}
+      <span><b>${S.items.filter(i => i.type !== 'bloc').length}</b> épreuves</span><span><b>${fixed.length}</b> contrainte(s) fixe(s)</span></div>
+  </div>`;
+}
+const dateLong = () => S.event.date ? new Date(S.event.date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+function renderConducteur() {
+  const { rows } = buildRows();
+  const single = ui.view !== 'tous' ? S.postes.find(p => p.id === ui.view) : null;
+  const clashes = rows.filter(r => r.clash);
   return `
   <div class="toolbar no-print">
     <label>Vue : <select data-ui="view"><option value="tous">Conducteur complet</option>${S.postes.map(p => `<option value="${p.id}"${ui.view === p.id ? ' selected' : ''}>Poste ${esc(p.label)}</option>`).join('')}</select></label>
@@ -455,27 +483,90 @@ function renderConducteur() {
     <span class="sep"></span>
     <button class="btn primary" data-act="go-live">▶ Passer en LIVE</button>
     <span class="sep"></span>
-    <button class="btn" data-act="print">Imprimer / PDF</button>
-    <button class="btn" data-act="export-xls">Export Excel</button>
+    <button class="btn" data-act="print" title="Imprime la vue affichée (A4 paysage)">🖨 Imprimer / PDF</button>
+    <button class="btn" data-act="print-postes" title="Une fiche par poste, avec seulement ses lignes">🖨 Fiches de tous les postes</button>
+    <button class="btn" data-act="export-xls" title="Fichier Excel : conducteur complet + un onglet par poste">📊 Export Excel</button>
     <span class="sep"></span>
     <span class="muted">Clic sur une ligne = modifier l'élément</span>
   </div>
   ${clashes.length ? `<div class="alertbox no-print"><b>${clashes.length} enchaînement(s) serré(s)</b> — des lignes démarrent avant la fin de la précédente :
      <ul>${clashes.slice(0, 8).map(c => `<li>${fmtT(c.t)} « ${esc(c.main ? c.label : c.label + ' — ' + ((S.items.find(i => i.id === c.itemId) || {}).name || ''))} » chevauche « ${esc(c.clashWith)} » de ${fmtD(c.clash)}</li>`).join('')}${clashes.length > 8 ? '<li>…</li>' : ''}</ul></div>` : ''}
-  <div class="cond-head">
-    <div><h1>${esc(S.event.name)}${single ? ' — ' + esc(single.label) : ''}</h1>
-      <div class="sub">${esc(S.event.lieu)}${S.event.date ? ' · ' + new Date(S.event.date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : ''}</div></div>
-    <div class="summary">${first != null ? `<span>Début <b>${fmtT(first)}</b></span><span>Fin <b>${fmtT(last)}</b></span>` : ''}
-      <span><b>${S.items.filter(i => i.type !== 'bloc').length}</b> épreuves</span><span><b>${fixed.length}</b> contrainte(s) fixe(s)</span></div>
+  <div class="print-main">
+    ${condHead(single)}
+    ${condTable(single, single && ui.hideEmpty, 'cond-table')}
   </div>
-  <table class="cond" id="cond-table">
-    <thead>
-      <tr class="groups"><th colspan="4">ACTION</th>${groups.map(g => `<th colspan="${g.n}">${esc(g.g)}</th>`).join('')}${zones.length ? `<th colspan="${zones.length}">COMPÉTITION</th>` : ''}</tr>
-      <tr><th>N°</th><th>Heure</th><th>Durée</th><th>Action</th>${showP.map(p => `<th>${esc(p.label)}</th>`).join('')}${zones.map(z => `<th>${esc(z.label)}</th>`).join('')}</tr>
-    </thead>
-    <tbody>${body || `<tr><td colspan="${4 + showP.length + zones.length}" class="muted">Le programme est vide.</td></tr>`}</tbody>
-  </table>
-  <p class="print-only muted">Édité le ${new Date().toLocaleString('fr-FR')} — Coordo</p>`;
+  <div class="print-postes"></div>`;
+}
+
+/* ---------- Impression (plan B papier) ----------
+   A4 paysage, en-têtes de colonnes répétés, nom de l'événement en haut et « page X / Y » en bas
+   de chaque page, colonne « Réel » vide pour noter les heures à la main. */
+function printStyle(title) {
+  let st = document.getElementById('print-page-style');
+  if (!st) { st = document.createElement('style'); st.id = 'print-page-style'; document.head.appendChild(st); }
+  const q = v => '"' + String(v).replace(/["\\\n]/g, ' ') + '"';
+  st.textContent = `@media print{@page{@top-left{content:${q(title)};font:600 9pt Arial;color:#333}
+    @top-right{content:${q(S.event.date ? dateLong() : '')};font:9pt Arial;color:#555}
+    @bottom-left{content:${q('Édité le ' + new Date().toLocaleString('fr-FR') + ' — Coordo')};font:8pt Arial;color:#777}
+    @bottom-right{content:"Page " counter(page) " / " counter(pages);font:9pt Arial;color:#333}}}`;
+}
+function doPrint(allPostes) {
+  const single = ui.view !== 'tous' ? S.postes.find(p => p.id === ui.view) : null;
+  const box = document.querySelector('.print-postes');
+  if (allPostes && box) {
+    box.innerHTML = S.postes.filter(p => p.visible).map(p => `<section class="poste-sheet">${condHead(p)}${condTable(p, true)}</section>`).join('');
+    document.body.classList.add('printing-postes');
+  }
+  printStyle(S.event.name + (allPostes ? ' — fiches postes' : (single ? ' — ' + single.label : '')));
+  const done = () => { document.body.classList.remove('printing-postes'); if (box) box.innerHTML = ''; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+}
+
+/* ---------- Export Excel (.xlsx) : conducteur complet + un onglet par poste ---------- */
+const KIND_FILL = { presentation: '#a4c2f4', startlist: '#a4c2f4', lineup: '#b6d7a8', resultat: '#ead1dc', partenaires: '#ff9cf0', ceremonie: '#1c4587',
+  alerte: '#ffff00', tunnel: '#f9cb9c', technique: '#d9d9d9', protocole: '#b4a7d6', animation: '#ffd966' };
+function xlsxSheet(single) {
+  const { showP, zones, groups, lines } = condView(single, !!single);
+  const nCols = 5 + showP.length + zones.length;
+  const hd = { bold: true, color: '#ffffff', fill: '#111827', border: true, align: 'center', wrap: true };
+  const title = S.event.name + (single ? ' — ' + single.label : ' — conducteur');
+  const rows = [
+    [{ v: title, s: { bold: true, size: 14 } }],
+    [{ v: [S.event.lieu, dateLong(), 'édité le ' + new Date().toLocaleString('fr-FR')].filter(Boolean).join(' · '), s: { italic: true, color: '#555555' } }],
+    [], []
+  ];
+  // bandeau des groupes + en-têtes
+  const g = [{ v: 'ACTION', s: hd }, { s: hd }, { s: hd }, { s: hd }, { s: hd }]; const merges = ['A1:' + colName(nCols - 1) + '1', 'A2:' + colName(nCols - 1) + '2', 'A3:E3'];
+  let c = 5; groups.forEach(gr => { g.push({ v: gr.g, s: hd }); for (let k = 1; k < gr.n; k++) g.push({ s: hd }); if (gr.n > 1) merges.push(colName(c) + '3:' + colName(c + gr.n - 1) + '3'); c += gr.n; });
+  if (zones.length) { g.push({ v: 'COMPÉTITION', s: hd }); for (let k = 1; k < zones.length; k++) g.push({ s: hd }); if (zones.length > 1) merges.push(colName(c) + '3:' + colName(c + zones.length - 1) + '3'); }
+  rows[2] = g;
+  rows[3] = ['N°', 'Heure', 'Réel', 'Durée', 'Action'].concat(showP.map(p => p.label), zones.map(z => z.label)).map(v => ({ v, s: hd }));
+  lines.forEach(({ r, n, zcells }) => {
+    const fill = r.kind === 'main' ? null : KIND_FILL[r.kind];
+    const txt = r.kind === 'ceremonie' ? '#ffffff' : null;
+    const base = { border: true, wrap: true };
+    const tags = [r.naming ? '— ' + r.naming : '', r.fixed ? '[FIXE]' : '', r.main && r.prio === 'secondaire' ? '[secondaire]' : '', r.main && r.prio === 'sacrifiable' ? '[sacrifiable]' : ''].filter(Boolean).join(' ');
+    const action = r.label + (tags ? ' ' + tags : '') + (r.wavelight ? '\nWave light : ' + r.wavelight : '') + (r.notes ? '\n' + r.notes : '');
+    rows.push([
+      { v: n, s: Object.assign({}, base, { align: 'center' }) },
+      { v: fmtT(r.t), s: Object.assign({}, base, { align: 'center', bold: r.main || r.fixed, fill: r.fixed ? '#c62828' : (r.main ? '#e8eefa' : null), color: r.fixed ? '#ffffff' : null }) },
+      { v: '', s: base },
+      { v: fmtD(r.dur), s: Object.assign({}, base, { align: 'center' }) },
+      { v: action, s: Object.assign({}, base, { bold: r.main, size: r.main ? 11 : 10, fill, color: txt }) },
+    ].concat(showP.map(p => ({ v: (r.cues || {})[p.id] || '', s: Object.assign({}, base, { bold: r.main, fill, color: txt }) })),
+      zcells.map(z => ({ v: z ? (z.start ? z.text : '│ ' + z.text) : '', s: Object.assign({}, base, { fill: z ? '#fff3c4' : null, bold: !!(z && z.start) }) }))));
+  });
+  const amp = s => String(s).replace(/&/g, '&&');
+  return { name: single ? single.label : 'Conducteur complet', rows, merges, freeze: 4, printTitles: '3:4',
+    cols: [5, 9, 9, 7, 44].concat(showP.map(() => single ? 40 : 24), zones.map(() => 18)),
+    header: '&L&"Arial,Gras"' + amp(title) + '&R' + amp(dateLong()),
+    footer: '&LÉdité le ' + amp(new Date().toLocaleString('fr-FR')) + ' — Coordo&RPage &P / &N' };
+}
+function colName(n) { let s = ''; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
+function exportXls() {
+  const sheets = [xlsxSheet(null)].concat(S.postes.filter(p => p.visible).map(p => xlsxSheet(p)));
+  download(window.CoordoXlsx.build(sheets), fileBase() + '.xlsx');
 }
 
 function retexList(id) { try { return JSON.parse(localStorage.getItem('coordo.retex.' + id) || '[]'); } catch (e) { return []; } }
@@ -568,31 +659,6 @@ function sortItems() {
   S.items = [].concat(...groups);
 }
 
-/* ---------- Export Excel (tableau mis en forme) ---------- */
-function exportXls() {
-  const table = document.getElementById('cond-table'); if (!table) return;
-  const css = getComputedStyle(document.documentElement);
-  const colors = {};
-  ['presentation', 'lineup', 'resultat', 'partenaires', 'ceremonie', 'alerte', 'tunnel', 'technique', 'protocole', 'animation'].forEach(k => colors[k] = css.getPropertyValue('--c-' + k).trim());
-  colors.startlist = colors.presentation;
-  const clone = table.cloneNode(true);
-  clone.querySelectorAll('tr').forEach(tr => {
-    const k = [...tr.classList].find(c => c.startsWith('k-')); const kind = k ? k.slice(2) : '';
-    tr.querySelectorAll('td').forEach((td, i) => {
-      let st = 'border:1px solid #999;vertical-align:top;font-family:Arial;font-size:10pt;';
-      if (td.classList.contains('t') || td.classList.contains('d')) st += 'mso-number-format:"\\@";';
-      if ((td.classList.contains('a') || td.classList.contains('cue')) && colors[kind]) st += 'background:' + colors[kind] + ';' + (kind === 'ceremonie' ? 'color:#fff;' : '');
-      if (kind === 'main') st += 'font-weight:bold;';
-      if (tr.classList.contains('fixe') && td.classList.contains('t')) st += 'background:#c62828;color:#fff;';
-      if (td.classList.contains('zone') && td.textContent.trim()) st += 'background:#fff3c4;';
-      td.setAttribute('style', st);
-    });
-    tr.querySelectorAll('th').forEach(th => th.setAttribute('style', 'background:#111827;color:#fff;border:1px solid #999;font-family:Arial;font-size:10pt;'));
-  });
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>
-    <h2>${esc(S.event.name)}</h2><p>${esc(S.event.lieu)} ${esc(S.event.date)}</p>${clone.outerHTML}</body></html>`;
-  download(new Blob(['﻿' + html], { type: 'application/vnd.ms-excel' }), fileBase() + (ui.view !== 'tous' ? '_' + ui.view : '') + '.xls');
-}
 function fileBase() { return ('conducteur_' + (S.event.name || 'evenement')).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_').replace(/_+/g, '_').slice(0, 60); }
 function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 
@@ -669,7 +735,8 @@ document.addEventListener('click', e => {
     case 'step-add': { const { r, part } = stepRef(b.dataset.ref); r[part].push(st('NOUVELLE ÉTAPE', 30, part === 'after' ? 'resultat' : 'autre', {})); break; }
     case 'step-del': { const { r, part, si } = stepRef(b.dataset.ref); r[part].splice(si, 1); break; }
     case 'step-up': { const { r, part, si } = stepRef(b.dataset.ref); move(r[part], si, -1); break; }
-    case 'print': window.print(); return;
+    case 'print': doPrint(false); return;
+    case 'print-postes': doPrint(true); return;
     case 'go-live': publishLive(); return;
     case 'export-xls': exportXls(); return;
     case 'file-save': download(new Blob([JSON.stringify(withRetex(S), null, 1)], { type: 'application/json' }), fileBase() + '.json'); return;

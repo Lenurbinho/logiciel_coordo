@@ -34,6 +34,13 @@
    Coller la clé régie (« Clé régie » → Prendre la main) : il doit pouvoir topper.
 9. Ouvrir le journal / RETEX : vérifier que tout est enregistré, tester l'export Excel.
 
+## Plan B papier (avant chaque événement)
+- Onglet Conducteur → **🖨 Imprimer / PDF** : vérifier en-têtes sur chaque page, « Page X / Y »,
+  colonne « Réel » vide.
+- **🖨 Fiches de tous les postes** : une fiche par poste, à imprimer et distribuer.
+- **📊 Export Excel** : s'ouvre sans alerte dans Excel ; un onglet par poste.
+- Garder un exemplaire papier du conducteur complet en régie.
+
 ## À noter pendant le test
 Pour chaque problème : ce que tu faisais, ce que tu attendais, ce qui s'est passé, sur quel
 appareil. Une photo d'écran vaut mieux qu'une description.

@@ -37,7 +37,14 @@ rebours à la seconde et ce qui vient après.
 - ✅ Postes, zones de compétition, routines réutilisables, programme (courses, concours, blocs).
 - ✅ Calcul à rebours depuis l'heure des épreuves, paliers de 15 secondes.
 - ✅ Contraintes **FIXES** (TV) et priorités (essentiel / secondaire / sacrifiable).
-- ✅ Détection des enchaînements serrés, vue par poste, impression, export Excel.
+- ✅ Détection des enchaînements serrés, vue par poste.
+- ✅ **Plan B papier** (16/12/2026) :
+  - PDF A4 paysage avec en-têtes répétés, nom de l'événement en haut et « Page X / Y » en bas
+    de chaque page, et une colonne **« Réel »** vide pour noter les heures à la main ;
+  - bouton **« Fiches de tous les postes »** : un PDF avec une fiche par poste, ne contenant que
+    ses lignes ;
+  - **vrai fichier Excel (.xlsx)**, sans alerte à l'ouverture : onglet conducteur complet + un
+    onglet par poste, couleurs, en-têtes figés et répétés, impression A4 paysage prête.
 - ✅ Import d'un horaire par copier-coller depuis Excel.
 - ✅ **Mes événements** : plusieurs événements, un par onglet, duplication, export / import `.json`.
 - ✅ Démo de référence : Meeting de l'Eure Crédit Mutuel 2026.
@@ -87,7 +94,6 @@ Rien en cours : la suite dépend de ton test sur vrais téléphones (voir § 5).
 |---|---|---|---|
 | 1 | **Test sur vrais téléphones** : régie + 2-3 téléphones, un en 4G, un en wifi (`docs/protocole-test.md`) | Alexandre | ⏳ à faire |
 | 2 | **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne | Alexandre, puis Claude corrige | ⏳ à faire |
-| 5 | **Plan B papier** : PDF et Excel du conducteur propres et lisibles (A4 paysage, en-têtes répétés sur chaque page, vue par poste) | Claude | ⏳ à faire |
 | 6 | **Premier vrai événement préparé par Claude** à partir de tes documents | Alexandre envoie, Claude prépare | ⏳ à faire |
 
 *Règle d'or : tes retours terrain passent avant toute nouvelle idée.*
@@ -118,7 +124,8 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
    protocoles, cérémonies types).
 10. **Comparaison de versions** : voir ce qui a changé entre deux conducteurs (horaire modifié
     par l'organisateur la veille).
-11. **Fiche PDF par poste** à distribuer : uniquement ses lignes et ses consignes.
+11. **Fiche « essentiel » d'une page** pour la poche : seulement les épreuves et les contraintes
+    fixes, sans les étapes des routines.
 
 ### Pour le retour d'expérience
 12. **RETEX multi-éditions** : comparer les retards et les durées réelles d'une année sur l'autre
@@ -155,4 +162,4 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 |---|---|
 | 14/11/2026 | Conducteur V1, module Live (régie, postes, rattrapage, messages, QR codes) |
 | 15/11/2026 | Mes événements, journal / RETEX, affichage « en avance » |
-| 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3") |
+| 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel) |
