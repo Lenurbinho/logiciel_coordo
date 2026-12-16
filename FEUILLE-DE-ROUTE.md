@@ -84,7 +84,9 @@ rebours à la seconde et ce qui vient après.
 
 ## 4. En cours 🔧
 
-Rien en cours : la suite dépend de ton test sur vrais téléphones (voir § 5).
+- 🔧 **Meeting de l'Eure 2027 (30/01/2027)** : conducteur initial préparé à partir de l'horaire du 13/12/2026
+  (`evenements/2027-01-30_meeting-eure.json` + analyse `evenements/2027-01-30_meeting-eure_analyse.md`).
+  En attente : namings, moments lumière / salle noire, tunnels, animations, réponses aux points à risque.
 
 ---
 
@@ -94,7 +96,7 @@ Rien en cours : la suite dépend de ton test sur vrais téléphones (voir § 5).
 |---|---|---|---|
 | 1 | **Test sur vrais téléphones** : régie + 2-3 téléphones, un en 4G, un en wifi (`docs/protocole-test.md`) | Alexandre | ⏳ à faire |
 | 2 | **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne | Alexandre, puis Claude corrige | ⏳ à faire |
-| 6 | **Premier vrai événement préparé par Claude** à partir de tes documents | Alexandre envoie, Claude prépare | ⏳ à faire |
+| 6 | **Premier vrai événement préparé par Claude** : Meeting de l'Eure 2027 | Alexandre envoie, Claude prépare | 🔧 conducteur initial livré le 16/12/2026, à compléter |
 
 *Règle d'or : tes retours terrain passent avant toute nouvelle idée.*
 
@@ -163,3 +165,4 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 | 14/11/2026 | Conducteur V1, module Live (régie, postes, rattrapage, messages, QR codes) |
 | 15/11/2026 | Mes événements, journal / RETEX, affichage « en avance » |
 | 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel) |
+| 16/12/2026 | Meeting de l'Eure 2027 : conducteur initial (horaire du 13/12) + analyse des points à risque |

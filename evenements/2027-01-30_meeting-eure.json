@@ -1,0 +1,1097 @@
+{
+ "version": 1,
+ "event": {
+  "name": "Meeting en salle de l'Eure 2027",
+  "date": "2027-01-30",
+  "lieu": "Stade couvert Jesse Owens — Val-de-Reuil"
+ },
+ "zones": [
+  {
+   "id": "piste",
+   "label": "Piste"
+  },
+  {
+   "id": "c1",
+   "label": "Aire de poids"
+  },
+  {
+   "id": "c2",
+   "label": "Triple saut Femmes"
+  },
+  {
+   "id": "c3",
+   "label": "Triple saut Hommes"
+  }
+ ],
+ "routines": [
+  {
+   "id": "ap",
+   "name": "Avant-programme — présentation au départ (int → ext)",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "START-LIST",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — AU DÉPART INT → EXT",
+     "dur": 75,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "PRÉSENTATION AU DÉPART — COULOIR 1 → 8 (INT → EXT)",
+      "ecran": "CAM SUR ATHLÈTE AU DÉPART"
+     }
+    }
+   ],
+   "main": {
+    "dj": "MUSIQUE COURSE",
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": [
+    {
+     "label": "ANNONCE RÉSULTAT",
+     "dur": 30,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "COMMENTAIRE / CLÔTURE",
+      "ecran": "REPLAY / RÉSULTAT"
+     }
+    }
+   ]
+  },
+  {
+   "id": "comp",
+   "name": "Épreuve complémentaire — présentation au départ (int → ext)",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "START-LIST",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — AU DÉPART INT → EXT",
+     "dur": 75,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "PRÉSENTATION AU DÉPART — COULOIR 1 → 8 (INT → EXT)",
+      "ecran": "CAM SUR ATHLÈTE AU DÉPART"
+     }
+    }
+   ],
+   "main": {
+    "dj": "MUSIQUE COURSE",
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": [
+    {
+     "label": "ANNONCE RÉSULTAT",
+     "dur": 30,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "COMMENTAIRE / CLÔTURE",
+      "ecran": "REPLAY / RÉSULTAT"
+     }
+    }
+   ]
+  },
+  {
+   "id": "relais10",
+   "name": "Relais 10×1 tour — présentation des équipes au départ",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 15,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "LINE-UP — ÉQUIPES AU DÉPART",
+     "dur": 45,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "PRÉSENTATION DES ÉQUIPES",
+      "ecran": "CAM SUR LES ÉQUIPES"
+     }
+    }
+   ],
+   "main": {
+    "dj": "MUSIQUE COURSE",
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": [
+    {
+     "label": "ANNONCE RÉSULTAT",
+     "dur": 30,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "COMMENTAIRE / CLÔTURE",
+      "ecran": "REPLAY / RÉSULTAT"
+     }
+    }
+   ]
+  },
+  {
+   "id": "serie",
+   "name": "Série — présentation au départ (int → ext)",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "START-LIST",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — AU DÉPART INT → EXT",
+     "dur": 75,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "PRÉSENTATION AU DÉPART — COULOIR 1 → 8 (INT → EXT)",
+      "ecran": "CAM SUR ATHLÈTE AU DÉPART"
+     }
+    }
+   ],
+   "main": {
+    "dj": "MUSIQUE COURSE",
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": [
+    {
+     "label": "ANNONCE RÉSULTAT",
+     "dur": 30,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "COMMENTAIRE / CLÔTURE",
+      "ecran": "REPLAY / RÉSULTAT"
+     }
+    }
+   ]
+  },
+  {
+   "id": "finale-rideau",
+   "name": "Finale directe — présentation rideau (int → ext)",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "START-LIST",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — RIDEAU INT → EXT",
+     "dur": 120,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL / SON ENTRÉE",
+      "speaker": "PRÉSENTATION RIDEAU — INT → EXT (start réglés)",
+      "ecran": "CAM RIDEAU → ATHLÈTE"
+     }
+    }
+   ],
+   "main": {
+    "dj": "MUSIQUE COURSE",
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": [
+    {
+     "label": "ANNONCE RÉSULTAT",
+     "dur": 30,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "COMMENTAIRE / CLÔTURE",
+      "ecran": "REPLAY / RÉSULTAT"
+     }
+    }
+   ]
+  },
+  {
+   "id": "finale-haies",
+   "name": "Finale haies — présentation scénarisée derrière le départ",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "START-LIST",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — SCÉNARISÉ 1/8/2/7/3/6/4/5",
+     "dur": 120,
+     "kind": "lineup",
+     "cues": {
+      "dj": "MUSIQUE SCÉNARISÉE",
+      "speaker": "PRÉSENTATION SCÉNARISÉE 1 / 8 / 2 / 7 / 3 / 6 / 4 / 5",
+      "ecran": "CAM DERRIÈRE LE DÉPART → ATHLÈTE"
+     }
+    }
+   ],
+   "main": {
+    "dj": "MUSIQUE COURSE",
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": [
+    {
+     "label": "ANNONCE RÉSULTAT",
+     "dur": 30,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "COMMENTAIRE / CLÔTURE",
+      "ecran": "REPLAY / RÉSULTAT"
+     }
+    },
+    {
+     "label": "ITW VAINQUEUR",
+     "dur": 60,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "ITW",
+      "ecran": "CAM SUR SPEAKER"
+     }
+    }
+   ]
+  },
+  {
+   "id": "concours",
+   "name": "Concours — présentation sur le site du concours",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "START-LIST",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — SUR LE SITE DU CONCOURS",
+     "dur": 75,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "PRÉSENTATION SUR LE SITE DU CONCOURS",
+      "ecran": "CAM SUR LE CONCOURS → ATHLÈTE"
+     }
+    }
+   ],
+   "main": {
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": []
+  },
+  {
+   "id": "concours-duo",
+   "name": "Deux concours ensemble — présentation commune sur site",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVES",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE"
+     }
+    },
+    {
+     "label": "START-LISTS",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — SUR LES SITES (F puis H)",
+     "dur": 135,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "PRÉSENTATION SUR LE SITE DU CONCOURS",
+      "ecran": "CAM SUR LE CONCOURS → ATHLÈTE"
+     }
+    }
+   ],
+   "main": {
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT"
+   },
+   "after": []
+  },
+  {
+   "id": "aucune",
+   "name": "(aucune routine)",
+   "before": [],
+   "main": {},
+   "after": []
+  }
+ ],
+ "items": [
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "DÉBUT DE L'AVANT-PROGRAMME",
+   "time": 36000,
+   "dur": 0,
+   "notes": "Heure d'ouverture des portes à préciser"
+  },
+  {
+   "type": "course",
+   "name": "Séries 60m haies CAF",
+   "time": 36000,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 645,
+   "notes": "4 séries · 32 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "Séries 60m haies CAH",
+   "time": 37200,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 645,
+   "notes": "4 séries · 32 athlètes · changement hauteur / intervalles CAF → CAH avant · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "Séries 60m haies JH",
+   "time": 38400,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 645,
+   "notes": "4 séries · 32 athlètes · changement hauteur CAH → JH avant · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "50m BEG",
+   "time": 39600,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 375,
+   "notes": "3 séries · 24 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "50m BEF",
+   "time": 40500,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 375,
+   "notes": "3 séries · 24 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "50m MIG",
+   "time": 41400,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 375,
+   "notes": "3 séries · 24 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "50m MIF",
+   "time": 42300,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 375,
+   "notes": "3 séries · 24 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "Séries 60m TCM",
+   "time": 43200,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 735,
+   "notes": "5 séries · 40 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "Séries 60m TCF",
+   "time": 44700,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 735,
+   "notes": "5 séries · 40 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "Finale 60m haies CAF",
+   "time": 46200,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · ⚠ haies à poser après la dernière série 60m TCF"
+  },
+  {
+   "type": "course",
+   "name": "Finale 60m haies CAH",
+   "time": 46500,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · ⚠ changement hauteur + intervalles CAF → CAH en ~2 min"
+  },
+  {
+   "type": "course",
+   "name": "Finale 60m haies JH",
+   "time": 46800,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · ⚠ changement hauteur CAH → JH"
+  },
+  {
+   "type": "course",
+   "name": "Finale 60m TCM",
+   "time": 47100,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · ⚠ haies à retirer après la finale JH"
+  },
+  {
+   "type": "course",
+   "name": "Finale 60m TCF",
+   "time": 47400,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes"
+  },
+  {
+   "type": "course",
+   "name": "400m TCH",
+   "time": 48000,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 1260,
+   "notes": "6 séries · 30 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "course",
+   "name": "400m TCF",
+   "time": 49800,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 1260,
+   "notes": "6 séries · 30 athlètes · Présentation de chaque série au départ (int → ext)"
+  },
+  {
+   "type": "concours",
+   "name": "Triple saut Femmes B",
+   "time": 50400,
+   "dur": 5400,
+   "routine": "concours",
+   "zone": "c2",
+   "naming": "",
+   "notes": "Jury 12:53 · 1er appel 13:03 · sortie CA 13:13 · présentation sur site 13:58 (F + H ensemble) · fin non indiquée (1 h 30 supposée)"
+  },
+  {
+   "type": "concours",
+   "name": "Triple saut Hommes B",
+   "time": 50400,
+   "dur": 5400,
+   "routine": "aucune",
+   "zone": "c3",
+   "naming": "",
+   "notes": "Présenté en même temps que le triple saut Femmes B · fin non indiquée (1 h 30 supposée)"
+  },
+  {
+   "type": "course",
+   "name": "800m TCF C/D/E",
+   "time": 51600,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 690,
+   "notes": "3 courses · 24 athlètes"
+  },
+  {
+   "type": "course",
+   "name": "800m TCH C/D/E",
+   "time": 52500,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 675,
+   "notes": "3 courses · 24 athlètes"
+  },
+  {
+   "type": "course",
+   "name": "4x1 tour CJ Hommes",
+   "time": 53400,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 375,
+   "notes": "2 séries · 12 équipes"
+  },
+  {
+   "type": "course",
+   "name": "4x1 tour CJ Femmes",
+   "time": 54000,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 390,
+   "notes": "2 séries · 12 équipes"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "MISE EN PLACE AIRE DE POIDS (côté droit)",
+   "time": 54000,
+   "dur": 0
+  },
+  {
+   "type": "course",
+   "name": "4x1 tour BE/MI",
+   "time": 54600,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 150,
+   "notes": "1 course · 10 équipes ⚠ à vérifier (10 équipes en une seule course ?)"
+  },
+  {
+   "type": "course",
+   "name": "1000m BEG",
+   "time": 54900,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 195,
+   "notes": "1 course · 12 athlètes"
+  },
+  {
+   "type": "course",
+   "name": "1000m BEF",
+   "time": 55500,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 210,
+   "notes": "1 course · 12 athlètes"
+  },
+  {
+   "type": "course",
+   "name": "1000m MIG",
+   "time": 56100,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 180,
+   "notes": "1 course · 12 athlètes"
+  },
+  {
+   "type": "course",
+   "name": "1000m MIF",
+   "time": 56700,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 195,
+   "notes": "1 course · 12 athlètes"
+  },
+  {
+   "type": "course",
+   "name": "1500m TCF",
+   "time": 57300,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 750,
+   "notes": "2 séries · 32 athlètes (16 par course)"
+  },
+  {
+   "type": "course",
+   "name": "1500m TCH",
+   "time": 58200,
+   "routine": "ap",
+   "zone": "piste",
+   "naming": "",
+   "dur": 660,
+   "notes": "2 séries · 32 athlètes (16 par course)"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "FIN DE L'AVANT-PROGRAMME",
+   "time": null,
+   "dur": 0,
+   "chain": true,
+   "cues": {
+    "dj": "Tapis musical",
+    "ecran": "VISUEL MEETING"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE",
+   "time": 64800,
+   "dur": 600,
+   "cues": {
+    "dj": "Musique intro",
+    "speaker": "Bienvenue + présentation personnalités & parrains",
+    "ecran": "VISUEL MEETING → SUIVI ENTRÉES"
+   },
+   "notes": "Durée non indiquée : 10 min maximum (présentation du poids à 18:10). Déroulé, salle noire et namings à préciser."
+  },
+  {
+   "type": "concours",
+   "name": "Poids Femmes / Shot put women",
+   "time": 65520,
+   "dur": 3180,
+   "routine": "concours",
+   "zone": "c1",
+   "naming": "",
+   "notes": "Jury 17:15 · 1er appel 17:20 · sortie CA 17:30 · présentation sur site 18:10 · fin estimée 19:05"
+  },
+  {
+   "type": "course",
+   "name": "10x1 tour partenaires",
+   "time": 65580,
+   "routine": "relais10",
+   "zone": "piste",
+   "naming": "",
+   "dur": 330,
+   "notes": "1er appel 18:02 · sortie CA 18:07 · présentation au départ 18:12 · durée supposée 5'30 (10 tours à ~33\")"
+  },
+  {
+   "type": "course",
+   "name": "10x1 tour relais fête des clubs",
+   "time": 66000,
+   "routine": "relais10",
+   "zone": "piste",
+   "naming": "",
+   "dur": 300,
+   "notes": "1er appel 18:09 · sortie CA 18:14 · présentation au départ 18:19 · durée supposée 5' (10 tours à ~30\")"
+  },
+  {
+   "type": "bloc",
+   "category": "animation",
+   "name": "ANIMATION CRÉDIT MUTUEL",
+   "time": 66480,
+   "dur": 120,
+   "notes": "Durée non indiquée (2' supposées). Doit être finie à 18:30:15 (présentation du 400m H finale A).",
+   "priority": "secondaire"
+  },
+  {
+   "type": "course",
+   "name": "400m Hommes finale A",
+   "time": 66780,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 60,
+   "notes": "4 athlètes · banettes départ 18:23 · 1er appel 18:19 · sortie CA → départ 18:24 · sortie pour présentation 18:29 · rideau 18:31"
+  },
+  {
+   "type": "course",
+   "name": "400m Hommes finale B",
+   "time": 67200,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 60,
+   "notes": "4 athlètes · banettes départ 18:30 · 1er appel 18:26 · sortie CA → départ 18:31 · sortie pour présentation 18:36 · rideau 18:38"
+  },
+  {
+   "type": "course",
+   "name": "800m sport adapté Hommes",
+   "time": 67620,
+   "routine": "comp",
+   "zone": "piste",
+   "naming": "",
+   "dur": 165,
+   "notes": "9 athlètes · banettes départ 18:39 · 1er appel 18:35 · sortie CA 18:40 · présentation au départ 18:45"
+  },
+  {
+   "type": "course",
+   "name": "3000m marche mixte",
+   "time": 68040,
+   "routine": "comp",
+   "zone": "piste",
+   "naming": "",
+   "dur": 900,
+   "notes": "12 athlètes · banettes départ 18:46 · 1er appel 18:42 · sortie CA 18:47 · présentation au départ 18:52 · durée supposée 15' (dernier marcheur)"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "DÉMONTAGE AIRE DE POIDS (rigole, cercle, tapis, bâche) jusqu'à 19:30",
+   "time": 69000,
+   "dur": 0
+  },
+  {
+   "type": "concours",
+   "name": "Triple saut Femmes",
+   "time": 69300,
+   "dur": 5700,
+   "routine": "concours-duo",
+   "zone": "c2",
+   "naming": "",
+   "notes": "Jury 18:20 · 1er appel 18:25 · sortie CA 18:30 · présentation sur site 19:12 (F + H ensemble) · fin estimée 20:50"
+  },
+  {
+   "type": "concours",
+   "name": "Triple saut Hommes",
+   "time": 69300,
+   "dur": 5700,
+   "routine": "aucune",
+   "zone": "c3",
+   "naming": "",
+   "notes": "Présenté en même temps que le triple saut Femmes (19:12) · fin estimée 20:50"
+  },
+  {
+   "type": "course",
+   "name": "800m Hommes course B",
+   "time": 69360,
+   "routine": "comp",
+   "zone": "piste",
+   "naming": "",
+   "dur": 120,
+   "notes": "8 athlètes · banettes départ 19:08 · 1er appel 19:05 · sortie CA 19:09 · présentation au départ 19:14"
+  },
+  {
+   "type": "course",
+   "name": "800m Femmes course B",
+   "time": 69780,
+   "routine": "comp",
+   "zone": "piste",
+   "naming": "",
+   "dur": 135,
+   "notes": "8 athlètes · banettes départ 19:15 · 1er appel 19:11 · sortie CA 19:16 · présentation au départ 19:21"
+  },
+  {
+   "type": "course",
+   "name": "600m Hommes",
+   "time": 70200,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 90,
+   "notes": "6 athlètes · banettes rideau 19:24 · 1er appel 19:20 · sortie CA → rideau 19:25 · rideau 19:28"
+  },
+  {
+   "type": "course",
+   "name": "60m handisport Femmes",
+   "time": 70620,
+   "routine": "comp",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 19:31 · 1er appel 19:27 · sortie CA 19:32 · présentation au départ 19:35"
+  },
+  {
+   "type": "course",
+   "name": "60m handisport Hommes",
+   "time": 71040,
+   "routine": "comp",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 19:36 · 1er appel 19:32 · sortie CA 19:37 · présentation au départ 19:42"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "MISE EN PLACE HAIES — 60m haies Femmes (séries)",
+   "time": 71100,
+   "dur": 0
+  },
+  {
+   "type": "course",
+   "name": "200m Foulées Louviers TC X",
+   "time": 71460,
+   "routine": "comp",
+   "zone": "piste",
+   "naming": "",
+   "dur": 30,
+   "notes": "6 athlètes · banettes départ 19:43 · 1er appel 19:39 · sortie CA 19:44 · présentation au départ 19:49"
+  },
+  {
+   "type": "bloc",
+   "category": "animation",
+   "name": "ANIMATION FOULÉES LOUVIERS",
+   "time": 71580,
+   "dur": 120,
+   "notes": "Durée non indiquée (2' supposées). Doit être finie à 19:57 (présentation 60m haies F série A).",
+   "priority": "secondaire"
+  },
+  {
+   "type": "course",
+   "name": "60m haies Femmes série A",
+   "time": 71940,
+   "routine": "serie",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 19:51 · 1er appel 19:47 · sortie CA 19:52 · présentation au départ 19:57"
+  },
+  {
+   "type": "course",
+   "name": "60m haies Femmes série B",
+   "time": 72360,
+   "routine": "serie",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 19:58 · 1er appel 19:54 · sortie CA 19:59 · présentation au départ 20:04"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "HAIES → HAUTEUR HOMMES (60m haies H séries)",
+   "time": 72600,
+   "dur": 0
+  },
+  {
+   "type": "course",
+   "name": "1500m Femmes",
+   "time": 72780,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 270,
+   "notes": "10 athlètes · banettes rideau 20:07 · 1er appel 20:03 · sortie CA → rideau 20:08 · rideau 20:11"
+  },
+  {
+   "type": "course",
+   "name": "1500m Hommes",
+   "time": 73260,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 225,
+   "notes": "10 athlètes · banettes rideau 20:15 · 1er appel 20:11 · sortie CA → rideau 20:16 · rideau 20:19"
+  },
+  {
+   "type": "course",
+   "name": "60m haies Hommes série A",
+   "time": 73740,
+   "routine": "serie",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 20:21 · 1er appel 20:17 · sortie CA 20:22 · présentation au départ 20:27"
+  },
+  {
+   "type": "course",
+   "name": "60m haies Hommes série B",
+   "time": 74160,
+   "routine": "serie",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 20:28 · 1er appel 20:24 · sortie CA 20:29 · présentation au départ 20:34"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "HAIES → HAUTEUR FEMMES (finale 60m haies F)",
+   "time": 74400,
+   "dur": 0
+  },
+  {
+   "type": "course",
+   "name": "800m Femmes",
+   "time": 74580,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 135,
+   "notes": "8 athlètes · banettes rideau 20:37 · 1er appel 20:33 · sortie CA → rideau 20:38 · rideau 20:41"
+  },
+  {
+   "type": "course",
+   "name": "800m Hommes",
+   "time": 75060,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 120,
+   "notes": "8 athlètes · banettes rideau 20:45 · 1er appel 20:41 · sortie CA → rideau 20:46 · rideau 20:49"
+  },
+  {
+   "type": "bloc",
+   "category": "animation",
+   "name": "ANIMATION DÉPARTEMENT DE L'EURE",
+   "time": 75300,
+   "dur": 120,
+   "notes": "Durée non indiquée (2' supposées). ⚠ Doit être finie à 20:56:15 (présentation finale 60m haies F) : 1'15 seulement.",
+   "priority": "secondaire"
+  },
+  {
+   "type": "course",
+   "name": "Finale 60m haies Femmes",
+   "time": 75540,
+   "routine": "finale-haies",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 20:48 · 1er appel 20:44 · sortie CA → départ 20:49 · sortie pour présentation 20:54 · présentation scénarisée 20:57"
+  },
+  {
+   "type": "course",
+   "name": "3000m Femmes",
+   "time": 76080,
+   "routine": "finale-rideau",
+   "zone": "piste",
+   "naming": "",
+   "dur": 570,
+   "notes": "10 athlètes · banettes rideau 21:00 · 1er appel 20:56 · sortie CA → rideau 21:01 · rideau 21:06 · durée supposée 9'30 (dernière arrivée)"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "HAIES → HAUTEUR HOMMES (finale 60m haies H)",
+   "time": 75900,
+   "dur": 0,
+   "notes": "Pendant la présentation et la course du 3000m F"
+  },
+  {
+   "type": "course",
+   "name": "Finale 60m haies Hommes",
+   "time": 76860,
+   "routine": "finale-haies",
+   "zone": "piste",
+   "naming": "",
+   "dur": 15,
+   "notes": "8 athlètes · banettes départ 21:10 · 1er appel 21:06 · sortie CA → départ 21:11 · sortie pour présentation 21:16 · présentation scénarisée 21:19"
+  },
+  {
+   "type": "bloc",
+   "category": "technique",
+   "name": "FIN DU MEETING",
+   "time": null,
+   "dur": 0,
+   "chain": true,
+   "cues": {
+    "dj": "Tapis musical",
+    "speaker": "Clôture",
+    "ecran": "PANNEAU MEETING"
+   },
+   "notes": "Remerciements / protocoles / photo bénévoles : à préciser"
+  }
+ ]
+}
