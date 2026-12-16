@@ -214,7 +214,7 @@ function buildRows() {
     const r = routineById(it.routine) || { before: [], after: [], main: {} };
     const pre = r.before.reduce((a, s) => a + (s.dur || 0), 0);
     let c = t - pre;
-    r.before.forEach(s => { push({ t: c, dur: s.dur, kind: s.kind || 'autre', label: stepLabel(s.label, it.name), cues: s.cues || {}, sub: true }); c += s.dur || 0; });
+    r.before.forEach(s => { push({ t: c, dur: s.dur, kind: s.kind || 'autre', label: stepLabel(s.label, it.name) + (s.kind === 'presentation' && it.naming ? ' — ' + it.naming : ''), cues: s.cues || {}, sub: true }); c += s.dur || 0; });
     const title = (it.type === 'concours' ? 'DÉBUT ' : '') + it.name;
     const mainCues = Object.assign({}, r.main || {}, stripEmpty(it.cues || {}));
     push({ t, dur: it.type === 'concours' ? 0 : it.dur, kind: 'main', label: title, naming: it.naming, wavelight: it.wavelight, notes: it.notes,
@@ -404,7 +404,7 @@ function renderRoutines() {
       ${cols.map(p => `<td><input data-step="${ri}|${part}|${si}" data-k="cue:${p.id}" value="${esc((s.cues || {})[p.id] || '')}"></td>`).join('')}
       <td class="actions"><button class="btn icon" data-act="step-up" data-ref="${ri}|${part}|${si}">↑</button><button class="btn icon danger" data-act="step-del" data-ref="${ri}|${part}|${si}">✕</button></td></tr>`).join('');
   return `<div class="panel"><h2>Routines</h2>
-    <p class="hint">Une routine = l'enchaînement type autour d'une épreuve. Les étapes « avant » sont placées à rebours depuis l'heure de départ (comme les formules de ton Google Sheets). Durées par paliers de 15" (ex : 0'30, 1'15, 2'15). Modifier une routine met à jour toutes les épreuves qui l'utilisent. Le mot « ÉPREUVE » dans un nom d'étape est remplacé par le nom de l'épreuve (ex. « PRÉSENTATION ÉPREUVE » → « PRÉSENTATION FINALE 60m HAIES JH »).</p>
+    <p class="hint">Une routine = l'enchaînement type autour d'une épreuve. Les étapes « avant » sont placées à rebours depuis l'heure de départ (comme les formules de ton Google Sheets). Durées par paliers de 15" (ex : 0'30, 1'15, 2'15). Modifier une routine met à jour toutes les épreuves qui l'utilisent. Le mot « ÉPREUVE » dans un nom d'étape est remplacé par le nom de l'épreuve (ex. « PRÉSENTATION ÉPREUVE » → « PRÉSENTATION FINALE 60m HAIES JH »). Les étapes de type « Présentation » affichent aussi le naming de l'épreuve.</p>
     ${S.routines.map((r, ri) => `<div class="routine">
       <div class="routine-head"><input data-rname="${ri}" value="${esc(r.name)}">
         <span class="muted">Avant : ${fmtD(r.before.reduce((a, s) => a + s.dur, 0)) || '0'} · Utilisée par ${S.items.filter(i => i.routine === r.id).length} épreuve(s)</span>
