@@ -20,7 +20,8 @@ L'accueil liste tous les événements gardés dans le navigateur : ouvrir, dupli
 
 ## Module Live
 - Depuis l'éditeur : bouton **▶ LIVE** → ouvre la **régie** (`live.html?regie=1`).
-- Régie : bouton **TOP** (ou barre d'espace) à chaque début d'action, annulation, retard en direct,
+- Régie : bouton **TOP** (ou barre d'espace) à chaque début d'action, ou décompte d'anticipation
+  **30" / 15" / 5" / 3"** puis TOP automatique, annulation, retard en direct,
   alerte sur les contraintes fixes avec propositions de rattrapage, réglage des durées, suppression
   de lignes, messages aux postes, liens + QR codes par poste.
 - Postes (lecture seule) : `live.html?code=XXXXXX&poste=dj` — heure, action en cours,

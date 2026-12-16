@@ -12,6 +12,9 @@
    - l'action en cours est la bonne, sans plus d'1 seconde de décalage entre appareils ;
    - le compte à rebours du poste est identique sur tous les téléphones ;
    - le message envoyé depuis la régie apparaît.
+   - Tester l'anticipation : cliquer 15", vérifier le décompte en grand sur chaque téléphone et
+     le TOP automatique à zéro ; relancer un 30" puis Échap (annulé) ; un 5" puis barre d'espace
+     avant la fin (top immédiat).
 5. Simuler un retard (ne pas topper pendant plusieurs minutes) : vérifier l'alerte
    « contrainte fixe menacée » et les propositions de rattrapage.
 6. Coupures réseau :

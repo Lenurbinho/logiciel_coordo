@@ -295,7 +295,9 @@ function project(nowMs) {
     if (r.skip) { r.state = 'skipped'; return r; }
     r.state = 'todo';
     if (prevEnd == null) prevEnd = nowS;
-    if (r.fixed) { r.proj = r.t; r.threat = Math.max(0, prevEnd - r.t); }
+    // décompte d'anticipation en cours sur cette ligne : elle partira à la fin du décompte
+    if (LIVE.arm && LIVE.arm.rowId === r.id && LIVE.arm.at > nowMs - 1500) { r.proj = tod(LIVE.arm.at); r.armed = true; }
+    else if (r.fixed) { r.proj = r.t; r.threat = Math.max(0, prevEnd - r.t); }
     else r.proj = Math.max(r.t, prevEnd);
     r.delta = r.proj - r.t;
     prevEnd = r.proj + r.dur;
@@ -336,8 +338,13 @@ function regieInit() {
         <div class="rg-go">
           <button class="go" id="btn-go" title="Barre d'espace">TOP ▶</button>
           <div class="go-side">
+            <div class="arm-btns" id="arm-btns">
+              <span class="hint">Anticiper :</span>
+              ${ARM_STEPS.map(d => `<button class="b arm" data-arm="${d}" title="Décompte de ${d} secondes puis TOP automatique">${d}"</button>`).join('')}
+              <button class="b arm-x hidden" id="arm-cancel" title="Échap">✕ Annuler le décompte</button>
+            </div>
             <button class="b" id="btn-undo" title="Ctrl+Z">↩ Annuler le dernier top</button>
-            <span class="hint">Barre d'espace = TOP · clic sur une ligne = options</span>
+            <span class="hint">Barre d'espace = TOP · 30" / 15" / 5" / 3" = décompte puis TOP automatique (Échap = annuler) · clic sur une ligne = options</span>
           </div>
         </div>
         <div class="rg-next" id="rg-next"></div>
@@ -447,15 +454,37 @@ function saveBackup() { try { localStorage.setItem(backupKey(), JSON.stringify({
 function readBackup() { try { return JSON.parse(localStorage.getItem(backupKey()) || 'null'); } catch (e) { return null; } }
 function onReconnect(ms) { if (!PLAN) return; jlog({ type: 'net', val: Math.round(ms / 1000) }); pushLive(); }
 function nextIndex(from) { const rows = PLAN.rows; for (let i = from + 1; i < rows.length; i++) { const a = LIVE.adj[rows[i].id]; if (!(a && a.skip)) return i; } return -1; }
-function top(toIndex) {
+function top(toIndex, at, anticip) {
   if (!PLAN) return;
   const i = toIndex != null ? toIndex : nextIndex(LIVE.cur);
-  if (i < 0) { flash('Fin du conducteur'); return; }
+  if (i < 0) { LIVE.arm = null; flash('Fin du conducteur'); return; }
   LIVE.hist.push({ cur: LIVE.cur, curStart: LIVE.curStart }); if (LIVE.hist.length > 30) LIVE.hist.shift();
-  LIVE.cur = i; LIVE.curStart = Sync.now(); LIVE.log[PLAN.rows[i].id] = LIVE.curStart;
+  LIVE.arm = null;
+  LIVE.cur = i; LIVE.curStart = at || Sync.now(); LIVE.log[PLAN.rows[i].id] = LIVE.curStart;
   const r = PLAN.rows[i];
-  jlog({ at: LIVE.curStart, type: 'top', rowId: r.id, label: plainLabel(r), planned: r.t, delta: Math.round(tod(LIVE.curStart) - r.t), fixed: !!r.fixed });
+  const e = { at: LIVE.curStart, type: 'top', rowId: r.id, label: plainLabel(r), planned: r.t, delta: Math.round(tod(LIVE.curStart) - r.t), fixed: !!r.fixed };
+  if (anticip) e.anticip = anticip;
+  jlog(e);
   pushLive();
+}
+/* Anticipation : décompte de 30" / 15" / 5" / 3" puis TOP automatique à zéro.
+   Le décompte est partagé (LIVE.arm) : les postes l'affichent en grand. */
+const ARM_STEPS = [30, 15, 5, 3];
+function arm(d) {
+  if (!PLAN) return;
+  const i = nextIndex(LIVE.cur);
+  if (i < 0) { flash('Fin du conducteur'); return; }
+  LIVE.arm = { at: Sync.now() + d * 1000, dur: d, target: i, rowId: PLAN.rows[i].id };
+  pushLive();
+}
+function disarm() { if (!LIVE.arm) return; LIVE.arm = null; pushLive(); flash('Décompte annulé'); }
+function armTick() {
+  const a = LIVE.arm; if (!a || !PLAN || Sync.lock === 'readonly') return;
+  if (Sync.now() >= a.at) {
+    // la ligne visée a pu changer de place (conducteur rechargé) : on la retrouve par son identifiant
+    const i = PLAN.rows.findIndex(r => r.id === a.rowId);
+    top(i >= 0 ? i : a.target, a.at, a.dur);
+  }
 }
 function undo() { const h = LIVE.hist.pop(); if (!h) return; if (LIVE.cur >= 0 && PLAN.rows[LIVE.cur]) { delete LIVE.log[PLAN.rows[LIVE.cur].id]; jlog({ type: 'undo', rowId: PLAN.rows[LIVE.cur].id, label: plainLabel(PLAN.rows[LIVE.cur]) }); } LIVE.cur = h.cur; LIVE.curStart = h.curStart; pushLive(); }
 function setAdj(id, patch) {
@@ -470,6 +499,7 @@ let lastSig = {};
 function setHtml(id, html) { if (lastSig[id] === html) return; lastSig[id] = html; $(id).innerHTML = html; }
 function regieRender(force) {
   renderLockBanner();
+  renderArm();
   if (!PLAN) { setHtml('rg-now', '<div class="empty">Aucun conducteur reçu. Ouvre l\'éditeur (index.html), onglet Conducteur, puis « ▶ Passer en LIVE ».</div>'); return; }
   if (force) lastSig = {};
   const now = Sync.now(), nowS = tod(now);
@@ -522,6 +552,19 @@ function regieRender(force) {
     ? `Synchronisation <b>en ligne</b> (Firebase, config. ${esc(Sync.cfgFrom)}). Horloge serveur : correction ${Math.round(Sync.offset)} ms.<br>${lockText()}`
     : `<b>Mode local</b> : les postes ne fonctionnent que dans ce même navigateur, sur cet ordinateur.${Sync.fbError ? '<br>Erreur Firebase : ' + esc(Sync.fbError) : ''}`;
 }
+/* Affichage du décompte d'anticipation en régie */
+function renderArm() {
+  const go = $('btn-go'); if (!go) return;
+  const a = LIVE.arm && PLAN ? LIVE.arm : null;
+  const left = a ? Math.max(0, Math.ceil((a.at - Sync.now()) / 1000)) : 0;
+  const r = a ? PLAN.rows.find(x => x.id === a.rowId) : null;
+  const html = a ? `TOP dans <b>${left}</b>` : 'TOP ▶';
+  if (go.innerHTML !== html) go.innerHTML = html;
+  go.classList.toggle('armed', !!a); go.classList.toggle('last', !!a && left <= 3);
+  go.title = a && r ? 'Part tout seul à zéro : ' + plainLabel(r) + ' (barre d\'espace = tout de suite)' : 'Barre d\'espace';
+  document.querySelectorAll('[data-arm]').forEach(b => b.classList.toggle('on', !!a && +b.dataset.arm === a.dur));
+  $('arm-cancel').classList.toggle('hidden', !a);
+}
 function lockText() {
   if (Sync.lock === 'ok') return '<span class="lock ok">🔒 Écriture verrouillée : seule cette régie (et celles qui ont la clé) peut modifier le live.</span>';
   if (Sync.lock === 'open') return `<span class="lock warn">⚠ Écriture NON verrouillée : ${esc(Sync.lockMsg)} Voir docs/firebase.md.</span>`;
@@ -562,13 +605,17 @@ function fixedAlert(rows) {
       : '<div class="props">Aucun bloc secondaire ou sacrifiable avant cette contrainte : raccourcir des étapes (clic sur une ligne).</div>'}</div>`;
 }
 function regieEvents() {
-  $('btn-go').onclick = () => top();
-  $('btn-undo').onclick = undo;
+  // TOP pendant un décompte = top tout de suite (sur la ligne visée)
+  const goNow = () => { const a = LIVE.arm; if (a) { const i = PLAN ? PLAN.rows.findIndex(r => r.id === a.rowId) : -1; top(i >= 0 ? i : null); } else top(); };
+  $('btn-go').onclick = goNow;
+  $('btn-undo').onclick = () => { if (LIVE.arm) LIVE.arm = null; undo(); };
+  $('arm-btns').onclick = e => { const b = e.target.closest('[data-arm]'); if (b) arm(+b.dataset.arm); if (e.target.closest('#arm-cancel')) disarm(); };
+  setInterval(armTick, 40);
   document.addEventListener('keydown', e => {
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (e.code === 'Space') { e.preventDefault(); top(); }
-    if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); }
-    if (e.key === 'Escape') $('rowmenu').classList.add('hidden');
+    if (e.code === 'Space') { e.preventDefault(); goNow(); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); if (LIVE.arm) LIVE.arm = null; undo(); }
+    if (e.key === 'Escape') { $('rowmenu').classList.add('hidden'); disarm(); }
   });
   document.addEventListener('click', e => {
     const sk = e.target.closest('[data-skip]'); if (sk) { setAdj(sk.dataset.skip, { skip: true }); return; }
@@ -709,12 +756,22 @@ function posteRender(force) {
     ? `<div class="msg"><div class="msg-t">RÉGIE · ${fmtT(tod(m.at))}</div><div class="msg-x">${esc(m.text)}</div><button class="b" data-ack="${m.id}">OK, vu</button></div>` : '');
   const cueLine = r => all ? cuesMini(r) : `<div class="mycue">${esc(cueOf(r, POSTE)) || '<span class="muted">rien pour toi</span>'}</div>`;
   let html = '';
+  // Décompte d'anticipation lancé par la régie : affiché en grand, au-dessus de tout
+  const a = LIVE.arm;
+  if (a && now < a.at + 1500) {
+    const ar = PLAN.rows.find(r => r.id === a.rowId);
+    if (ar) {
+      const left = Math.max(0, Math.ceil((a.at - now) / 1000));
+      html += `<div class="ps-card armcard ${mine(ar) ? '' : 'other'} ${left <= 3 ? 'last' : ''}"><div class="lbl">TOP DANS</div>
+        <div class="armbig">${left > 0 ? left : 'TOP'}</div><div class="ttl ${kindClass(ar)}">${lab(ar)}</div>${cueLine(ar)}</div>`;
+    }
+  }
   if (cur) {
     html += `<div class="ps-card now ${mine(cur) ? '' : 'other'}"><div class="lbl">MAINTENANT</div>
       <div class="ttl ${kindClass(cur)}">${lab(cur)}</div>${cueLine(cur)}
       ${cur.dur ? `<div class="cnt ${cur.remain < 0 ? 'over' : ''}">${cur.remain >= 0 ? 'reste ' + fmtCount(cur.remain) : 'dépassement ' + fmtCount(cur.remain)}</div>` : ''}</div>`;
   } else html += `<div class="ps-card now other"><div class="lbl">LIVE PAS ENCORE LANCÉ</div><div class="ttl">${nextAny ? 'Début prévu ' + fmtT(nextAny.t) : ''}</div></div>`;
-  if (nextMine) {
+  if (nextMine && !(nextMine.armed && html.includes('armcard'))) {
     const c = nextMine.proj - nowS;
     html += `<div class="ps-card next ${c <= 10 ? 'soon' : ''}"><div class="lbl">${all ? 'PROCHAIN TOP' : 'TA PROCHAINE ACTION'} <span>${fmtT(nextMine.proj)}${nextMine.delta >= 15 ? ` <i class="late">(+${fmtD(nextMine.delta)})</i>` : ''}</span></div>
       <div class="big">${fmtCount(c)}</div><div class="ttl ${kindClass(nextMine)}">${lab(nextMine)} ${nextMine.fixed ? '<span class="tg fixe">FIXE</span>' : ''}</div>${cueLine(nextMine)}</div>`;
@@ -733,7 +790,7 @@ const posteName = to => to === 'all' ? 'tous les postes' : posteLabel(to);
 function deltaTxt(d) { if (d == null) return ''; if (Math.abs(d) < 15) return 'à l\'heure'; return d > 0 ? '+' + fmtD(d) + ' de retard' : fmtD(-d) + ' d\'avance'; }
 function journalText(e) {
   switch (e.type) {
-    case 'top': return `<b>TOP</b> ${esc(e.label)} <span class="${e.delta >= 15 ? 'late' : (e.delta <= -15 ? 'early' : 'muted')}">(prévu ${fmtT(e.planned)} · ${deltaTxt(e.delta)})</span>${e.fixed ? ' <span class="tg fixe">FIXE</span>' : ''}`;
+    case 'top': return `<b>TOP</b> ${esc(e.label)} <span class="${e.delta >= 15 ? 'late' : (e.delta <= -15 ? 'early' : 'muted')}">(prévu ${fmtT(e.planned)} · ${deltaTxt(e.delta)})</span>${e.fixed ? ' <span class="tg fixe">FIXE</span>' : ''}${e.anticip ? ` <span class="muted">· décompte ${e.anticip}"</span>` : ''}`;
     case 'undo': return `↩ Top annulé : ${esc(e.label)}`;
     case 'skip': return `✂ Supprimé : ${esc(e.label)}${e.val ? ' (−' + fmtD(e.val) + ')' : ''}`;
     case 'skipitem': return `✂ Séquence supprimée : ${esc(e.label)}`;

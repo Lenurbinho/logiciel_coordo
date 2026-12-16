@@ -25,7 +25,7 @@ rebours à la seconde et ce qui vient après.
 | Préparer | `index.html` → **Mes événements** | Créer / ouvrir / importer un événement. Ou **faire préparer l'événement par Claude** à partir de tes documents (`docs/envoyer-mes-documents.md`). |
 | Construire | Onglets Événement, Routines, Programme | Postes, zones, routines (présentation → start-list → line-up → épreuve → résultat), épreuves et blocs, contraintes FIXES, priorités. |
 | Vérifier | Onglet **Conducteur** | Conducteur calculé à rebours, alertes d'enchaînements serrés, vue par poste, impression PDF, export Excel. |
-| Exploiter | **▶ Passer en LIVE** → régie | TOP (barre d'espace), retard en direct, rattrapage proposé, messages aux postes, QR codes des postes. |
+| Exploiter | **▶ Passer en LIVE** → régie | TOP (barre d'espace) ou décompte 30" / 15" / 5" / 3" puis TOP automatique, retard en direct, rattrapage proposé, messages aux postes, QR codes des postes. |
 | Suivre | Téléphones des postes (QR code) | Action en cours, compte à rebours jusqu'à **sa** prochaine action, consignes, messages. |
 | Débriefer | Régie → **Journal / RETEX** | Écarts de chaque top, coupures, messages, notes ; export Excel, impression, archives. |
 
@@ -45,6 +45,9 @@ rebours à la seconde et ce qui vient après.
 ### Exploitation (module Live)
 - ✅ Régie : TOP, annulation, retard projeté, alerte « contrainte fixe menacée » avec
   propositions de rattrapage, réglage des durées, suppression de lignes, messages rapides.
+- ✅ **Anticipation des tops** : petits boutons 30" / 15" / 5" / 3" à côté du gros TOP ; le décompte
+  s'affiche en grand en régie et sur tous les postes, le TOP part tout seul à zéro (barre
+  d'espace = tout de suite, Échap = annuler). Les tops anticipés sont notés dans le journal.
 - ✅ Postes en lecture seule : compte à rebours personnel, consignes, messages, liens + QR codes.
 - ✅ Journal / RETEX : tous les tops et écarts, page bilan, export Excel, impression, archives.
 
@@ -152,4 +155,4 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 |---|---|
 | 14/11/2026 | Conducteur V1, module Live (régie, postes, rattrapage, messages, QR codes) |
 | 15/11/2026 | Mes événements, journal / RETEX, affichage « en avance » |
-| 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau |
+| 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3") |

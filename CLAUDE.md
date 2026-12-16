@@ -85,8 +85,11 @@ vérification → livraison).
   (`goOffline/goOnline`), écritures en attente (`pending`, `dirty`), copie de secours régie
   `coordo.live.backup.<code>` avec numéro de version `LIVE.rev` (la plus récente l'emporte),
   dernier état du poste `coordo.poste.last.<code>`, régie déjà reconnue `coordo.regieok.<code>`.
-- Tests sur le simulateur Firebase : `outils/tests/verrou-regie.js` (17 contrôles) et
-  `outils/tests/reseau.js` (20 contrôles). À relancer après toute modification de `js/live.js`.
+- Anticipation des tops : `LIVE.arm = { at, dur, target, rowId }` (heure serveur de fin du
+  décompte) ; la régie déclenche `top(i, arm.at)` à zéro (heure du top = fin exacte du
+  décompte) ; `project()` place la ligne visée à `arm.at` ; les postes affichent « TOP DANS ».
+- Tests sur le simulateur Firebase : `outils/tests/verrou-regie.js` (17 contrôles),
+  `outils/tests/reseau.js` (20 contrôles) et `outils/tests/anticipation.js` (14 contrôles). À relancer après toute modification de `js/live.js`.
   Mode d'emploi en tête des fichiers.
 - `FEUILLE-DE-ROUTE.md` : feuille de route lisible par Alexandre (fait / à faire / idées).
   **La tenir à jour à chaque séance**, en cohérence avec ce fichier.

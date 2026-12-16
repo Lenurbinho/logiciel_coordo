@@ -206,3 +206,17 @@ table.jt tr.skipped td{opacity:.45;text-decoration:line-through}
 .netbar.on.warn{background:#d97706;color:#111}
 @keyframes netpulse{0%,100%{background:#b91c1c}50%{background:#7f1d1d}}
 .conn.warn{background:#d97706;color:#111}
+
+/* Anticipation des tops (décompte 30" / 15" / 5" / 3") */
+.arm-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.b.arm{min-width:56px;font-size:17px;font-weight:800;padding:8px 10px}
+.b.arm.on{background:var(--warn);color:#111;border-color:var(--warn)}
+.b.arm-x{border-color:var(--danger);color:#fca5a5}
+.go.armed{background:#b45309;box-shadow:0 4px 0 #78350f;min-width:300px}
+.go.armed b{font-size:44px;font-variant-numeric:tabular-nums}
+.go.armed.last{background:#b91c1c;box-shadow:0 4px 0 #7f1d1d;animation:blink .5s infinite}
+.ps-card.armcard{border:3px solid var(--warn);text-align:center}
+.ps-card.armcard .armbig{font-size:clamp(90px,34vw,220px);font-weight:900;line-height:1;color:var(--warn);font-variant-numeric:tabular-nums}
+.ps-card.armcard.last{border-color:var(--danger)}
+.ps-card.armcard.last .armbig{color:var(--danger);animation:blink .5s infinite}
+.ps-card.armcard.other{opacity:.85}
