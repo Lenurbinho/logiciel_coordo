@@ -13,6 +13,18 @@ Outil de coordination (« topage ») pour événements sportifs, surtout l'athl�
 - Teste entre les sessions et revient avec des retours terrain.
 - Projet **indépendant** du projet CIS speaker (ne pas mélanger).
 
+## Façon de travailler (Claude Code)
+- Travailler directement dans ce dépôt : modifier les fichiers, tester, puis résumer en
+  français simple ce qui a changé et ce qu'Alexandre doit tester.
+- Toujours vérifier avant de dire « c'est fait » : ouvrir la page dans un navigateur de test
+  (Playwright), rejouer le scénario démo (ouvrir → conducteur → LIVE → tops → vue poste),
+  vérifier qu'il n'y a aucune erreur console.
+- Ne jamais casser la démo « Meeting de l'Eure » (`js/demo.js`) : c'est le jeu de test de référence.
+- Pas d'outil de build, pas de dépendance à installer : tout doit marcher en double-cliquant
+  sur `index.html` et sur GitHub Pages.
+- Une fonctionnalité = un commit au message clair en français. Ne pas pousser sans accord.
+- Les retours terrain d'Alexandre sont prioritaires sur toute idée d'amélioration.
+
 ## Règles métier (validées le 14/11/2026)
 - Précision des horaires et durées : **paliers de 15 secondes**.
 - Un seul éditeur en live : le topeur. Les autres postes sont en lecture seule.
@@ -49,3 +61,26 @@ Outil de coordination (« topage ») pour événements sportifs, surtout l'athl�
 - `js/firebase-config.js` : config Firebase (null = mode local). Mode d'emploi : `docs/firebase.md`.
 
 Voir `docs/cahier-des-charges.md`.
+
+## État du projet (16/12/2026)
+- Fait (14-15/11/2026) : module Conducteur V1, module Live (régie, postes, rattrapage,
+  messages, QR codes), « Mes événements », journal / RETEX.
+- Testé en local par Claude (aucune erreur console sur le parcours démo). **Jamais testé en
+  conditions réelles ni sur plusieurs appareils.**
+- Firebase **non configuré** (`js/firebase-config.js` = null) → les postes ne voient rien
+  hors du même navigateur. Bloquant pour un vrai événement.
+- Sécurité V1 : le code live à 6 caractères donne accès en lecture et, techniquement, en écriture.
+- Aucun retour terrain enregistré à ce jour.
+
+## Feuille de route (par priorité)
+1. **Brancher Firebase** (Alexandre crée le projet, voir `docs/firebase.md`, Claude inscrit la
+   config) puis tester régie + 2-3 téléphones en 4G et en wifi.
+2. **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne
+   (voir `docs/protocole-test.md`) et corriger.
+3. **Verrouiller l'écriture** à la seule régie (règles Firebase / jeton régie).
+4. **Robustesse réseau** : que se passe-t-il si la connexion tombe en régie ou sur un poste ?
+   Reprise automatique, indicateur de connexion bien visible.
+5. **Plan B papier** : s'assurer que l'impression PDF et l'export Excel du conducteur restent
+   propres et lisibles (A4 paysage, en-têtes répétés).
+6. Ensuite seulement : améliorations issues du terrain (import de l'Excel réel, modèles de
+   routines supplémentaires, etc.).

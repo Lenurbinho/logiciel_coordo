@@ -1,0 +1,23 @@
+# Protocole de test — avant un vrai événement
+
+## Matériel
+- 1 ordinateur ou tablette pour la régie (le topeur).
+- 2 ou 3 téléphones pour les postes (ex. DJ, Speaker, Écran), idéalement un en 4G et un en wifi.
+
+## Étapes
+1. Ouvrir l'accueil, ajouter la démo (ou ouvrir l'événement réel), vérifier le conducteur.
+2. Cliquer sur **▶ LIVE**. Noter le code à 6 caractères.
+3. Scanner le QR code de chaque poste avec les téléphones.
+4. Lancer 10 à 15 tops (barre d'espace ou gros bouton). Sur chaque téléphone, vérifier :
+   - l'action en cours est la bonne, sans plus d'1 seconde de décalage entre appareils ;
+   - le compte à rebours du poste est identique sur tous les téléphones ;
+   - le message envoyé depuis la régie apparaît.
+5. Simuler un retard (ne pas topper pendant plusieurs minutes) : vérifier l'alerte
+   « contrainte fixe menacée » et les propositions de rattrapage.
+6. Couper le wifi d'un téléphone 30 secondes, le remettre : le poste doit se resynchroniser seul.
+7. Annuler un top, supprimer une ligne, changer une durée : vérifier que les postes suivent.
+8. Ouvrir le journal / RETEX : vérifier que tout est enregistré, tester l'export Excel.
+
+## À noter pendant le test
+Pour chaque problème : ce que tu faisais, ce que tu attendais, ce qui s'est passé, sur quel
+appareil. Une photo d'écran vaut mieux qu'une description.
