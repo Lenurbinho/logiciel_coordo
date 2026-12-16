@@ -3,6 +3,34 @@
 Fichier à importer : `2027-01-30_meeting-eure.json` (Coordo → Mes événements → 📂 Importer un fichier .json…).
 Samedi 30 janvier 2027 — Stade couvert Jesse Owens, Val-de-Reuil.
 
+Sources : dossier Google Drive « Animations/2027/Meeting de l'Eure » :
+- `horaires meeting 2027 au 13122026.xlsx` (horaire) ;
+- `Naming épreuves (2).xlsx` (namings, mis à jour le 16/12) ;
+- `EURE meeting 2027 plateau 15 decembre.xlsx` (plateau provisoire) ;
+- `Records du Meeting de l'Eure + autres.xlsx` (records).
+Le fichier est fabriqué par `evenements/sources/2027-01-30_meeting-eure.py`.
+
+## 0. Mise à jour du 16/12/2026 (documents du Drive)
+
+- **Namings** : un seul est attribué pour l'instant, **Agglomération Seine-Eure → 60m haies hommes
+  (séries A, B et finale) + 1500m femmes**. Les 13 autres partenaires de la liste (Comité de l'Eure,
+  Ville de Val-de-Reuil, Département, Région, Crédit Mutuel, BFM TV, STADION, Selene Immobilier, Mazda,
+  Envie de Sport, Ligue de Normandie, Foulées Louviers, Serkan) n'ont pas encore d'épreuve.
+- **Records du meeting** ajoutés en tête de la note de chaque épreuve internationale (ex. « RM 7"41
+  Holloway 2021 »).
+- **Plateau du 15/12** recopié dans les notes. Écarts avec l'horaire :
+  - **1500m F : 11 athlètes + 1 lièvre** (l'horaire en prévoit 10) ;
+  - **3000m F : 10 athlètes + 2 lièvres** (12 en piste au lieu de 10).
+
+  Présentation au rideau encore plus serrée (2' pour 11-12 personnes) : faut-il présenter les lièvres ?
+  - 800m H : 8 + 1 lièvre (9 en piste).
+  - 400m H : 7 athlètes pour 8 places (finales A + B à 4).
+  - 600m H : 1 seul athlète confirmé sur 6.
+  - 60m haies : 14 H et 12 F pour 16 places.
+  - Poids F : 6, triple saut H : 8, triple saut F : 9.
+- Le temps supposé du 3000m F (9'30 pour la dernière) reste cohérent avec le plateau (records
+  personnels de 8'32 à 9'11) : le point n° 1 ci-dessous reste donc entier.
+
 ## 1. Ce qui est dans le fichier
 
 - **55 épreuves** : avant-programme (10:00 → ~16:21) + programme international (18:00 → ~21:23).
@@ -46,7 +74,7 @@ Samedi 30 janvier 2027 — Stade couvert Jesse Owens, Val-de-Reuil.
 
 ## 4. Ce qui manque pour finir le conducteur
 
-- **Namings** de chaque épreuve.
+- **Namings** des épreuves autres que 60m haies H et 1500m F.
 - **Moments lumière** (salle noire, poursuite…) : aujourd'hui la colonne Lumière est vide.
 - Ouverture des portes, welcome, messages partenaires, jeux concours.
 - **Tunnels pub écran** : heures et durées.

@@ -129,6 +129,10 @@ Voir `docs/cahier-des-charges.md`.
 - Réseau des tests Claude : Firebase redirige parfois vers un serveur `s-gke-euw1-…
   .europe-west1.firebasedatabase.app` ; s'il est refusé par le proxy, l'ajouter à
   l'environnement « logiciel_coordo » (déjà fait : `s-gke-euw1-nssi3-6`).
+- **Meeting de l'Eure 2027 (30/01/2027)** : documents d'Alexandre dans son Google Drive, dossier
+  « Animations/2027/Meeting de l'Eure » (lecture via le connecteur Google Drive ; à relire à chaque
+  mise à jour). Fichier fabriqué par `evenements/sources/2027-01-30_meeting-eure.py` → `evenements/
+  2027-01-30_meeting-eure.json` ; analyse et points à risque : `evenements/2027-01-30_meeting-eure_analyse.md`.
 - Aucun retour terrain enregistré à ce jour.
 - Idées d'évolutions proposées à Alexandre : voir `FEUILLE-DE-ROUTE.md` § 6 (rien lancé sans
   son accord).

@@ -764,7 +764,7 @@
    "routine": "concours",
    "zone": "c1",
    "naming": "",
-   "notes": "Jury 17:15 · 1er appel 17:20 · sortie CA 17:30 · présentation sur site 18:10 · fin estimée 19:05"
+   "notes": "RM 19m85 Schilder 2025 · plateau 15/12 : 6 athlètes · Jury 17:15 · 1er appel 17:20 · sortie CA 17:30 · présentation sur site 18:10 · fin estimée 19:05"
   },
   {
    "type": "course",
@@ -803,7 +803,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 60,
-   "notes": "4 athlètes · banettes départ 18:23 · 1er appel 18:19 · sortie CA → départ 18:24 · sortie pour présentation 18:29 · rideau 18:31"
+   "notes": "RM 46\"09 Bengstrom 2026 · plateau 15/12 : 7 athlètes pour 8 places (A + B) · 4 athlètes · banettes départ 18:23 · 1er appel 18:19 · sortie CA → départ 18:24 · sortie pour présentation 18:29 · rideau 18:31"
   },
   {
    "type": "course",
@@ -813,7 +813,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 60,
-   "notes": "4 athlètes · banettes départ 18:30 · 1er appel 18:26 · sortie CA → départ 18:31 · sortie pour présentation 18:36 · rideau 18:38"
+   "notes": "RM 46\"09 Bengstrom 2026 · 4 athlètes · banettes départ 18:30 · 1er appel 18:26 · sortie CA → départ 18:31 · sortie pour présentation 18:36 · rideau 18:38"
   },
   {
    "type": "course",
@@ -833,7 +833,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 900,
-   "notes": "12 athlètes · banettes départ 18:46 · 1er appel 18:42 · sortie CA 18:47 · présentation au départ 18:52 · durée supposée 15' (dernier marcheur)"
+   "notes": "RM H 10'59\"49 Quinion 2026 · F 12'26\"45 Stey 2023 · 12 athlètes · banettes départ 18:46 · 1er appel 18:42 · sortie CA 18:47 · présentation au départ 18:52 · durée supposée 15' (dernier marcheur)"
   },
   {
    "type": "bloc",
@@ -850,7 +850,7 @@
    "routine": "concours-duo",
    "zone": "c2",
    "naming": "",
-   "notes": "Jury 18:20 · 1er appel 18:25 · sortie CA 18:30 · présentation sur site 19:12 (F + H ensemble) · fin estimée 20:50"
+   "notes": "RM 14m65 Perez Hernandez 2026 · plateau 15/12 : 9 athlètes · Jury 18:20 · 1er appel 18:25 · sortie CA 18:30 · présentation sur site 19:12 (F + H ensemble) · fin estimée 20:50"
   },
   {
    "type": "concours",
@@ -860,7 +860,7 @@
    "routine": "aucune",
    "zone": "c3",
    "naming": "",
-   "notes": "Présenté en même temps que le triple saut Femmes (19:12) · fin estimée 20:50"
+   "notes": "RM 17m51 Zango 2021 · plateau 15/12 : 8 athlètes · Présenté en même temps que le triple saut Femmes (19:12) · fin estimée 20:50"
   },
   {
    "type": "course",
@@ -890,7 +890,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 90,
-   "notes": "6 athlètes · banettes rideau 19:24 · 1er appel 19:20 · sortie CA → rideau 19:25 · rideau 19:28"
+   "notes": "plateau 15/12 : 1 athlète confirmé sur 6 · 6 athlètes · banettes rideau 19:24 · 1er appel 19:20 · sortie CA → rideau 19:25 · rideau 19:28"
   },
   {
    "type": "course",
@@ -946,7 +946,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 15,
-   "notes": "8 athlètes · banettes départ 19:51 · 1er appel 19:47 · sortie CA 19:52 · présentation au départ 19:57"
+   "notes": "RM 7\"82 Johnson 2023 · plateau 15/12 : 12 athlètes pour 16 places · 8 athlètes · banettes départ 19:51 · 1er appel 19:47 · sortie CA 19:52 · présentation au départ 19:57"
   },
   {
    "type": "course",
@@ -956,7 +956,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 15,
-   "notes": "8 athlètes · banettes départ 19:58 · 1er appel 19:54 · sortie CA 19:59 · présentation au départ 20:04"
+   "notes": "RM 7\"82 Johnson 2023 · 8 athlètes · banettes départ 19:58 · 1er appel 19:54 · sortie CA 19:59 · présentation au départ 20:04"
   },
   {
    "type": "bloc",
@@ -971,9 +971,9 @@
    "time": 72780,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLOMÉRATION SEINE-EURE",
    "dur": 270,
-   "notes": "10 athlètes · banettes rideau 20:07 · 1er appel 20:03 · sortie CA → rideau 20:08 · rideau 20:11"
+   "notes": "RM 4'08\"86 Bogale 2012 · plateau 15/12 : 11 athlètes + 1 lièvre ⚠ (10 prévus) · 10 athlètes · banettes rideau 20:07 · 1er appel 20:03 · sortie CA → rideau 20:08 · rideau 20:11"
   },
   {
    "type": "course",
@@ -983,7 +983,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 225,
-   "notes": "10 athlètes · banettes rideau 20:15 · 1er appel 20:11 · sortie CA → rideau 20:16 · rideau 20:19"
+   "notes": "RM 3'35\"48 Katir 2023 · plateau 15/12 : 7 athlètes + 1 lièvre · 10 athlètes · banettes rideau 20:15 · 1er appel 20:11 · sortie CA → rideau 20:16 · rideau 20:19"
   },
   {
    "type": "course",
@@ -991,9 +991,9 @@
    "time": 73740,
    "routine": "serie",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLOMÉRATION SEINE-EURE",
    "dur": 15,
-   "notes": "8 athlètes · banettes départ 20:21 · 1er appel 20:17 · sortie CA 20:22 · présentation au départ 20:27"
+   "notes": "RM 7\"41 Holloway 2021 · plateau 15/12 : 14 athlètes pour 16 places · 8 athlètes · banettes départ 20:21 · 1er appel 20:17 · sortie CA 20:22 · présentation au départ 20:27"
   },
   {
    "type": "course",
@@ -1001,9 +1001,9 @@
    "time": 74160,
    "routine": "serie",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLOMÉRATION SEINE-EURE",
    "dur": 15,
-   "notes": "8 athlètes · banettes départ 20:28 · 1er appel 20:24 · sortie CA 20:29 · présentation au départ 20:34"
+   "notes": "RM 7\"41 Holloway 2021 · 8 athlètes · banettes départ 20:28 · 1er appel 20:24 · sortie CA 20:29 · présentation au départ 20:34"
   },
   {
    "type": "bloc",
@@ -1020,7 +1020,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 135,
-   "notes": "8 athlètes · banettes rideau 20:37 · 1er appel 20:33 · sortie CA → rideau 20:38 · rideau 20:41"
+   "notes": "RM 1'57\"49 Werro 2026 · plateau 15/12 : 6 athlètes + 1 lièvre · 8 athlètes · banettes rideau 20:37 · 1er appel 20:33 · sortie CA → rideau 20:38 · rideau 20:41"
   },
   {
    "type": "course",
@@ -1030,7 +1030,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 120,
-   "notes": "8 athlètes · banettes rideau 20:45 · 1er appel 20:41 · sortie CA → rideau 20:46 · rideau 20:49"
+   "notes": "RM 1'45\"10 Gouaned 2026 · plateau 15/12 : 8 athlètes + 1 lièvre · 8 athlètes · banettes rideau 20:45 · 1er appel 20:41 · sortie CA → rideau 20:46 · rideau 20:49"
   },
   {
    "type": "bloc",
@@ -1049,7 +1049,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 15,
-   "notes": "8 athlètes · banettes départ 20:48 · 1er appel 20:44 · sortie CA → départ 20:49 · sortie pour présentation 20:54 · présentation scénarisée 20:57"
+   "notes": "RM 7\"82 Johnson 2023 · 8 athlètes · banettes départ 20:48 · 1er appel 20:44 · sortie CA → départ 20:49 · sortie pour présentation 20:54 · présentation scénarisée 20:57"
   },
   {
    "type": "course",
@@ -1059,7 +1059,7 @@
    "zone": "piste",
    "naming": "",
    "dur": 570,
-   "notes": "10 athlètes · banettes rideau 21:00 · 1er appel 20:56 · sortie CA → rideau 21:01 · rideau 21:06 · durée supposée 9'30 (dernière arrivée)"
+   "notes": "RM 8'33\"44 Welteji 2023 · plateau 15/12 : 10 athlètes + 2 lièvres ⚠ (10 prévus) · 10 athlètes · banettes rideau 21:00 · 1er appel 20:56 · sortie CA → rideau 21:01 · rideau 21:06 · durée supposée 9'30 (dernière arrivée)"
   },
   {
    "type": "bloc",
@@ -1075,9 +1075,9 @@
    "time": 76860,
    "routine": "finale-haies",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLOMÉRATION SEINE-EURE",
    "dur": 15,
-   "notes": "8 athlètes · banettes départ 21:10 · 1er appel 21:06 · sortie CA → départ 21:11 · sortie pour présentation 21:16 · présentation scénarisée 21:19"
+   "notes": "RM 7\"41 Holloway 2021 · 8 athlètes · banettes départ 21:10 · 1er appel 21:06 · sortie CA → départ 21:11 · sortie pour présentation 21:16 · présentation scénarisée 21:19"
   },
   {
    "type": "bloc",

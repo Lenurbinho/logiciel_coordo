@@ -86,7 +86,8 @@ rebours à la seconde et ce qui vient après.
 
 - 🔧 **Meeting de l'Eure 2027 (30/01/2027)** : conducteur initial préparé à partir de l'horaire du 13/12/2026
   (`evenements/2027-01-30_meeting-eure.json` + analyse `evenements/2027-01-30_meeting-eure_analyse.md`).
-  En attente : namings, moments lumière / salle noire, tunnels, animations, réponses aux points à risque.
+  16/12 : 1er naming (Agglomération Seine-Eure), records du meeting et plateau du 15/12 intégrés.
+  En attente : autres namings, moments lumière / salle noire, tunnels, animations, réponses aux points à risque.
 
 ---
 
