@@ -1,5 +1,11 @@
 # Activer la synchronisation en ligne (Firebase) — 10 minutes, gratuit
 
+> **État (16/12/2026) : FAIT.** Projet Firebase `coordo-1bbf3` créé par Alexandre, configuration
+> inscrite dans `js/firebase-config.js`. Testé par Claude : régie et poste sur deux navigateurs
+> séparés, chaque top arrive sur le poste en ~0,15 s, messages reçus, horloges identiques.
+> Reste à tester sur de vrais téléphones (4G / wifi) — voir `docs/protocole-test.md`.
+> Les étapes ci-dessous ne servent que pour recréer un projet.
+
 Sans Firebase, le live marche en **mode local** : la régie et les postes ne se voient
 qu'entre onglets du même navigateur, sur le même ordinateur (idéal pour tester).
 Avec Firebase, le DJ, le speaker, l'écran… suivent sur **leur propre appareil**.

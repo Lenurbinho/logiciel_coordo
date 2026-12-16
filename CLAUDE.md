@@ -85,8 +85,15 @@ Voir `docs/cahier-des-charges.md`.
   messages, QR codes), « Mes événements », journal / RETEX.
 - Testé en local par Claude (aucune erreur console sur le parcours démo). **Jamais testé en
   conditions réelles ni sur plusieurs appareils.**
-- Firebase **non configuré** (`js/firebase-config.js` = null) → les postes ne voient rien
-  hors du même navigateur. Bloquant pour un vrai événement.
+- Firebase **configuré** le 16/12/2026 (projet `coordo-1bbf3`, base europe-west1, config dans
+  `js/firebase-config.js`). Testé par Claude avec deux navigateurs séparés : top → poste en
+  ~0,15 s, messages OK, horloges identiques, aucune erreur console. **Pas encore testé sur de
+  vrais téléphones.** Les règles de la base n'autorisent que `events/<code>` (pas de liste
+  des codes possible).
+- Tests Claude : l'environnement cloud « logiciel_coordo » autorise la base Firebase et
+  www.gstatic.com. `outils/verifier-evenement.js` force le mode local (n'écrit jamais dans la
+  vraie base). Après un test en ligne, supprimer les données de test
+  (`curl -X DELETE <databaseURL>/events/<CODE>.json`).
 - Sécurité V1 : le code live à 6 caractères donne accès en lecture et, techniquement, en écriture.
 - Aucun retour terrain enregistré à ce jour.
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
@@ -94,8 +101,8 @@ Voir `docs/cahier-des-charges.md`.
   vrai événement.
 
 ## Feuille de route (par priorité)
-1. **Brancher Firebase** (Alexandre crée le projet, voir `docs/firebase.md`, Claude inscrit la
-   config) puis tester régie + 2-3 téléphones en 4G et en wifi.
+1. ~~Brancher Firebase~~ (fait le 16/12/2026). Reste : tester régie + 2-3 vrais téléphones
+   en 4G et en wifi (`docs/protocole-test.md`), depuis le site en ligne (GitHub Pages).
 2. **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne
    (voir `docs/protocole-test.md`) et corriger.
 3. **Verrouiller l'écriture** à la seule régie (règles Firebase / jeton régie).

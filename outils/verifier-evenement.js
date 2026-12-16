@@ -94,6 +94,8 @@ if (!Array.isArray(data.items) || !data.items.length) errors.push('Aucun éléme
     localStorage.setItem('coordo.lib', JSON.stringify([{ id: 'everif', name: d.event.name, date: d.event.date, lieu: d.event.lieu, count: 0, updated: Date.now() }]));
     localStorage.setItem('coordo.ui', JSON.stringify({ tab: 'conducteur', view: 'tous', hideEmpty: false }));
   }, ev);
+  // Toujours en mode local : la vérification n'écrit jamais dans la vraie base Firebase.
+  await ctx.route('**/js/firebase-config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.COORDO_FIREBASE = null;' }));
   const watch = p => { p.on('console', m => { if (m.type() === 'error') consoleErr.push(m.text()); }); p.on('pageerror', e => consoleErr.push(String(e))); };
   const url = p => BASE + p;
 
