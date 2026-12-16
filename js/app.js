@@ -144,7 +144,7 @@ function libStore(d) {
 function libLoad(id) { try { const raw = localStorage.getItem(evKey(id)); return raw ? normalize(JSON.parse(raw)) : null; } catch (e) { return null; } }
 function libAdd(d, name, keepRetex) {
   const retex = keepRetex && d.retex ? d.retex : null; delete d.retex;
-  d = normalize(d); d.id = 'e' + uid(); d.liveCode = ''; if (name) d.event.name = name; libStore(d);
+  d = normalize(d); d.id = 'e' + uid(); d.liveCode = ''; d.regieKey = ''; if (name) d.event.name = name; libStore(d);
   if (retex && retex.length) localStorage.setItem('coordo.retex.' + d.id, JSON.stringify(retex));
   return d.id;
 }
@@ -608,10 +608,12 @@ function livePlan() {
       of: r.sub ? (names[r.itemId] || '') : '', naming: r.naming || '', wavelight: r.wavelight || '', notes: r.notes || '', type: r.type || (r.main ? 'bloc' : '') };
   });
   if (!S.liveCode) { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; S.liveCode = Array.from({ length: 6 }, () => a[Math.floor(Math.random() * a.length)]).join(''); save(); flushSave(); }
+  // clé régie : secret qui seul permet d'écrire dans le live (gardé dans l'événement, jamais dans le plan partagé)
+  if (!S.regieKey) { const b = new Uint8Array(12); crypto.getRandomValues(b); S.regieKey = Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); save(); flushSave(); }
   return { event: S.event, eventId: S.id, code: S.liveCode, postes: S.postes.map(p => ({ id: p.id, label: p.label })), rows: out, publishedAt: Date.now() };
 }
 function publishLive() {
-  try { localStorage.setItem('coordo.liveplan.' + S.id, JSON.stringify(livePlan())); }
+  try { const plan = livePlan(); localStorage.setItem('coordo.liveplan.' + S.id, JSON.stringify(plan)); localStorage.setItem('coordo.regiekey.' + plan.code, S.regieKey); }
   catch (e) { alert('Impossible de préparer le live : ' + e.message); return; }
   window.open('live.html?regie=1&e=' + encodeURIComponent(S.id), 'coordo-regie-' + S.id);
 }

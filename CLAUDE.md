@@ -94,7 +94,12 @@ Voir `docs/cahier-des-charges.md`.
   www.gstatic.com. `outils/verifier-evenement.js` force le mode local (n'écrit jamais dans la
   vraie base). Après un test en ligne, supprimer les données de test
   (`curl -X DELETE <databaseURL>/events/<CODE>.json`).
-- Sécurité V1 : le code live à 6 caractères donne accès en lecture et, techniquement, en écriture.
+- Verrouillage de l'écriture à la régie (16/12/2026) : clé régie secrète (`regieKey` de
+  l'événement, `coordo.regiekey.<code>` dans le navigateur) + connexion anonyme Firebase +
+  règles `database.rules.json` (secrets/, admins/, events/). Testé sur le simulateur Firebase
+  (`outils/tests/verrou-regie.js`, 17 contrôles OK). Tant que la connexion anonyme et les
+  règles ne sont pas activées dans la console, la régie marche comme avant et affiche
+  « ⚠ Écriture NON verrouillée ». Procédure : `docs/firebase.md` § 5.
 - Aucun retour terrain enregistré à ce jour.
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
   preparer-evenement, format documenté, script de vérification). Pas encore utilisé sur un
@@ -105,7 +110,8 @@ Voir `docs/cahier-des-charges.md`.
    en 4G et en wifi (`docs/protocole-test.md`), depuis le site en ligne (GitHub Pages).
 2. **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne
    (voir `docs/protocole-test.md`) et corriger.
-3. **Verrouiller l'écriture** à la seule régie (règles Firebase / jeton régie).
+3. ~~Verrouiller l'écriture~~ (code fait le 16/12/2026). Reste : Alexandre active la connexion
+   anonyme puis publie `database.rules.json` (`docs/firebase.md` § 5), Claude vérifie.
 4. **Robustesse réseau** : que se passe-t-il si la connexion tombe en régie ou sur un poste ?
    Reprise automatique, indicateur de connexion bien visible.
 5. **Plan B papier** : s'assurer que l'impression PDF et l'export Excel du conducteur restent

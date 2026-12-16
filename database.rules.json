@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "events": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && root.child('admins').child($code).child(auth.uid).exists()"
+      }
+    },
+    "secrets": {
+      "$code": {
+        ".read": false,
+        ".write": "auth != null && !data.exists() && newData.isString() && newData.val().length >= 16"
+      }
+    },
+    "admins": {
+      "$code": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && newData.isString() && newData.val() === root.child('secrets').child($code).val()"
+        }
+      }
+    }
+  }
+}

@@ -16,7 +16,10 @@
    « contrainte fixe menacée » et les propositions de rattrapage.
 6. Couper le wifi d'un téléphone 30 secondes, le remettre : le poste doit se resynchroniser seul.
 7. Annuler un top, supprimer une ligne, changer une durée : vérifier que les postes suivent.
-8. Ouvrir le journal / RETEX : vérifier que tout est enregistré, tester l'export Excel.
+8. Verrouillage : vérifier « 🔒 Écriture verrouillée » en régie. Sur un 2e ordinateur, ouvrir
+   `live.html?regie=1&code=XXXXXX` : il doit être en LECTURE SEULE (un TOP n'a aucun effet).
+   Coller la clé régie (« Clé régie » → Prendre la main) : il doit pouvoir topper.
+9. Ouvrir le journal / RETEX : vérifier que tout est enregistré, tester l'export Excel.
 
 ## À noter pendant le test
 Pour chaque problème : ce que tu faisais, ce que tu attendais, ce qui s'est passé, sur quel

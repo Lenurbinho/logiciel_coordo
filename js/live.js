@@ -26,6 +26,8 @@ function genCode() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = ''; fo
 const EV = P.get('e') || '';
 const PLAN_KEY = EV ? 'coordo.liveplan.' + EV : 'coordo.liveplan';
 function readLocalPlan() { try { return JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); } catch (e) { return null; } }
+/* Clé régie : secret posé par l'éditeur au passage en LIVE (jamais envoyé aux postes ni dans les liens) */
+const regieKey = () => localStorage.getItem('coordo.regiekey.' + CODE) || '';
 let CODE = (P.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 if (!CODE && (ROLE === 'regie' || ROLE === 'journal')) {
   const lp = readLocalPlan();
@@ -49,7 +51,11 @@ function parseFirebaseSnippet(txt) {
 
 /* ---------------- Couche de synchronisation ---------------- */
 const Sync = {
-  mode: 'local', offset: 0, connected: true, db: null, listeners: [],
+  mode: 'local', offset: 0, connected: true, db: null, listeners: [], last: {},
+  // Verrouillage : seule la régie qui détient la « clé régie » peut écrire (voir docs/firebase.md).
+  // lock : 'ok' (écriture autorisée), 'readonly' (pas de clé / clé refusée), 'open' (auth anonyme
+  // pas activée dans Firebase : écriture non verrouillée), '' (poste / journal : lecture seule).
+  lock: '', lockMsg: '',
   key() { return 'coordo.live.data.' + CODE; },
   async init() {
     const fc = fbConfig();
@@ -59,25 +65,61 @@ const Sync = {
         await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js');
         firebase.initializeApp(fc.cfg);
         this.db = firebase.database();
+        // Tests automatiques uniquement : simulateur Firebase local (jamais défini en usage normal)
+        if (window.COORDO_FIREBASE_EMU) this.db.useEmulator('127.0.0.1', window.COORDO_FIREBASE_EMU.db);
         this.mode = 'firebase'; this.cfgFrom = fc.from;
         this.db.ref('.info/serverTimeOffset').on('value', s => { this.offset = s.val() || 0; });
         this.db.ref('.info/connected').on('value', s => { this.connected = !!s.val(); showConn(); });
-        this.db.ref('events/' + CODE).on('value', s => this.emit(s.val() || {}));
+        if (ROLE === 'regie') await this.claim();
+        this.db.ref('events/' + CODE).on('value', s => this.emit(s.val() || {}), e => { console.warn(e); this.fbError = String(e.message || e); });
         return;
       } catch (e) { console.error(e); this.fbError = String(e.message || e); }
     }
-    this.mode = 'local';
+    this.mode = 'local'; this.lock = ROLE === 'regie' ? 'ok' : '';
     window.addEventListener('storage', e => { if (e.key === this.key()) this.emit(this.readLocal()); });
     setTimeout(() => this.emit(this.readLocal()), 0);
+  },
+  /* La régie s'identifie (compte anonyme Firebase) puis prouve qu'elle connaît la clé régie :
+     secrets/<code> = clé (posée une seule fois, illisible) ; admins/<code>/<uid> = clé (acceptée
+     seulement si elle est identique). Les règles Firebase n'autorisent ensuite l'écriture dans
+     events/<code> qu'aux appareils inscrits dans admins/<code>. */
+  async claim() {
+    const rk = regieKey();
+    try {
+      await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js');
+      if (window.COORDO_FIREBASE_EMU) firebase.auth().useEmulator('http://127.0.0.1:' + window.COORDO_FIREBASE_EMU.auth, { disableWarnings: true });
+      const cred = await firebase.auth().signInAnonymously();
+      this.uid = cred.user.uid;
+    } catch (e) {
+      // Connexion anonyme pas activée dans la console Firebase : on reste comme avant (non verrouillé)
+      this.lock = 'open'; this.lockMsg = 'Connexion anonyme non activée dans Firebase (' + (e.code || e.message) + ').';
+      return;
+    }
+    if (!rk) { this.lock = 'readonly'; this.lockMsg = 'Aucune clé régie sur cet appareil.'; return; }
+    try { await this.db.ref('secrets/' + CODE).set(rk); } catch (e) { /* clé déjà posée : normal */ }
+    try { await this.db.ref('admins/' + CODE + '/' + this.uid).set(rk); this.lock = 'ok'; this.lockMsg = ''; }
+    catch (e) {
+      // Règles pas encore mises à jour (pas de chemin admins) : on regarde si l'écriture reste ouverte
+      if (await this.writeOpen()) { this.lock = 'open'; this.lockMsg = 'Règles Firebase pas encore mises à jour.'; }
+      else { this.lock = 'readonly'; this.lockMsg = 'Clé régie refusée pour le code ' + CODE + '.'; }
+    }
+  },
+  async writeOpen() {
+    try { await this.db.ref('events/' + CODE + '/ping').set(Date.now()); await this.db.ref('events/' + CODE + '/ping').remove(); return true; } catch (e) { return false; }
   },
   readLocal() { try { return JSON.parse(localStorage.getItem(this.key()) || '{}'); } catch (e) { return {}; } },
   now() { return Date.now() + this.offset; },
   set(path, val) {
-    if (this.mode === 'firebase') return this.db.ref('events/' + CODE + '/' + path).set(clean(val));
+    if (ROLE === 'regie' && this.lock === 'readonly') {
+      flash('Régie en lecture seule : colle la clé régie (Plan & synchronisation) pour prendre la main');
+      return this.emit(this.last); // on annule la modification locale
+    }
+    if (this.mode === 'firebase') return this.db.ref('events/' + CODE + '/' + path).set(clean(val))
+      .catch(e => { console.warn(e); flash('⚠ Écriture refusée par Firebase : ' + (e.code || e.message)); this.emit(this.last); });
     const d = this.readLocal(); d[path] = val; localStorage.setItem(this.key(), JSON.stringify(d)); this.emit(d);
   },
   on(cb) { this.listeners.push(cb); },
-  emit(d) { this.listeners.forEach(cb => cb(d)); },
+  emit(d) { this.last = d; this.listeners.forEach(cb => cb(d)); },
 };
 function clean(o) { return JSON.parse(JSON.stringify(o, (k, v) => (v === undefined ? null : v))); }
 function loadScript(src) { return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('Chargement impossible : ' + src)); document.head.appendChild(s); }); }
@@ -206,6 +248,11 @@ function regieInit() {
           <div id="sync-info" class="hint"></div>
           <button class="b" id="btn-republish">Recharger le conducteur depuis l'éditeur</button>
           <button class="b danger" id="btn-reset">Remettre le live à zéro</button>
+          <details id="rk-box"><summary>Clé régie (reprendre la main depuis un autre appareil)</summary>
+            <p class="hint">Seul un appareil qui possède la clé régie peut modifier le live. Note-la (ou garde l'export .json de l'événement) : sur un autre ordinateur, ouvre <b>live.html?regie=1&amp;code=${CODE}</b> et colle-la ici. Ne la donne pas aux postes.</p>
+            <p>Clé de cet appareil : <code id="rk-show">••••••••</code> <button class="b small" id="rk-reveal">Afficher</button></p>
+            <input id="rk-input" placeholder="Coller la clé régie…" autocomplete="off"> <button class="b primary" id="rk-take">Prendre la main</button>
+          </details>
           <details><summary>Réglages Firebase</summary>
             <p class="hint">Colle ici la configuration copiée depuis la console Firebase (bloc <code>const firebaseConfig = {…}</code>). Elle est gardée dans ce navigateur et transmise aux postes par leurs liens.</p>
             <textarea id="fb-text" rows="7"></textarea>
@@ -269,6 +316,7 @@ function flash(t) { const el = document.createElement('div'); el.className = 'to
 let lastSig = {};
 function setHtml(id, html) { if (lastSig[id] === html) return; lastSig[id] = html; $(id).innerHTML = html; }
 function regieRender(force) {
+  renderLockBanner();
   if (!PLAN) { setHtml('rg-now', '<div class="empty">Aucun conducteur reçu. Ouvre l\'éditeur (index.html), onglet Conducteur, puis « ▶ Passer en LIVE ».</div>'); return; }
   if (force) lastSig = {};
   const now = Sync.now(), nowS = tod(now);
@@ -318,8 +366,21 @@ function regieRender(force) {
   const m = LIVE.msg;
   $('msg-last').innerHTML = m && m.text ? `Affiché : « <b>${esc(m.text)}</b> » → ${esc(m.to === 'all' ? 'tous' : posteLabel(m.to))} (${fmtT(tod(m.at))})` : 'Aucun message affiché.';
   $('sync-info').innerHTML = Sync.mode === 'firebase'
-    ? `Synchronisation <b>en ligne</b> (Firebase, config. ${esc(Sync.cfgFrom)}). Horloge serveur : correction ${Math.round(Sync.offset)} ms.`
+    ? `Synchronisation <b>en ligne</b> (Firebase, config. ${esc(Sync.cfgFrom)}). Horloge serveur : correction ${Math.round(Sync.offset)} ms.<br>${lockText()}`
     : `<b>Mode local</b> : les postes ne fonctionnent que dans ce même navigateur, sur cet ordinateur.${Sync.fbError ? '<br>Erreur Firebase : ' + esc(Sync.fbError) : ''}`;
+}
+function lockText() {
+  if (Sync.lock === 'ok') return '<span class="lock ok">🔒 Écriture verrouillée : seule cette régie (et celles qui ont la clé) peut modifier le live.</span>';
+  if (Sync.lock === 'open') return `<span class="lock warn">⚠ Écriture NON verrouillée : ${esc(Sync.lockMsg)} Voir docs/firebase.md.</span>`;
+  if (Sync.lock === 'readonly') return `<span class="lock ko">⛔ Régie en LECTURE SEULE : ${esc(Sync.lockMsg)} Colle la clé régie ci-dessous (« Clé régie ») pour prendre la main.</span>`;
+  return '';
+}
+function renderLockBanner() {
+  const el = $('rg-alert'); if (!el) return;
+  const html = Sync.lock === 'readonly' ? `<div class="lock-banner">⛔ RÉGIE EN LECTURE SEULE — ${esc(Sync.lockMsg)} Ouvre « Clé régie » à droite et colle la clé pour prendre la main.</div>` : '';
+  let b = document.getElementById('lock-banner-wrap');
+  if (!b) { b = document.createElement('div'); b.id = 'lock-banner-wrap'; el.parentNode.insertBefore(b, el); }
+  if (b.innerHTML !== html) b.innerHTML = html;
 }
 function cuesTable(r) {
   const c = PLAN.postes.filter(p => cueOf(r, p.id));
@@ -387,6 +448,12 @@ function regieEvents() {
   const fc = fbConfig(); if (fc && fc.from === 'navigateur') $('fb-text').value = JSON.stringify(fc.cfg, null, 1);
   $('fb-save').onclick = () => { const c = parseFirebaseSnippet($('fb-text').value); if (!c) { alert('Configuration non reconnue : il faut le bloc firebaseConfig avec « databaseURL ».'); return; } localStorage.setItem('coordo.fbcfg', JSON.stringify(c)); location.reload(); };
   $('fb-del').onclick = () => { localStorage.removeItem('coordo.fbcfg'); location.reload(); };
+  $('rk-reveal').onclick = () => { $('rk-show').textContent = regieKey() || '(aucune clé sur cet appareil)'; };
+  $('rk-take').onclick = () => {
+    const k = $('rk-input').value.trim().replace(/\s+/g, '');
+    if (k.length < 16) { alert('Clé régie trop courte : copie-la en entier.'); return; }
+    localStorage.setItem('coordo.regiekey.' + CODE, k); location.reload();
+  };
 }
 function sendMsg(text) { LIVE.msg = { id: Math.random().toString(36).slice(2, 8), text, to: $('msg-to').value || 'all', at: Sync.now() }; jlog({ type: 'msg', text, to: LIVE.msg.to }); pushLive(); flash('Message envoyé'); }
 function addNote(text, rowId) {

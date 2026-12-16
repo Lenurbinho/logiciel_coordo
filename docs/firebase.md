@@ -47,8 +47,58 @@ Avec Firebase, le DJ, le speaker, l'écran… suivent sur **leur propre appareil
   (ces informations ne sont pas secrètes : elles identifient la base, elles ne donnent
   pas de droits d'administration).
 
+## 5. Verrouiller l'écriture à la régie (à faire une fois)
+Sans ce réglage, toute personne qui connaît le code à 6 caractères pourrait modifier le live.
+**Faire les deux étapes dans cet ordre** (sinon la régie ne pourrait plus écrire) :
+
+1. **Activer la connexion anonyme** : menu de gauche **Créer** (*Build*) → **Authentication**
+   → **Commencer** → onglet **Sign-in method** (*Mode de connexion*) → **Anonyme** → activer →
+   **Enregistrer**.
+2. **Remplacer les règles** : **Realtime Database** → onglet **Règles** → tout effacer → coller
+   le contenu du fichier `database.rules.json` du projet (ci-dessous) → **Publier**.
+
+```json
+{
+  "rules": {
+    "events": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && root.child('admins').child($code).child(auth.uid).exists()"
+      }
+    },
+    "secrets": {
+      "$code": {
+        ".read": false,
+        ".write": "auth != null && !data.exists() && newData.isString() && newData.val().length >= 16"
+      }
+    },
+    "admins": {
+      "$code": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && newData.isString() && newData.val() === root.child('secrets').child($code).val()"
+        }
+      }
+    }
+  }
+}
+```
+
+Vérification : en régie, carte « Plan & synchronisation », on doit lire
+**🔒 Écriture verrouillée**. Si on lit « ⚠ Écriture NON verrouillée », une des deux étapes manque.
+
+### Comment ça marche
+- Au premier passage en LIVE, l'éditeur crée une **clé régie** secrète (gardée dans l'événement
+  et dans le navigateur de la régie). Elle n'est jamais envoyée aux postes ni mise dans les liens.
+- La régie s'enregistre auprès de Firebase avec cette clé ; seuls les appareils enregistrés
+  avec la bonne clé peuvent écrire. Les postes lisent sans aucune connexion.
+- **Changer d'ordinateur de régie** (panne, ordinateur de secours) : sur le nouvel ordinateur,
+  ouvrir `live.html?regie=1&code=XXXXXX` → la régie s'affiche **en lecture seule** → carte
+  « Plan & synchronisation » → « Clé régie » → coller la clé → **Prendre la main**.
+  La clé se lit sur l'ordinateur d'origine au même endroit (bouton « Afficher »).
+  Conseil : noter la clé de l'événement avant le jour J, ou garder l'export .json de l'événement.
+
 ## Bon à savoir
 - Offre gratuite (Spark) : largement suffisante (environ 100 appareils connectés en même temps).
-- Sécurité V1 : toute personne qui connaît le **code à 6 caractères** de l'événement peut
-  lire le live (et, techniquement, écrire). Ne diffuse les liens qu'aux postes concernés.
-  Une V2 pourra verrouiller l'écriture à la seule régie.
+- Toute personne qui connaît le **code à 6 caractères** peut **lire** le live (c'est voulu :
+  les postes n'ont rien à saisir). Une fois l'étape 5 faite, seule la régie peut **écrire**.
