@@ -4,10 +4,12 @@ Fichier à importer : `2027-01-30_meeting-eure.json` (Coordo → Mes événement
 Samedi 30 janvier 2027 — Stade couvert Jesse Owens, Val-de-Reuil.
 
 Sources : dossier Google Drive « Animations/2027/Meeting de l'Eure » :
+
 - `horaires meeting 2027 au 13122026.xlsx` (horaire) ;
 - `Naming épreuves (2).xlsx` (namings, mis à jour le 16/12) ;
 - `EURE meeting 2027 plateau 15 decembre.xlsx` (plateau provisoire) ;
 - `Records du Meeting de l'Eure + autres.xlsx` (records).
+
 Le fichier est fabriqué par `evenements/sources/2027-01-30_meeting-eure.py`.
 
 ## 0. Mise à jour du 16/12/2026 (documents du Drive)
@@ -21,8 +23,7 @@ Le fichier est fabriqué par `evenements/sources/2027-01-30_meeting-eure.py`.
 - **Plateau du 15/12** recopié dans les notes. Écarts avec l'horaire :
   - **1500m F : 11 athlètes + 1 lièvre** (l'horaire en prévoit 10) ;
   - **3000m F : 10 athlètes + 2 lièvres** (12 en piste au lieu de 10).
-
-  Présentation au rideau encore plus serrée (2' pour 11-12 personnes) : faut-il présenter les lièvres ?
+    → Présentation au rideau encore plus serrée (2' pour 11-12 personnes) : faut-il présenter les lièvres ?
   - 800m H : 8 + 1 lièvre (9 en piste).
   - 400m H : 7 athlètes pour 8 places (finales A + B à 4).
   - 600m H : 1 seul athlète confirmé sur 6.
