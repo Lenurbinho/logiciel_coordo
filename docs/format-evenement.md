@@ -89,7 +89,15 @@ dans `js/app.js` et les adapter.
 ```json
 { "type": "concours", "name": "Perche Femmes", "time": 60600, "dur": 6300, "routine": "concours", "zone": "c1" }
 ```
-- `time` = heure de début, `dur` = durée totale (fin estimée = début + durée ; défaut 1 h).
+- `time` = heure de début, `dur` = durée jusqu'à la **fin prévue par l'horaire officiel**
+  (fin = début + durée ; défaut 1 h). Si l'horaire ne donne pas de fin : `"noEnd": true`.
+- `athletes` (facultatif) : nombre d'athlètes au départ. Pour la **longueur et le triple**
+  (nom contenant « longueur », « triple », « long jump » ou « triple jump ») : 1 essai = 75"
+  par athlète ; 6 essais, 8 athlètes max à partir du 4e. Le conducteur ajoute les lignes
+  « Fin 1er essai … Fin 6e essai (fin estimée) » (en italique, sans top, visibles en régie
+  seulement) et la fin estimée = fin du 6e essai. Si elle s'écarte de la fin officielle
+  (`dur`, sauf `noEnd`) d'au moins 15", le conducteur et `verifier-evenement.js` le signalent.
+  Ex. : 10 athlètes, début 17:00 → fin 1er essai 17:12:30, fin 3e 17:37:30, fin 6e 18:07:30.
 - Un concours tourne « en fond » dans sa colonne de zone : il ne bloque pas la suite.
 
 ### Bloc (tout ce qui n'est pas une épreuve)

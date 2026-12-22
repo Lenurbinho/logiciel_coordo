@@ -537,8 +537,18 @@ function regieRender(force) {
   setHtml('rg-alert', fixedAlert(rows));
   // liste à venir (40 lignes)
   const list = rows.filter(r => r.state === 'todo' || r.state === 'skipped').filter(r => r.i > LIVE.cur).slice(0, 45);
+  // repères « fin d'essai » des concours horizontaux (régie seulement, pas de top) : décalés comme le début du concours
+  const lastP = list.length ? list[list.length - 1].proj : null;
+  const marks = (PLAN.marks || []).map(m => {
+    const mr = rows.find(r => r.itemId === m.itemId && r.main); if (!mr || mr.skip) return null;
+    const start = mr.state === 'done' ? (mr.real != null ? mr.real : mr.t) : mr.proj;
+    const proj = start + (m.t - mr.t);
+    return Object.assign({ mark: true, proj, delta: proj - m.t }, m);
+  }).filter(m => m && m.proj >= nowS && (lastP == null || m.proj <= lastP));
+  const shown = list.concat(marks).sort((a, b) => (a.proj != null ? a.proj : a.t) - (b.proj != null ? b.proj : b.t) || (a.mark ? 1 : 0) - (b.mark ? 1 : 0));
   setHtml('rg-list', `<table class="lt"><thead><tr><th>Prévu</th><th>Projeté</th><th>Durée</th><th>Action</th>${PLAN.postes.map(p => `<th>${lab(p)}</th>`).join('')}</tr></thead><tbody>
-    ${list.map(r => `<tr class="${kindClass(r)} ${r.state} ${r.fixed ? 'fixed' : ''} ${r.threat ? 'threat' : ''}" data-row="${r.i}">
+    ${shown.map(r => r.mark ? `<tr class="k-essai mark"><td class="tm">${fmtT(r.t)}</td><td class="tm">${r.delta >= 15 ? `<b class="late">${fmtT(r.proj)}</b>` : fmtT(r.proj)}</td><td class="tm"></td>
+      <td class="ac">${esc(r.label)}</td>${PLAN.postes.map(() => '<td></td>').join('')}</tr>` : `<tr class="${kindClass(r)} ${r.state} ${r.fixed ? 'fixed' : ''} ${r.threat ? 'threat' : ''}" data-row="${r.i}">
       <td class="tm">${fmtT(r.t)}</td><td class="tm">${r.state === 'skipped' ? '—' : (r.delta >= 15 ? `<b class="late">${fmtT(r.proj)}</b>` : fmtT(r.proj))}</td>
       <td class="tm">${r.state === 'skipped' ? 'supprimé' : fmtD(r.dur)}</td>
       <td class="ac">${lab(r)} ${tagsHtml(r)}${r.threat ? `<div class="thr">⚠ menacé : ${fmtD(r.threat)} de retard</div>` : ''}</td>

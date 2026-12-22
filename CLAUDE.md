@@ -34,6 +34,12 @@ Outil de coordination (« topage ») pour événements sportifs, surtout l'athl�
 - En cas de retard : **rattraper progressivement**, en raccourcissant / supprimant
   d'abord les séquences **secondaires**, sans jamais déplacer une contrainte fixe.
 - Connexion internet (4G/5G/wifi) supposée stable sur site.
+- **Concours horizontaux (longueur, triple)** — règle d'Alexandre du 22/12/2026 : 1 essai = **75"
+  max par athlète** (temps entre 2 sauteurs). 10 athlètes, début 17:00 → 2e essai à 17:12:30.
+  6 essais, 8 athlètes max à partir du 4e. Le conducteur affiche « Fin 1er essai … Fin 6e essai
+  (fin estimée) » en italique (pas de top ; en live : régie seulement, décalées avec le retard).
+  Toujours **signaler l'écart** entre la fin calculée et la fin de concours de l'horaire
+  officiel (si indiquée). Champ `athletes` de l'élément ; `noEnd: true` = pas de fin officielle.
 - Modèle de référence : conducteur Google Sheets du Meeting de l'Eure Crédit Mutuel 2026
   (colonnes N° / Heure / Durée / Action / DJ / Speaker / Écran géant / Comp 1-2-3,
   routines présentation → start-list → line-up → épreuve → résultat, calcul à rebours
@@ -66,7 +72,8 @@ vérification → livraison).
   Bibliothèque dans localStorage : `coordo.lib` (index) + `coordo.ev.<id>` (un événement).
   L'événement ouvert est dans l'adresse (`#e=<id>`) → plusieurs onglets possibles.
   Chaque événement a son code live (`liveCode`). « Passer en LIVE » écrit le plan dans
-  `coordo.liveplan.<id>` et ouvre `live.html?regie=1&e=<id>`.
+  `coordo.liveplan.<id>` et ouvre `live.html?regie=1&e=<id>`. Le plan contient `rows` (lignes
+  à toper) et `marks` (repères « fin d'essai », affichés en régie seulement).
 - `live.html` + `js/live.js` : régie (`?regie=1`), postes (`?code=…&poste=…`), accueil.
   Projection du retard : une ligne démarre au plus tôt à son heure prévue et après la fin de
   la précédente (le retard se résorbe dans les trous) ; une ligne FIXE ne bouge jamais

@@ -220,3 +220,6 @@ table.jt tr.skipped td{opacity:.45;text-decoration:line-through}
 .ps-card.armcard.last{border-color:var(--danger)}
 .ps-card.armcard.last .armbig{color:var(--danger);animation:blink .5s infinite}
 .ps-card.armcard.other{opacity:.85}
+
+/* repères « fin d'essai » (concours horizontaux) : informatifs, pas de top */
+.lt tr.mark td{font-style:italic;opacity:.75;font-size:.92em;border-left-color:transparent}

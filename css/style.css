@@ -78,6 +78,7 @@ tr.k-tunnel td.a,tr.k-tunnel td.cue{background:var(--c-tunnel)}
 tr.k-alerte td.a,tr.k-alerte td.cue{background:var(--c-alerte)}
 tr.k-technique td.a,tr.k-technique td.cue{background:var(--c-technique)}
 tr.k-info td{color:var(--muted);font-style:italic;font-weight:400}
+tr.k-essai td{color:var(--muted);font-style:italic;font-weight:400;font-size:.92em}
 tr.k-autre td.a{background:#fff}
 tr.fixe td.t{background:#c62828 !important;color:#fff}
 tr.clash td.t{outline:3px solid #ff6d00;outline-offset:-3px}

@@ -33,7 +33,7 @@ const DEF_ZONES = ['piste', 'c1', 'c2'];
 const DEF_ROUTINES = ['reg', 'int-serie', 'int-finale', 'concours', 'aucune'];
 const CATS = ['autre', 'partenaires', 'tunnel', 'animation', 'ceremonie', 'protocole', 'alerte', 'technique'];
 const KINDS = ['presentation', 'startlist', 'lineup', 'resultat', 'autre'];
-const ITEM_KEYS = ['id', 'type', 'name', 'naming', 'time', 'chain', 'dur', 'routine', 'zone', 'fixed', 'priority', 'wavelight', 'notes', 'cues', 'category'];
+const ITEM_KEYS = ['id', 'type', 'name', 'naming', 'time', 'chain', 'dur', 'routine', 'zone', 'fixed', 'priority', 'wavelight', 'notes', 'cues', 'category', 'athletes', 'noEnd'];
 
 if (!data.event || !data.event.name) errors.push('« event.name » manquant (nom de l\'événement).');
 if (data.event && data.event.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.event.date)) errors.push('« event.date » doit être au format AAAA-MM-JJ.');
@@ -110,6 +110,8 @@ if (!Array.isArray(data.items) || !data.items.length) errors.push('Aucun éléme
       nBlocs: S.items.filter(i => i.type === 'bloc').length, nRows: rows.length,
       start: rows.length ? rows[0].t : null, end: rows.reduce((a, r) => Math.max(a, r.t + (r.dur || 0)), 0),
       clashes: rows.filter(r => r.clash).map(r => ({ t: r.t, label: r.label, of: name(r.itemId), with: r.clashWith, s: r.clash })),
+      gaps: rows.filter(r => r.endGap).map(r => ({ of: name(r.itemId), t: r.t, off: r.endOfficial, gap: r.endGap })),
+      essais: rows.filter(r => r.kind === 'essai').length,
       fixed: rows.filter(r => r.fixed && r.main).map(r => ({ t: r.t, label: r.label })),
       noTime: S.items.filter(i => times[i.id] == null).map(i => i.name),
       plan: window.COORDO.livePlan().rows.length,
@@ -145,6 +147,9 @@ function finish(r) {
     r.fixed.forEach(f => console.log(`  • ${fmtT(f.t)}  ${f.label}`));
     console.log(`Chevauchements (${r.clashes.length}) :` + (r.clashes.length ? '' : ' aucun'));
     r.clashes.forEach(c => console.log(`  ⚠ ${fmtT(c.t)}  ${c.label}${c.of && c.of !== c.label ? ' (' + c.of + ')' : ''} — empiète de ${c.s}" sur « ${c.with} »`));
+    if (r.essais) console.log(`Lignes « fin d'essai » (longueur / triple) : ${r.essais}`);
+    console.log(`Fins de concours calculées ≠ horaire officiel (${r.gaps.length}) :` + (r.gaps.length ? '' : ' aucune'));
+    r.gaps.forEach(g => console.log(`  ⚠ ${g.of} : fin calculée ${fmtT(g.t)}, horaire officiel ${fmtT(g.off)} → ${g.gap > 0 ? '+' : '−'}${Math.floor(Math.abs(g.gap) / 60)}'${String(Math.abs(g.gap) % 60).padStart(2, '0')}"`));
     console.log('Captures : ' + outDir);
   }
   warns.forEach(w => console.log('⚠ ' + w));

@@ -117,10 +117,10 @@ function normalize(d) {
 }
 function normItem(it, d) {
   it = Object.assign({ id: uid(), type: 'course', name: '', naming: '', time: null, chain: false, dur: null,
-    routine: '', zone: '', fixed: false, priority: 'essentiel', wavelight: '', notes: '', cues: {}, category: 'autre' }, it);
+    routine: '', zone: '', fixed: false, priority: 'essentiel', wavelight: '', notes: '', cues: {}, category: 'autre', athletes: null }, it);
   if (!it.id) it.id = uid();
   if (it.type === 'course') { if (it.dur == null) it.dur = estimateRun(it.name); if (!it.routine) it.routine = 'reg'; if (!it.zone) it.zone = 'piste'; }
-  if (it.type === 'concours') { if (it.dur == null) it.dur = 3600; if (!it.routine) it.routine = 'concours'; if (!it.zone) it.zone = (d.zones[1] || d.zones[0]).id; }
+  if (it.type === 'concours') { if (it.dur == null) { it.dur = 3600; it.noEnd = true; } if (!it.routine) it.routine = 'concours'; if (!it.zone) it.zone = (d.zones[1] || d.zones[0]).id; }
   if (it.type === 'bloc') { if (it.dur == null) it.dur = 60; it.routine = ''; }
   if (it.time == null && !it.chain) it.chain = true;
   return it;
@@ -180,6 +180,18 @@ const routineById = id => S.routines.find(r => r.id === id) || null;
 const zoneById = id => S.zones.find(z => z.id === id) || null;
 
 /* ---------------- Calcul du conducteur ---------------- */
+// Concours horizontaux (longueur, triple) : 1 essai = 75" par athlète ; 6 essais, 8 athlètes max après le 3e.
+const HORIZ_RE = /longueur|triple|long jump|triple jump/i;
+const ESSAI_SEC = 75;
+function essais(it) {
+  const N = parseInt(it.athletes, 10);
+  if (it.type !== 'concours' || !HORIZ_RE.test(it.name || '') || !(N > 0)) return null;
+  const F = Math.min(N, 8); let c = 0; const out = [];
+  for (let k = 1; k <= 6; k++) { c += (k <= 3 ? N : F) * ESSAI_SEC; out.push({ n: k, at: c }); }
+  return out;
+}
+const concoursDur = it => { const e = essais(it); return e ? e[e.length - 1].at : (it.dur || 0); };
+const ordinal = k => k === 1 ? '1er' : k + 'e';
 function itemEnd(it, start) {
   if (it.type === 'concours') return start; // un concours tourne en fond : on enchaîne après son début
   const r = it.type === 'bloc' ? null : routineById(it.routine);
@@ -220,8 +232,15 @@ function buildRows() {
     push({ t, dur: it.type === 'concours' ? 0 : it.dur, kind: 'main', label: title, naming: it.naming, wavelight: it.wavelight, notes: it.notes,
       cues: mainCues, fixed: it.fixed, main: true, zone: it.zone, zoneText: it.name, type: it.type });
     if (it.type === 'concours') {
-      spans.push({ zone: it.zone, from: t, to: t + (it.dur || 0), name: it.name, itemId: it.id });
-      push({ t: t + (it.dur || 0), dur: 0, kind: 'info', label: 'Fin estimée — ' + it.name, cues: {}, sub: true });
+      spans.push({ zone: it.zone, from: t, to: t + concoursDur(it), name: it.name, itemId: it.id });
+      const es = essais(it);
+      if (es) es.forEach(e => {
+        const row = { t: t + e.at, dur: 0, kind: 'essai', label: `Fin ${ordinal(e.n)} essai${e.n === 6 ? ' (fin estimée)' : ''} — ${it.name}`, cues: {}, sub: true };
+        // écart avec la fin de concours de l'horaire officiel (si elle est indiquée)
+        if (e.n === 6 && !it.noEnd && it.dur > 0 && Math.abs(e.at - it.dur) >= 15) { row.endGap = e.at - it.dur; row.endOfficial = t + it.dur; }
+        push(row);
+      });
+      else push({ t: t + (it.dur || 0), dur: 0, kind: 'info', label: 'Fin estimée — ' + it.name, cues: {}, sub: true });
     } else {
       let a = t + (it.dur || 0);
       r.after.forEach(s => { push({ t: a, dur: s.dur, kind: s.kind || 'resultat', label: stepLabel(s.label, it.name), cues: s.cues || {}, sub: true }); a += s.dur || 0; });
@@ -314,7 +333,7 @@ function renderProgramme() {
         <td class="w-time">${it.chain ? `<span class="muted" title="Enchaîné après l'élément précédent">↳ ${fmtT(t)}</span>` : `<b>${fmtT(t)}</b>`}</td>
         <td>${typeLbl[it.type]}</td>
         <td><a href="#" data-act="item-edit" data-id="${it.id}"><b>${esc(it.name) || '<i>sans nom</i>'}</b></a>${it.naming ? `<span class="tag naming">${esc(it.naming)}</span>` : ''}${it.wavelight ? `<span class="tag">WL ${esc(it.wavelight)}</span>` : ''}</td>
-        <td>${esc(rt)}</td><td>${fmtD(it.dur)}</td><td>${esc(z)}</td>
+        <td>${esc(rt)}</td><td>${fmtD(it.type === 'concours' ? concoursDur(it) : it.dur)}</td><td>${esc(z)}</td>
         <td>${it.fixed ? '<span class="tag fixe">FIXE</span>' : ''}${it.priority === 'secondaire' ? '<span class="tag sec">secondaire</span>' : ''}${it.priority === 'sacrifiable' ? '<span class="tag sac">sacrifiable</span>' : ''}</td>
         <td class="actions"><button class="btn icon" data-act="item-up" data-i="${i}" title="Monter">↑</button><button class="btn icon" data-act="item-down" data-i="${i}" title="Descendre">↓</button>
           <button class="btn icon" data-act="item-edit" data-id="${it.id}" title="Modifier">✎</button><button class="btn icon" data-act="item-dup" data-i="${i}" title="Dupliquer">⧉</button>
@@ -336,7 +355,9 @@ function itemForm(it) {
       <input id="fi-time" ${it.chain ? "disabled" : ""} value="${it.chain ? '' : fmtT(it.time)}" placeholder="ex : 17:11 ou 17:04:30"></label>
     <label class="f"><span><input type="checkbox" id="fi-chain" ${it.chain ? 'checked' : ''}> Enchaîné après l'élément précédent</span></label>
     ${it.type === 'concours'
-      ? `<label class="f">Fin estimée<input id="fi-end" value="${it.time != null && !it.chain ? fmtT(it.time + (it.dur || 0)) : ''}" placeholder="ex : 19:10"></label>`
+      ? `<label class="f">Fin prévue (horaire officiel)<input id="fi-end" value="${it.time != null && !it.chain && !it.noEnd ? fmtT(it.time + (it.dur || 0)) : ''}" placeholder="ex : 19:10"></label>
+         <label class="f">Nombre d'athlètes<input id="fi-ath" type="number" min="0" value="${it.athletes || ''}" placeholder="ex : 10"></label>
+         <p class="hint" style="grid-column:1/-1;margin:0">Longueur / triple : avec le nombre d'athlètes, Coordo ajoute les lignes « fin d'essai » (75" par athlète et par essai, 8 athlètes max après le 3e essai) et calcule la fin estimée tout seul. Si elle s'écarte de la fin prévue par l'horaire, le conducteur le signale.${essais(it) && it.time != null && !it.chain ? ` <b>Fin calculée : ${fmtT(it.time + concoursDur(it))}</b>` : ''}</p>`
       : `<label class="f">Durée ${isBloc ? '' : 'de course estimée'}<input id="fi-dur" value="${fmtD(it.dur)}" placeholder="ex : 2'15"></label>`}
     ${isBloc
       ? `<label class="f">Catégorie<select id="fi-cat">${opt(CATEGORIES, it.category)}</select></label>`
@@ -374,7 +395,9 @@ function saveItem() {
   } else it.time = null;
   if (it.type === 'concours') {
     const e = parseT(v('fi-end'));
-    if (e != null && it.time != null) it.dur = Math.max(0, e - it.time);
+    if (e != null && it.time != null) { it.dur = Math.max(0, e - it.time); it.noEnd = false; }
+    else if (!String(v('fi-end') || '').trim()) it.noEnd = true;
+    const na = parseInt(v('fi-ath'), 10); it.athletes = na > 0 ? na : null;
   } else it.dur = parseD(v('fi-dur'));
   if (it.type === 'bloc') it.category = v('fi-cat');
   else { it.routine = v('fi-routine'); it.zone = v('fi-zone'); }
@@ -452,7 +475,8 @@ function condTable(single, hideEmpty, id) {
     const label = `${esc(r.label)}${r.naming ? ` <span class="tag naming">${esc(r.naming)}</span>` : ''}${r.fixed ? ' <span class="tag fixe">FIXE</span>' : ''}${r.main && r.prio === 'secondaire' ? ' <span class="tag sec">secondaire</span>' : ''}${r.main && r.prio === 'sacrifiable' ? ' <span class="tag sac">sacrifiable</span>' : ''}`
       + (r.wavelight ? `<span class="wl">Wave light : ${esc(r.wavelight)}</span>` : '')
       + (r.notes ? `<span class="note">${esc(r.notes)}</span>` : '')
-      + (r.clash ? `<span class="clashmsg">⚠ chevauche « ${esc(r.clashWith)} » de ${fmtD(r.clash)}</span>` : '');
+      + (r.clash ? `<span class="clashmsg">⚠ chevauche « ${esc(r.clashWith)} » de ${fmtD(r.clash)}</span>` : '')
+      + (r.endGap ? `<span class="clashmsg">⚠ ${esc(endGapText(r))}</span>` : '');
     const zc = zcells.map(c => !c ? '<td class="zone"></td>' : (c.start ? `<td class="zone start">${esc(c.text)}</td>` : `<td class="zone on">│ ${esc(c.text)}</td>`)).join('');
     return `<tr class="${cls}" data-item="${r.itemId}"><td class="n">${n}</td><td class="t">${fmtT(r.t)}</td><td class="reel"></td><td class="d">${fmtD(r.dur)}</td><td class="a">${label}</td>
       ${showP.map(p => `<td class="cue">${esc((r.cues || {})[p.id] || '')}</td>`).join('')}${zc}</tr>`;
@@ -465,6 +489,7 @@ function condTable(single, hideEmpty, id) {
     <tbody>${body || `<tr><td colspan="${5 + showP.length + zones.length}" class="muted">Le programme est vide.</td></tr>`}</tbody>
   </table>`;
 }
+const endGapText = r => `fin calculée ${fmtT(r.t)}, horaire officiel ${fmtT(r.endOfficial)} → ${r.endGap > 0 ? '+' : '−'}${fmtD(Math.abs(r.endGap))}`;
 function condHead(single) {
   const { rows } = buildRows();
   const fixed = rows.filter(r => r.fixed && r.main);
@@ -481,6 +506,7 @@ function renderConducteur() {
   const { rows } = buildRows();
   const single = ui.view !== 'tous' ? S.postes.find(p => p.id === ui.view) : null;
   const clashes = rows.filter(r => r.clash);
+  const gaps = rows.filter(r => r.endGap);
   return `
   <div class="toolbar no-print">
     <label>Vue : <select data-ui="view"><option value="tous">Conducteur complet</option>${S.postes.map(p => `<option value="${p.id}"${ui.view === p.id ? ' selected' : ''}>Poste ${esc(p.label)}</option>`).join('')}</select></label>
@@ -496,6 +522,8 @@ function renderConducteur() {
   </div>
   ${clashes.length ? `<div class="alertbox no-print"><b>${clashes.length} enchaînement(s) serré(s)</b> — des lignes démarrent avant la fin de la précédente :
      <ul>${clashes.slice(0, 8).map(c => `<li>${fmtT(c.t)} « ${esc(c.main ? c.label : c.label + ' — ' + ((S.items.find(i => i.id === c.itemId) || {}).name || ''))} » chevauche « ${esc(c.clashWith)} » de ${fmtD(c.clash)}</li>`).join('')}${clashes.length > 8 ? '<li>…</li>' : ''}</ul></div>` : ''}
+  ${gaps.length ? `<div class="alertbox no-print"><b>${gaps.length} concours : fin calculée ≠ horaire officiel</b> (75" par athlète et par essai) :
+     <ul>${gaps.map(g => `<li>${esc((S.items.find(i => i.id === g.itemId) || {}).name || '')} : ${esc(endGapText(g))}</li>`).join('')}</ul></div>` : ''}
   <div class="print-main">
     ${condHead(single)}
     ${condTable(single, single && ui.hideEmpty, 'cond-table')}
@@ -552,13 +580,13 @@ function xlsxSheet(single) {
     const txt = r.kind === 'ceremonie' ? '#ffffff' : null;
     const base = { border: true, wrap: true };
     const tags = [r.naming ? '— ' + r.naming : '', r.fixed ? '[FIXE]' : '', r.main && r.prio === 'secondaire' ? '[secondaire]' : '', r.main && r.prio === 'sacrifiable' ? '[sacrifiable]' : ''].filter(Boolean).join(' ');
-    const action = r.label + (tags ? ' ' + tags : '') + (r.wavelight ? '\nWave light : ' + r.wavelight : '') + (r.notes ? '\n' + r.notes : '');
+    const action = r.label + (tags ? ' ' + tags : '') + (r.wavelight ? '\nWave light : ' + r.wavelight : '') + (r.notes ? '\n' + r.notes : '') + (r.endGap ? '\n⚠ ' + endGapText(r) : '');
     rows.push([
       { v: n, s: Object.assign({}, base, { align: 'center' }) },
       { v: fmtT(r.t), s: Object.assign({}, base, { align: 'center', bold: r.main || r.fixed, fill: r.fixed ? '#c62828' : (r.main ? '#e8eefa' : null), color: r.fixed ? '#ffffff' : null }) },
       { v: '', s: base },
       { v: fmtD(r.dur), s: Object.assign({}, base, { align: 'center' }) },
-      { v: action, s: Object.assign({}, base, { bold: r.main, size: r.main ? 11 : 10, fill, color: txt }) },
+      { v: action, s: Object.assign({}, base, { bold: r.main, italic: r.kind === 'essai' || r.kind === 'info', size: r.main ? 11 : 10, fill, color: r.kind === 'essai' ? '#555555' : txt }) },
     ].concat(showP.map(p => ({ v: (r.cues || {})[p.id] || '', s: Object.assign({}, base, { bold: r.main, fill, color: txt }) })),
       zcells.map(z => ({ v: z ? (z.start ? z.text : '│ ' + z.text) : '', s: Object.assign({}, base, { fill: z ? '#fff3c4' : null, bold: !!(z && z.start) }) }))));
   });
@@ -645,7 +673,7 @@ function doImport() {
     const low = name.toLowerCase();
     let it;
     if (/c[ée]r[ée]monie|animation|protocole/.test(low)) it = { type: 'bloc', category: /protocole/.test(low) ? 'protocole' : (/animation/.test(low) ? 'animation' : 'ceremonie'), dur: 180 };
-    else if (CONCOURS_RE.test(name)) it = { type: 'concours', routine: rcc, dur: times[1] ? Math.max(0, times[1] - times[0]) : 3600, zone: (S.zones[1] || S.zones[0]).id };
+    else if (CONCOURS_RE.test(name)) it = { type: 'concours', routine: rcc, dur: times[1] ? Math.max(0, times[1] - times[0]) : 3600, noEnd: !times[1], zone: (S.zones[1] || S.zones[0]).id };
     else it = { type: 'course', routine: rc, zone: S.zones[0].id };
     it.name = name; it.time = times[0];
     out.push(normItem(it, S));
@@ -672,7 +700,8 @@ function livePlan() {
   const { rows } = buildRows();
   const count = {};
   const names = {}; S.items.forEach(i => { names[i.id] = i.name; });
-  const out = rows.filter(r => r.kind !== 'info').map(r => {
+  const marks = rows.filter(r => r.kind === 'essai').map(r => ({ t: r.t, itemId: r.itemId, label: r.label }));
+  const out = rows.filter(r => r.kind !== 'info' && r.kind !== 'essai').map(r => {
     count[r.itemId] = (count[r.itemId] || 0) + 1;
     return { id: r.itemId + '_' + count[r.itemId], itemId: r.itemId, t: r.t, dur: r.dur || 0, kind: r.kind, label: r.label,
       cues: stripEmpty(r.cues || {}), fixed: !!r.fixed, prio: r.prio || 'essentiel', main: !!r.main, sub: !!r.sub,
@@ -681,7 +710,7 @@ function livePlan() {
   if (!S.liveCode) { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; S.liveCode = Array.from({ length: 6 }, () => a[Math.floor(Math.random() * a.length)]).join(''); save(); flushSave(); }
   // clé régie : secret qui seul permet d'écrire dans le live (gardé dans l'événement, jamais dans le plan partagé)
   if (!S.regieKey) { const b = new Uint8Array(12); crypto.getRandomValues(b); S.regieKey = Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); save(); flushSave(); }
-  return { event: S.event, eventId: S.id, code: S.liveCode, postes: S.postes.map(p => ({ id: p.id, label: p.label })), rows: out, publishedAt: Date.now() };
+  return { event: S.event, eventId: S.id, code: S.liveCode, postes: S.postes.map(p => ({ id: p.id, label: p.label })), rows: out, marks, publishedAt: Date.now() };
 }
 function publishLive() {
   try { const plan = livePlan(); localStorage.setItem('coordo.liveplan.' + S.id, JSON.stringify(plan)); localStorage.setItem('coordo.regiekey.' + plan.code, S.regieKey); }
@@ -714,7 +743,7 @@ document.addEventListener('click', e => {
     case 'zone-del': if (S.zones.length < 2) return; S.zones.splice(i, 1); break;
     case 'item-new': {
       const type = b.dataset.type;
-      openItem(normItem({ type, _new: true, chain: false, time: null, name: '', dur: type === 'bloc' ? 60 : (type === 'concours' ? 3600 : 60) }, S));
+      openItem(normItem({ type, _new: true, chain: false, time: null, name: '', dur: type === 'bloc' ? 60 : (type === 'concours' ? 3600 : 60), noEnd: type === 'concours' }, S));
       editing.chain = false; document.getElementById('modal-body').innerHTML = itemForm(editing);
       return;
     }

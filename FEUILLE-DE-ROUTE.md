@@ -38,6 +38,11 @@ rebours à la seconde et ce qui vient après.
 - ✅ Calcul à rebours depuis l'heure des épreuves, paliers de 15 secondes.
 - ✅ Contraintes **FIXES** (TV) et priorités (essentiel / secondaire / sacrifiable).
 - ✅ Détection des enchaînements serrés, vue par poste.
+- ✅ **Longueur / triple : fins d'essai** (22/12/2026) : avec le nombre d'athlètes, le conducteur
+  ajoute en italique « Fin 1er essai … Fin 6e essai » (75" par athlète et par essai, 8 athlètes
+  max après le 3e), calcule la fin estimée et **signale l'écart** avec la fin de l'horaire
+  officiel. En live, la régie voit ces repères, décalés en cas de retard ; les postes non.
+- ✅ **Lignes de présentation** : « PRÉSENTATION [NOM DE L'ÉPREUVE] — [NAMING] » (16/12/2026).
 - ✅ **Plan B papier** (16/12/2026) :
   - PDF A4 paysage avec en-têtes répétés, nom de l'événement en haut et « Page X / Y » en bas
     de chaque page, et une colonne **« Réel »** vide pour noter les heures à la main ;
@@ -163,3 +168,4 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 | 14/11/2026 | Conducteur V1, module Live (régie, postes, rattrapage, messages, QR codes) |
 | 15/11/2026 | Mes événements, journal / RETEX, affichage « en avance » |
 | 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel). Test sur vrais téléphones concluant (9 étapes OK) et plan B papier validé par Alexandre. Retour terrain : « PRÉSENTATION [NOM DE L'ÉPREUVE] » au lieu de « PRÉSENTATION ÉPREUVE » |
+| 22/12/2026 | Longueur / triple : lignes « fin d'essai » (75" par athlète et par essai, 8 max après le 3e), fin estimée calculée, alerte si elle s'écarte de l'horaire officiel |
