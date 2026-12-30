@@ -73,6 +73,7 @@ tr.k-main td.t{background:#e8eefa}
 tr.k-partenaires td.a,tr.k-partenaires td.cue{background:var(--c-partenaires)}
 tr.k-animation td.a,tr.k-animation td.cue{background:var(--c-animation)}
 tr.k-ceremonie td.a,tr.k-ceremonie td.cue{background:var(--c-ceremonie);color:#fff}
+tr.k-ceremonie td .note,tr.k-ceremonie td .wl{color:#dbe6fb}
 tr.k-protocole td.a,tr.k-protocole td.cue{background:var(--c-protocole)}
 tr.k-tunnel td.a,tr.k-tunnel td.cue{background:var(--c-tunnel)}
 tr.k-alerte td.a,tr.k-alerte td.cue{background:var(--c-alerte)}

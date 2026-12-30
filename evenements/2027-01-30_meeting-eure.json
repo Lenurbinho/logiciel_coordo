@@ -5,6 +5,44 @@
   "date": "2027-01-30",
   "lieu": "Stade couvert Jesse Owens — Val-de-Reuil"
  },
+ "postes": [
+  {
+   "id": "dj",
+   "label": "DJ",
+   "group": "AUDIO",
+   "visible": true
+  },
+  {
+   "id": "speaker",
+   "label": "Speaker",
+   "group": "AUDIO",
+   "visible": true
+  },
+  {
+   "id": "ecran",
+   "label": "Écran géant",
+   "group": "VIDÉO",
+   "visible": true
+  },
+  {
+   "id": "lumiere",
+   "label": "Lumière",
+   "group": "TECHNIQUE",
+   "visible": true
+  },
+  {
+   "id": "tv",
+   "label": "TV / Réal",
+   "group": "VIDÉO",
+   "visible": false
+  },
+  {
+   "id": "marketing",
+   "label": "Marketing",
+   "group": "PARTENAIRES",
+   "visible": true
+  }
+ ],
  "zones": [
   {
    "id": "piste",
@@ -269,7 +307,8 @@
      "kind": "resultat",
      "cues": {
       "speaker": "COMMENTAIRE / CLÔTURE",
-      "ecran": "REPLAY / RÉSULTAT"
+      "ecran": "REPLAY / RÉSULTAT",
+      "marketing": "FLEURS AU VAINQUEUR (hôtesses) + panneau si record"
      }
     }
    ]
@@ -285,7 +324,8 @@
      "cues": {
       "dj": "JINGLE",
       "speaker": "INTRO ÉPREUVE",
-      "ecran": "JINGLE ÉPREUVE"
+      "ecran": "JINGLE ÉPREUVE",
+      "lumiere": "NOIR SALLE"
      }
     },
     {
@@ -305,14 +345,16 @@
      "cues": {
       "dj": "MUSIQUE SCÉNARISÉE",
       "speaker": "PRÉSENTATION SCÉNARISÉE 1 / 8 / 2 / 7 / 3 / 6 / 4 / 5",
-      "ecran": "CAM DERRIÈRE LE DÉPART → ATHLÈTE"
+      "ecran": "CAM DERRIÈRE LE DÉPART → ATHLÈTE",
+      "lumiere": "NOIR SALLE (poursuite à confirmer)"
      }
     }
    ],
    "main": {
     "dj": "MUSIQUE COURSE",
     "speaker": "COMMENTAIRE",
-    "ecran": "SPORT"
+    "ecran": "SPORT",
+    "lumiere": "RETOUR LUMIÈRE AVANT LE DÉPART (à confirmer)"
    },
    "after": [
     {
@@ -321,7 +363,8 @@
      "kind": "resultat",
      "cues": {
       "speaker": "COMMENTAIRE / CLÔTURE",
-      "ecran": "REPLAY / RÉSULTAT"
+      "ecran": "REPLAY / RÉSULTAT",
+      "marketing": "FLEURS AU VAINQUEUR (hôtesses) + panneau si record"
      }
     },
     {
@@ -464,6 +507,62 @@
     "ecran": "SPORT"
    },
    "after": []
+  },
+  {
+   "id": "finale-rideau-noir",
+   "name": "Finale directe — rideau, NOIR SALLE",
+   "before": [
+    {
+     "label": "PRÉSENTATION ÉPREUVE",
+     "dur": 30,
+     "kind": "presentation",
+     "cues": {
+      "dj": "JINGLE",
+      "speaker": "INTRO ÉPREUVE",
+      "ecran": "JINGLE ÉPREUVE",
+      "lumiere": "NOIR SALLE"
+     }
+    },
+    {
+     "label": "START-LIST",
+     "dur": 15,
+     "kind": "startlist",
+     "cues": {
+      "dj": "TAPIS MUSICAL",
+      "speaker": "START LIST",
+      "ecran": "START LIST"
+     }
+    },
+    {
+     "label": "LINE-UP — RIDEAU INT → EXT",
+     "dur": 120,
+     "kind": "lineup",
+     "cues": {
+      "dj": "TAPIS MUSICAL / SON ENTRÉE",
+      "speaker": "PRÉSENTATION RIDEAU — INT → EXT (start réglés)",
+      "ecran": "CAM RIDEAU → ATHLÈTE",
+      "lumiere": "NOIR SALLE (poursuite à confirmer)"
+     }
+    }
+   ],
+   "main": {
+    "dj": "MUSIQUE COURSE",
+    "speaker": "COMMENTAIRE",
+    "ecran": "SPORT",
+    "lumiere": "RETOUR LUMIÈRE AVANT LE DÉPART (à confirmer)"
+   },
+   "after": [
+    {
+     "label": "ANNONCE RÉSULTAT",
+     "dur": 30,
+     "kind": "resultat",
+     "cues": {
+      "speaker": "COMMENTAIRE / CLÔTURE",
+      "ecran": "REPLAY / RÉSULTAT",
+      "marketing": "FLEURS AU VAINQUEUR (hôtesses) + panneau si record"
+     }
+    }
+   ]
   }
  ],
  "items": [
@@ -473,7 +572,10 @@
    "name": "DÉBUT DE L'AVANT-PROGRAMME",
    "time": 36000,
    "dur": 0,
-   "notes": "Heure d'ouverture des portes à préciser"
+   "cues": {
+    "ecran": "VIDÉOS PARTENAIRES EN BOUCLE"
+   },
+   "notes": "Vidéos partenaires en boucle dès l'ouverture des portes et pendant l'avant-programme · heure d'ouverture des portes à préciser"
   },
   {
    "type": "course",
@@ -482,8 +584,8 @@
    "routine": "ap",
    "zone": "piste",
    "naming": "",
-   "dur": 645,
-   "notes": "4 séries · 32 athlètes · Présentation de chaque série au départ (int → ext)"
+   "dur": 225,
+   "notes": "2 séries · 16 athlètes · Présentation de chaque série au départ (int → ext)"
   },
   {
    "type": "course",
@@ -492,8 +594,8 @@
    "routine": "ap",
    "zone": "piste",
    "naming": "",
-   "dur": 645,
-   "notes": "4 séries · 32 athlètes · changement hauteur / intervalles CAF → CAH avant · Présentation de chaque série au départ (int → ext)"
+   "dur": 225,
+   "notes": "2 séries · 16 athlètes · changement hauteur / intervalles CAF → CAH avant · Présentation de chaque série au départ (int → ext)"
   },
   {
    "type": "course",
@@ -502,8 +604,8 @@
    "routine": "ap",
    "zone": "piste",
    "naming": "",
-   "dur": 645,
-   "notes": "4 séries · 32 athlètes · changement hauteur CAH → JH avant · Présentation de chaque série au départ (int → ext)"
+   "dur": 225,
+   "notes": "2 séries · 16 athlètes · changement hauteur CAH → JH avant · Présentation de chaque série au départ (int → ext)"
   },
   {
    "type": "course",
@@ -643,7 +745,8 @@
    "routine": "concours-duo-b",
    "zone": "c2",
    "naming": "",
-   "notes": "Jury 12:53 · 1er appel 13:03 · sortie CA 13:13 · présentation sur site 13:58 (F + H ensemble) · fin non indiquée (1 h 30 supposée)",
+   "notes": "Jury 12:53 · 1er appel 13:03 · sortie CA 13:13 · présentation sur site 13:58 (F + H ensemble) · 10 athlètes · fin non indiquée dans l'horaire",
+   "athletes": 10,
    "noEnd": true
   },
   {
@@ -654,7 +757,8 @@
    "routine": "aucune",
    "zone": "c3",
    "naming": "",
-   "notes": "Présenté en même temps que le triple saut Femmes B · fin non indiquée (1 h 30 supposée)",
+   "notes": "Présenté en même temps que le triple saut Femmes B · 10 athlètes · fin non indiquée dans l'horaire",
+   "athletes": 10,
    "noEnd": true
   },
   {
@@ -783,21 +887,146 @@
    "chain": true,
    "cues": {
     "dj": "Tapis musical",
-    "ecran": "VISUEL MEETING"
+    "ecran": "VIDÉOS PARTENAIRES EN BOUCLE"
    }
   },
   {
    "type": "bloc",
    "category": "ceremonie",
-   "name": "CÉRÉMONIE D'OUVERTURE",
+   "name": "RASSEMBLEMENT ÉLUS + ATHLÈTES (devant la salle de réception des invités)",
+   "time": 64200,
+   "dur": 0,
+   "notes": "Lieu différent de l'an dernier"
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 1/8 PRÉFECTURE",
    "time": 64800,
-   "dur": 600,
+   "dur": 60,
    "cues": {
-    "dj": "Musique intro",
-    "speaker": "Bienvenue + présentation personnalités & parrains",
-    "ecran": "VISUEL MEETING → SUIVI ENTRÉES"
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "(à confirmer) avec Grant Holloway (USA, 60m haies)",
+    "ecran": "SUIVI ENTRÉE"
    },
-   "notes": "Durée non indiquée : 10 min maximum (présentation du poids à 18:10). Déroulé, salle noire et namings à préciser."
+   "notes": "Déroulé provisoire, en validation. 10 min maximum au total. Direct Athlé TV, sans contrainte horaire. Mascotte en bout de tapis rouge. Placement face public, de gauche à droite : FFA – Région – Ville – Département – Préfecture – Crédit Mutuel – Agglo – Comité d'organisation"
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 2/8 DÉPARTEMENT DE L'EURE",
+   "time": null,
+   "dur": 60,
+   "chain": true,
+   "cues": {
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "Pascal Lehongre, vice-président avec Just Kwaou-Mathey (FRA, 60m haies)",
+    "ecran": "SUIVI ENTRÉE"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 3/8 CRÉDIT MUTUEL",
+   "time": null,
+   "dur": 60,
+   "chain": true,
+   "cues": {
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "Stéphane Ranger, président du CA Évreux avec Agathe Guillemot (FRA, 3000m)",
+    "ecran": "SUIVI ENTRÉE"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 4/8 VILLE DE VAL-DE-REUIL",
+   "time": null,
+   "dur": 60,
+   "chain": true,
+   "cues": {
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "Marc-Antoine Jamet, maire avec Saly Sarr (SEN, triple saut)",
+    "ecran": "SUIVI ENTRÉE"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 5/8 AGGLO SEINE-EURE",
+   "time": null,
+   "dur": 60,
+   "chain": true,
+   "cues": {
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "Bernard Leroy, président avec Megan Simmonds (JAM, 60m haies)",
+    "ecran": "SUIVI ENTRÉE"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 6/8 RÉGION NORMANDIE",
+   "time": null,
+   "dur": 60,
+   "chain": true,
+   "cues": {
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "Anne Louisy-Louis, vice-présidente avec Salomé Afonso (POR, 1500m)",
+    "ecran": "SUIVI ENTRÉE"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 7/8 COMITÉ D'ORGANISATION",
+   "time": null,
+   "dur": 60,
+   "chain": true,
+   "cues": {
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "Bernard Amsalem, président avec Adèle Gay (FRA, 800m)",
+    "ecran": "SUIVI ENTRÉE"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE D'OUVERTURE — ENTRÉE 8/8 FFA",
+   "time": null,
+   "dur": 60,
+   "chain": true,
+   "cues": {
+    "dj": "« PARADISE » (JOP24)",
+    "speaker": "Kevin Legrand, vice-président avec Mohamed Attaoui (ESP, 800m)",
+    "ecran": "SUIVI ENTRÉE"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "HOMMAGE À DIDIER FEUILLOLEY — 1 MINUTE D'APPLAUDISSEMENTS",
+   "time": null,
+   "dur": 90,
+   "chain": true,
+   "cues": {
+    "dj": "SILENCE",
+    "speaker": "TEXTE D'HOMMAGE puis 1 min d'applaudissements, public debout",
+    "ecran": "VISUEL À CONFIRMER"
+   }
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "FIN DE LA CÉRÉMONIE — DÉBUT DU MEETING",
+   "time": null,
+   "dur": 30,
+   "chain": true,
+   "cues": {
+    "dj": "MUSIQUE FIN DE PROTOCOLE",
+    "speaker": "LANCEMENT DU MEETING",
+    "ecran": "VISUEL MEETING"
+   }
   },
   {
    "type": "concours",
@@ -806,8 +1035,8 @@
    "dur": 3180,
    "routine": "concours",
    "zone": "c1",
-   "naming": "",
-   "notes": "RM 19m85 Schilder 2025 · plateau 15/12 : 6 athlètes · Jury 17:15 · 1er appel 17:20 · sortie CA 17:30 · présentation sur site 18:10 · fin estimée 19:05"
+   "naming": "CRÉDIT MUTUEL",
+   "notes": "RM 19m85 Schilder 2025 · plateau 22/12 : 4 athlètes (+ 2 hors liste) · Jury 17:15 · 1er appel 17:20 · sortie CA 17:30 · présentation sur site 18:10 · fin estimée 19:05 · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record"
   },
   {
    "type": "course",
@@ -825,7 +1054,7 @@
    "time": 66000,
    "routine": "relais10",
    "zone": "piste",
-   "naming": "",
+   "naming": "COMITÉ DE L'EURE D'ATHLÉTISME",
    "dur": 300,
    "notes": "1er appel 18:09 · sortie CA 18:14 · présentation au départ 18:19 · durée supposée 5' (10 tours à ~30\")"
   },
@@ -835,6 +1064,11 @@
    "name": "ANIMATION CRÉDIT MUTUEL",
    "time": 66480,
    "dur": 120,
+   "cues": {
+    "dj": "MUSIQUE ANIMATION",
+    "speaker": "ANIMATION CRÉDIT MUTUEL",
+    "marketing": "LANCER DE T-SHIRTS — hôtesses + mascotte Speed'Eure"
+   },
    "notes": "Durée non indiquée (2' supposées). Doit être finie à 18:30:15 (présentation du 400m H finale A).",
    "priority": "secondaire"
   },
@@ -844,9 +1078,10 @@
    "time": 66780,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "",
+   "naming": "LEADER PATRIMOINE",
    "dur": 60,
-   "notes": "RM 46\"09 Bengstrom 2026 · plateau 15/12 : 7 athlètes pour 8 places (A + B) · 4 athlètes · banettes départ 18:23 · 1er appel 18:19 · sortie CA → départ 18:24 · sortie pour présentation 18:29 · rideau 18:31"
+   "notes": "RM 46\"09 Bengstrom 2026 · plateau 22/12 : 6 athlètes pour 8 places (A + B) · 4 athlètes · banettes départ 18:23 · 1er appel 18:19 · sortie CA → départ 18:24 · sortie pour présentation 18:29 · rideau 18:31",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -854,9 +1089,10 @@
    "time": 67200,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "",
+   "naming": "LEADER PATRIMOINE",
    "dur": 60,
-   "notes": "RM 46\"09 Bengstrom 2026 · 4 athlètes · banettes départ 18:30 · 1er appel 18:26 · sortie CA → départ 18:31 · sortie pour présentation 18:36 · rideau 18:38"
+   "notes": "RM 46\"09 Bengstrom 2026 · 4 athlètes · banettes départ 18:30 · 1er appel 18:26 · sortie CA → départ 18:31 · sortie pour présentation 18:36 · rideau 18:38",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -864,7 +1100,7 @@
    "time": 67620,
    "routine": "comp",
    "zone": "piste",
-   "naming": "",
+   "naming": "CRÉDIT MUTUEL",
    "dur": 165,
    "notes": "9 athlètes · banettes départ 18:39 · 1er appel 18:35 · sortie CA 18:40 · présentation au départ 18:45"
   },
@@ -874,7 +1110,7 @@
    "time": 68040,
    "routine": "comp",
    "zone": "piste",
-   "naming": "",
+   "naming": "CRÉDIT MUTUEL",
    "dur": 900,
    "notes": "RM H 10'59\"49 Quinion 2026 · F 12'26\"45 Stey 2023 · 12 athlètes · banettes départ 18:46 · 1er appel 18:42 · sortie CA 18:47 · présentation au départ 18:52 · durée supposée 15' (dernier marcheur)"
   },
@@ -892,9 +1128,9 @@
    "dur": 5700,
    "routine": "concours-duo",
    "zone": "c2",
-   "naming": "",
-   "notes": "RM 14m65 Perez Hernandez 2026 · plateau 15/12 : 9 athlètes · Jury 18:20 · 1er appel 18:25 · sortie CA 18:30 · présentation sur site 19:12 (F + H ensemble) · fin estimée 20:50",
-   "athletes": 9
+   "naming": "VILLE DE VAL-DE-REUIL",
+   "notes": "RM 14m65 Perez Hernandez 2026 · plateau 22/12 : 8 athlètes · Jury 18:20 · 1er appel 18:25 · sortie CA 18:30 · présentation sur site 19:12 (F + H ensemble) · fin estimée 20:50 · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record · ⚠ F et H annoncés EN ALTERNANCE sur 2 sautoirs (mail du 24/12) : fins d'essai à recaler",
+   "athletes": 8
   },
   {
    "type": "concours",
@@ -903,8 +1139,8 @@
    "dur": 5700,
    "routine": "aucune",
    "zone": "c3",
-   "naming": "",
-   "notes": "RM 17m51 Zango 2021 · plateau 15/12 : 8 athlètes · Présenté en même temps que le triple saut Femmes (19:12) · fin estimée 20:50",
+   "naming": "VILLE DE VAL-DE-REUIL",
+   "notes": "RM 17m51 Zango 2021 · plateau 22/12 : 8 athlètes · Présenté en même temps que le triple saut Femmes (19:12) · fin estimée 20:50 · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record · ⚠ F et H annoncés EN ALTERNANCE sur 2 sautoirs (mail du 24/12) : fins d'essai à recaler",
    "athletes": 8
   },
   {
@@ -913,9 +1149,10 @@
    "time": 69360,
    "routine": "comp",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLO SEINE-EURE",
    "dur": 120,
-   "notes": "8 athlètes · banettes départ 19:08 · 1er appel 19:05 · sortie CA 19:09 · présentation au départ 19:14"
+   "notes": "8 athlètes · banettes départ 19:08 · 1er appel 19:05 · sortie CA 19:09 · présentation au départ 19:14",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -923,9 +1160,10 @@
    "time": 69780,
    "routine": "comp",
    "zone": "piste",
-   "naming": "",
+   "naming": "FOULÉES LOUVIERS",
    "dur": 135,
-   "notes": "8 athlètes · banettes départ 19:15 · 1er appel 19:11 · sortie CA 19:16 · présentation au départ 19:21"
+   "notes": "8 athlètes · banettes départ 19:15 · 1er appel 19:11 · sortie CA 19:16 · présentation au départ 19:21",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -933,9 +1171,10 @@
    "time": 70200,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "",
+   "naming": "GROUPE GHV",
    "dur": 90,
-   "notes": "plateau 15/12 : 1 athlète confirmé sur 6 · 6 athlètes · banettes rideau 19:24 · 1er appel 19:20 · sortie CA → rideau 19:25 · rideau 19:28"
+   "notes": "plateau 22/12 : 1 athlète confirmé sur 6 · 6 athlètes · banettes rideau 19:24 · 1er appel 19:20 · sortie CA → rideau 19:25 · rideau 19:28",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -943,7 +1182,7 @@
    "time": 70620,
    "routine": "comp",
    "zone": "piste",
-   "naming": "",
+   "naming": "CRÉDIT MUTUEL",
    "dur": 15,
    "notes": "8 athlètes · banettes départ 19:31 · 1er appel 19:27 · sortie CA 19:32 · présentation au départ 19:35"
   },
@@ -953,7 +1192,7 @@
    "time": 71040,
    "routine": "comp",
    "zone": "piste",
-   "naming": "",
+   "naming": "CRÉDIT MUTUEL",
    "dur": 15,
    "notes": "8 athlètes · banettes départ 19:36 · 1er appel 19:32 · sortie CA 19:37 · présentation au départ 19:42"
   },
@@ -970,7 +1209,7 @@
    "time": 71460,
    "routine": "comp",
    "zone": "piste",
-   "naming": "",
+   "naming": "FOULÉES LOUVIERS",
    "dur": 30,
    "notes": "6 athlètes · banettes départ 19:43 · 1er appel 19:39 · sortie CA 19:44 · présentation au départ 19:49"
   },
@@ -980,6 +1219,11 @@
    "name": "ANIMATION FOULÉES LOUVIERS",
    "time": 71580,
    "dur": 120,
+   "cues": {
+    "dj": "MUSIQUE ANIMATION",
+    "speaker": "ANIMATION FOULÉES LOUVIERS",
+    "marketing": "LANCER DE T-SHIRTS — hôtesses + mascotte Speed'Eure"
+   },
    "notes": "Durée non indiquée (2' supposées). Doit être finie à 19:57 (présentation 60m haies F série A).",
    "priority": "secondaire"
   },
@@ -989,9 +1233,9 @@
    "time": 71940,
    "routine": "serie",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLO SEINE-EURE",
    "dur": 15,
-   "notes": "RM 7\"82 Johnson 2023 · plateau 15/12 : 12 athlètes pour 16 places · 8 athlètes · banettes départ 19:51 · 1er appel 19:47 · sortie CA 19:52 · présentation au départ 19:57"
+   "notes": "RM 7\"82 Johnson 2023 · plateau 22/12 : 12 athlètes (+ 1 hors liste) pour 16 places · 8 athlètes · banettes départ 19:51 · 1er appel 19:47 · sortie CA 19:52 · présentation au départ 19:57"
   },
   {
    "type": "course",
@@ -999,7 +1243,7 @@
    "time": 72360,
    "routine": "serie",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLO SEINE-EURE",
    "dur": 15,
    "notes": "RM 7\"82 Johnson 2023 · 8 athlètes · banettes départ 19:58 · 1er appel 19:54 · sortie CA 19:59 · présentation au départ 20:04"
   },
@@ -1016,9 +1260,10 @@
    "time": 72780,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "AGGLOMÉRATION SEINE-EURE",
+   "naming": "RÉGION NORMANDIE",
    "dur": 270,
-   "notes": "RM 4'08\"86 Bogale 2012 · plateau 15/12 : 11 athlètes + 1 lièvre ⚠ (10 prévus) · 10 athlètes · banettes rideau 20:07 · 1er appel 20:03 · sortie CA → rideau 20:08 · rideau 20:11"
+   "notes": "RM 4'08\"86 Bogale 2012 · plateau 22/12 : 10 athlètes + 1 lièvre · 10 athlètes · banettes rideau 20:07 · 1er appel 20:03 · sortie CA → rideau 20:08 · rideau 20:11",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -1026,9 +1271,10 @@
    "time": 73260,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "",
+   "naming": "RÉGION NORMANDIE",
    "dur": 225,
-   "notes": "RM 3'35\"48 Katir 2023 · plateau 15/12 : 7 athlètes + 1 lièvre · 10 athlètes · banettes rideau 20:15 · 1er appel 20:11 · sortie CA → rideau 20:16 · rideau 20:19"
+   "notes": "RM 3'35\"48 Katir 2023 · plateau 22/12 : 9 athlètes + 1 lièvre · 10 athlètes · banettes rideau 20:15 · 1er appel 20:11 · sortie CA → rideau 20:16 · rideau 20:19",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -1036,9 +1282,9 @@
    "time": 73740,
    "routine": "serie",
    "zone": "piste",
-   "naming": "AGGLOMÉRATION SEINE-EURE",
+   "naming": "DÉPARTEMENT DE L'EURE",
    "dur": 15,
-   "notes": "RM 7\"41 Holloway 2021 · plateau 15/12 : 14 athlètes pour 16 places · 8 athlètes · banettes départ 20:21 · 1er appel 20:17 · sortie CA 20:22 · présentation au départ 20:27"
+   "notes": "RM 7\"41 Holloway 2021 · plateau 22/12 : 12 athlètes (+ 1 hors liste) pour 16 places · 8 athlètes · banettes départ 20:21 · 1er appel 20:17 · sortie CA 20:22 · présentation au départ 20:27"
   },
   {
    "type": "course",
@@ -1046,7 +1292,7 @@
    "time": 74160,
    "routine": "serie",
    "zone": "piste",
-   "naming": "AGGLOMÉRATION SEINE-EURE",
+   "naming": "DÉPARTEMENT DE L'EURE",
    "dur": 15,
    "notes": "RM 7\"41 Holloway 2021 · 8 athlètes · banettes départ 20:28 · 1er appel 20:24 · sortie CA 20:29 · présentation au départ 20:34"
   },
@@ -1063,9 +1309,10 @@
    "time": 74580,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "",
+   "naming": "FOULÉES LOUVIERS",
    "dur": 135,
-   "notes": "RM 1'57\"49 Werro 2026 · plateau 15/12 : 6 athlètes + 1 lièvre · 8 athlètes · banettes rideau 20:37 · 1er appel 20:33 · sortie CA → rideau 20:38 · rideau 20:41"
+   "notes": "RM 1'57\"49 Werro 2026 · plateau 22/12 : 7 athlètes + 1 lièvre · 8 athlètes · banettes rideau 20:37 · 1er appel 20:33 · sortie CA → rideau 20:38 · rideau 20:41",
+   "wavelight": "temps à définir"
   },
   {
    "type": "course",
@@ -1073,9 +1320,10 @@
    "time": 75060,
    "routine": "finale-rideau",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLO SEINE-EURE",
    "dur": 120,
-   "notes": "RM 1'45\"10 Gouaned 2026 · plateau 15/12 : 8 athlètes + 1 lièvre · 8 athlètes · banettes rideau 20:45 · 1er appel 20:41 · sortie CA → rideau 20:46 · rideau 20:49"
+   "notes": "RM 1'45\"10 Gouaned 2026 · plateau 22/12 : 8 athlètes + 1 lièvre · 8 athlètes · banettes rideau 20:45 · 1er appel 20:41 · sortie CA → rideau 20:46 · rideau 20:49",
+   "wavelight": "temps à définir"
   },
   {
    "type": "bloc",
@@ -1083,6 +1331,11 @@
    "name": "ANIMATION DÉPARTEMENT DE L'EURE",
    "time": 75300,
    "dur": 120,
+   "cues": {
+    "dj": "MUSIQUE ANIMATION",
+    "speaker": "ANIMATION DÉPARTEMENT DE L'EURE",
+    "marketing": "LANCER DE T-SHIRTS — hôtesses + mascotte Speed'Eure"
+   },
    "notes": "Durée non indiquée (2' supposées). ⚠ Doit être finie à 20:56:15 (présentation finale 60m haies F) : 1'15 seulement.",
    "priority": "secondaire"
   },
@@ -1092,7 +1345,7 @@
    "time": 75540,
    "routine": "finale-haies",
    "zone": "piste",
-   "naming": "",
+   "naming": "AGGLO SEINE-EURE",
    "dur": 15,
    "notes": "RM 7\"82 Johnson 2023 · 8 athlètes · banettes départ 20:48 · 1er appel 20:44 · sortie CA → départ 20:49 · sortie pour présentation 20:54 · présentation scénarisée 20:57"
   },
@@ -1100,11 +1353,12 @@
    "type": "course",
    "name": "3000m Femmes",
    "time": 76080,
-   "routine": "finale-rideau",
+   "routine": "finale-rideau-noir",
    "zone": "piste",
-   "naming": "",
+   "naming": "DÉPARTEMENT DE L'EURE",
    "dur": 570,
-   "notes": "RM 8'33\"44 Welteji 2023 · plateau 15/12 : 10 athlètes + 2 lièvres ⚠ (10 prévus) · 10 athlètes · banettes rideau 21:00 · 1er appel 20:56 · sortie CA → rideau 21:01 · rideau 21:06 · durée supposée 9'30 (dernière arrivée)"
+   "notes": "RM 8'33\"44 Welteji 2023 · plateau 22/12 : 11 athlètes + 1 lièvre ⚠ (10 prévues) · 10 athlètes · banettes rideau 21:00 · 1er appel 20:56 · sortie CA → rideau 21:01 · rideau 21:06 · durée supposée 9'30 (dernière arrivée)",
+   "wavelight": "temps à définir"
   },
   {
    "type": "bloc",
@@ -1120,9 +1374,30 @@
    "time": 76860,
    "routine": "finale-haies",
    "zone": "piste",
-   "naming": "AGGLOMÉRATION SEINE-EURE",
+   "naming": "DÉPARTEMENT DE L'EURE",
    "dur": 15,
    "notes": "RM 7\"41 Holloway 2021 · 8 athlètes · banettes départ 21:10 · 1er appel 21:06 · sortie CA → départ 21:11 · sortie pour présentation 21:16 · présentation scénarisée 21:19"
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "PRÉPARATION DES PLAQUES (5 meilleures performances)",
+   "time": 76500,
+   "dur": 0,
+   "notes": "Pendant le 3000m F"
+  },
+  {
+   "type": "bloc",
+   "category": "ceremonie",
+   "name": "CÉRÉMONIE DE CLÔTURE — REMISE DES PLAQUES",
+   "time": 77100,
+   "dur": 300,
+   "cues": {
+    "dj": "« RAGS TO WINGS »",
+    "speaker": "5 meilleures performances · remise par Pascal Lehongre, Bernard Amsalem et Stéphane Ranger",
+    "ecran": "SUIVI PODIUM"
+   },
+   "notes": "Après l'ITW du vainqueur du 60m haies H (vers 21:25). Déroulé provisoire, en validation. Durée non indiquée (5' supposées)."
   },
   {
    "type": "bloc",
@@ -1136,7 +1411,7 @@
     "speaker": "Clôture",
     "ecran": "PANNEAU MEETING"
    },
-   "notes": "Remerciements / protocoles / photo bénévoles : à préciser"
+   "notes": "Presse, partenaires et comité : rendez-vous à l'espace restauration invités"
   }
  ]
 }

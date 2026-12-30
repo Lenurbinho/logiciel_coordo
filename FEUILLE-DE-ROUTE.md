@@ -92,8 +92,10 @@ rebours à la seconde et ce qui vient après.
 - 🔧 **Meeting de l'Eure 2027 (30/01/2027)** : conducteur initial préparé à partir de l'horaire du 13/12/2026
   (`evenements/2027-01-30_meeting-eure.json` + analyse `evenements/2027-01-30_meeting-eure_analyse.md`).
   16/12 : 1er naming (Agglomération Seine-Eure), records du meeting et plateau du 15/12 intégrés.
-  30/12 : fins d'essai des triples sauts (deux sautoirs, 9 F et 8 H).
-  En attente : autres namings, moments lumière / salle noire, tunnels, animations, réponses aux points à risque.
+  30/12 : mise à jour avec le Drive et les mails de l'organisation (tous les namings, cérémonies, noir salle,
+  animations, plateau du 22/12). Aucune heure d'épreuve modifiée.
+  En attente : mode de calcul des triples sauts (alternance), horaires proposés à l'organisation, cérémonies
+  validées, poursuites, jeux concours, temps de wave light.
 
 ---
 
@@ -174,4 +176,4 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 | 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel). Test sur vrais téléphones concluant (9 étapes OK) et plan B papier validé par Alexandre. Retour terrain : « PRÉSENTATION [NOM DE L'ÉPREUVE] » au lieu de « PRÉSENTATION ÉPREUVE » |
 | 16/12/2026 | Meeting de l'Eure 2027 : conducteur initial (horaire du 13/12) + analyse des points à risque |
 | 22/12/2026 | Longueur / triple : lignes « fin d'essai » (75" par athlète et par essai, 8 max après le 3e), fin estimée calculée, alerte si elle s'écarte de l'horaire officiel |
-| 30/12/2026 | Check-up complet. Corrigé : ordre de la liste « À venir » en régie en cas de retard sur une contrainte fixe, barre d'espace maintenue (un seul top), affichage des durées de plus d'une heure. Meeting de l'Eure 2027 ramené dans la version principale |
+| 30/12/2026 | Check-up complet. Corrigé : ordre de la liste « À venir » en régie en cas de retard sur une contrainte fixe, barre d'espace maintenue (un seul top), affichage des durées de plus d'une heure. Meeting de l'Eure 2027 ramené dans la version principale, puis mis à jour avec le Drive et les mails |

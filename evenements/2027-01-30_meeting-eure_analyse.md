@@ -1,52 +1,77 @@
-# Meeting en salle de l'Eure 2027 — analyse des horaires (version du 13/12/2026)
+# Meeting en salle de l'Eure 2027 — analyse des horaires (mise à jour du 30/12/2026)
 
 Fichier à importer : `2027-01-30_meeting-eure.json` (Coordo → Mes événements → 📂 Importer un fichier .json…).
 Samedi 30 janvier 2027 — Stade couvert Jesse Owens, Val-de-Reuil.
 
-Sources : dossier Google Drive « Animations/2027/Meeting de l'Eure » :
+Sources : dossiers Google Drive du meeting et échanges avec l'organisation, relus le 30/12/2026 :
 
-- `horaires meeting 2027 au 13122026.xlsx` (horaire) ;
-- `Naming épreuves (2).xlsx` (namings, mis à jour le 16/12) ;
-- `EURE meeting 2027 plateau 15 decembre.xlsx` (plateau provisoire) ;
-- `Records du Meeting de l'Eure + autres.xlsx` (records).
+- horaire modifié le 27/12 (le nom du fichier porte encore « au 13122026 ») ;
+- plateau du 22/12, têtes d'affiche et note « protocoles et animations » du 26/12 ;
+- réponses de l'organisation du 24/12 et du 26/12 ; records du meeting.
 
 Le fichier est fabriqué par `evenements/sources/2027-01-30_meeting-eure.py`.
 
-## 0. Mise à jour du 16/12/2026 (documents du Drive)
+## 0. Mise à jour du 30/12/2026
 
-- **Namings** : un seul est attribué pour l'instant, **Agglomération Seine-Eure → 60m haies hommes
-  (séries A, B et finale) + 1500m femmes**. Les 13 autres partenaires de la liste (Comité de l'Eure,
-  Ville de Val-de-Reuil, Département, Région, Crédit Mutuel, BFM TV, STADION, Selene Immobilier, Mazda,
-  Envie de Sport, Ligue de Normandie, Foulées Louviers, Serkan) n'ont pas encore d'épreuve.
-- **Records du meeting** ajoutés en tête de la note de chaque épreuve internationale (ex. « RM 7"41
-  Holloway 2021 »).
-- **Plateau du 15/12** recopié dans les notes. Écarts avec l'horaire :
-  - **1500m F : 11 athlètes + 1 lièvre** (l'horaire en prévoit 10) ;
-  - **3000m F : 10 athlètes + 2 lièvres** (12 en piste au lieu de 10).
-    → Présentation au rideau encore plus serrée (2' pour 11-12 personnes) : faut-il présenter les lièvres ?
-  - 800m H : 8 + 1 lièvre (9 en piste).
-  - 400m H : 7 athlètes pour 8 places (finales A + B à 4).
-  - 600m H : 1 seul athlète confirmé sur 6.
-  - 60m haies : 14 H et 12 F pour 16 places.
-  - Poids F : 6, triple saut H : 8, triple saut F : 9.
-- Le temps supposé du 3000m F (9'30 pour la dernière) reste cohérent avec le plateau (records
-  personnels de 8'32 à 9'11) : le point n° 1 ci-dessous reste donc entier.
+**Aucune heure d'épreuve n'a changé** depuis la version du 13/12. Ce qui est nouveau :
 
-## 0 bis. Mise à jour du 30/12/2026 : triples sauts
+- **Namings complets**. Deux changements par rapport à la liste de novembre : 60m haies H → Département de l'Eure
+  (au lieu de l'Agglo) et 1500m F → Région Normandie (au lieu de l'Agglo). Le 10×1 tour partenaires est au nom
+  du meeting : pas de naming affiché.
+- **Avant-programme** : séries de 60m haies CAF, CAH et JH à **2 séries / 16 athlètes** (au lieu de 4 / 32).
+- **Cérémonie d'ouverture** détaillée (provisoire) : 8 entrées, hommage, lancement. 10 min maximum confirmées.
+  Découpage estimé : 8 × 1'00 + 1'30 + 0'30 = 10'00 tout juste, sans marge.
+- **Cérémonie de clôture** (provisoire) vers 21:25, remise de 5 plaques. Durée supposée : 5'.
+- **Lumière** : noir salle uniquement sur les 3 dernières épreuves (finale 60m haies F, 3000m F, finale 60m haies H).
+- **Direct** : Athlé TV, aucune contrainte horaire, aucune pub officielle. L'écran géant diffuse tout le live.
+  Vidéos partenaires en boucle à l'ouverture des portes et pendant l'avant-programme.
+- **Animations** (Crédit Mutuel, Foulées Louviers, Département) : lancers de t-shirts, hôtesses + mascotte.
+- **Fleurs** aux vainqueurs des finales et des concours. **Wave light** sur les 400m et plus (temps à fournir).
+- **Plateau du 22/12** : 400m H 6 pour 8 places, 600m 1 sur 6, 800m H 8 + lièvre, 1500m H 9 + lièvre,
+  60m haies 12 H et 12 F pour 16 places, triples 8 et 8, 800m F 7 + lièvre, 1500m F 10 + lièvre,
+  **3000m F 11 + lièvre (10 prévues)**, poids 4.
 
-Deux sautoirs (confirmé par Alexandre), donc chaque concours est calculé séparément : 75" par athlète
-et par essai, 6 essais, 8 athlètes max après le 3e. Début 19:15.
+### Triples sauts : à trancher
 
-| Concours | Athlètes (plateau 15/12) | Fin calculée | Fin de l'horaire | Écart |
-|---|---|---|---|---|
-| Triple saut Femmes | 9 | 20:18:45 | 20:50 | −31'15" |
-| Triple saut Hommes | 8 | 20:15:00 | 20:50 | −35'00" |
+L'organisation annonce 8 athlètes maximum par sexe, **en alternance accélérée sur les 2 sautoirs opposés**.
+Le conducteur calcule encore les deux concours séparément (réponse « deux sautoirs » du 30/12).
 
-Triples sauts B (14:00) : nombre d'athlètes inconnu et fin absente de l'horaire (15:30 supposée).
+| Hypothèse | Fin du 6e essai |
+|---|---|
+| Concours indépendants, 75" par athlète (conducteur actuel) | 20:15 |
+| Alternance F / H, 75" entre deux sauts | 21:15 |
+| Alternance F / H, environ 60" entre deux sauts | 20:51 (l'horaire officiel dit 20:50) |
+
+L'horaire officiel correspond donc à l'alternance à ~60". À 75", les triples déborderaient sur les finales
+**et sur le noir salle** (à partir de 20:56:15).
+
+### Nouveaux points d'attention
+
+- **21:05 : haies montées à la hauteur hommes pendant la présentation du 3000m F, qui est en noir salle.**
+- Le noir salle de 20:56:15 suppose que les triples sauts soient terminés.
+- Têtes d'affiche annoncées mais absentes du plateau du 22/12 : Peleteiro (triple F), Jepkosgei (1500m F).
+- Titres différents selon les documents pour Simmonds et Gay : à vérifier avant de les annoncer au micro.
+
+### Horaires à proposer à l'organisation (elle attend des heures précises, si possible avant le 10 janvier)
+
+Essai fait dans le logiciel : avec ces heures, plus aucun chevauchement dans le programme international.
+Le conducteur livré garde l'horaire officiel. Les heures d'appel et de banettes sont à décaler d'autant.
+
+| Épreuve | Officiel | Proposé | Pourquoi |
+|---|---|---|---|
+| 400m H finale A | 18:33 | 18:35 | relais + animation Crédit Mutuel |
+| 400m H finale B | 18:40 | 18:42 | suit la finale A |
+| 800m sport adapté | 18:47 | 18:49 | suit |
+| 3000m marche | 18:54 | 18:55 | fini vers 19:10, avant les triples |
+| 800m H course B | 19:16 | 19:17 | présentation des triples terminée |
+| Finale 60m haies F | 20:59 | 21:00 | 2' pour l'animation Département |
+| 3000m F | 21:08 | 21:09 | suit |
+| Finale 60m haies H | 21:21 | 21:24 | permet l'ITW du 3000m + ~1' de marge |
+| Clôture | 21:25 | 21:28 | suit |
 
 ## 1. Ce qui est dans le fichier
 
-- **55 épreuves** : avant-programme (10:00 → ~16:21) + programme international (18:00 → ~21:23).
+- **55 épreuves** : avant-programme (10:00 → ~16:21) + programme international (18:00 → ~21:30).
 - Présentations réglées selon vos décisions (une « routine » par cas, modifiable dans l'onglet Routines) :
 
 | Cas | Routine | Temps avant le départ |
@@ -60,7 +85,7 @@ Triples sauts B (14:00) : nombre d'athlètes inconnu et fin absente de l'horaire
 - Les heures d'appel, sortie de chambre d'appel, banettes et rideau de l'horaire sont recopiées dans la note de chaque épreuve.
 - Repères techniques ajoutés : mise en place aire de poids 15:00, démontage 19:10 → 19:30, mise en place / changements de hauteur des haies 19:45, 20:10, 20:40, 21:05.
 - Les 3 animations (Crédit Mutuel, Foulées Louviers, Département) sont en **secondaire** (raccourcissables), avec 2' supposées.
-- Aucune contrainte FIXE (pas d'information TV / direct pour l'instant).
+- Aucune contrainte FIXE (confirmé : direct Athlé TV sans contrainte horaire).
 
 ## 2. Ce que j'ai vérifié et qui est cohérent ✅
 
@@ -75,7 +100,7 @@ Triples sauts B (14:00) : nombre d'athlètes inconnu et fin absente de l'horaire
 1. **3000m F (21:08) → finale 60m haies H (21:21)** : avec ~9'30 de course, le 3000m finit vers 21:17:30 ; la présentation scénarisée des haies doit démarrer à 21:18:15. **Zéro marge, pas d'ITW possible sur le 3000m**, et les haies hommes sont posées (21:05) puis les hurdleurs vont au départ (21:11) **pendant le 3000m** : vérifier qu'ils ne traversent pas l'anneau.
 2. **Animation Département 20:55** : la présentation de la finale 60m haies F commence à 20:56:15 (athlètes sortis à 20:54) → **1'15 maximum** pour l'animation. Le logiciel affiche un chevauchement si elle dure 2'.
 3. **19:12 → 19:16 : deux présentations en même temps** : triples sauts F + H sur site (19:12 → 19:15) et 800m H course B au départ (19:14 → 19:16). Le speaker et l'écran ne peuvent pas faire les deux. Proposition : présenter les triples à 19:10 (marche finie ?) ou décaler la présentation du 800m B juste après.
-4. **Cérémonie d'ouverture 18:00** : aucune durée indiquée, mais la présentation du poids est à 18:10 → **10 min maximum** (15 min en 2026). Ensuite le speaker enchaîne poids (18:10) → 10×1 tour partenaires (18:12) sans respiration.
+4. **Cérémonie d'ouverture 18:00** : la présentation du poids est à 18:10 → **10 min maximum**, 8 entrées et un hommage compris. Ensuite le speaker enchaîne poids (18:10) → 10×1 tour partenaires (18:12) sans respiration.
 5. **10×1 tour partenaires (18:13) et fête des clubs (18:20)** : 7 min chacun, présentation comprise. Ça ne tient que si chaque relayeur fait son tour en ~30-33". Des partenaires « non coureurs » à 40" le tour = 7 min de course → débordement sur le relais des clubs. En plus, les 400m finale A partent vers le départ à 18:24, pendant le relais des clubs.
 6. **3000m marche (18:54)** : le dernier marcheur peut arriver vers 19:09-19:12 ; les 800m H course B sortent vers le départ à 19:09 et le démontage du poids commence à 19:10. Prévoir un temps limite ou vérifier les engagés.
 7. **400m finale B** : les athlètes vont au départ à 18:31, pendant la présentation et la course de la finale A ; ils n'ont que ~2' (18:34 → 18:36) pour régler leurs starts avant de repartir au rideau.
@@ -87,17 +112,14 @@ Triples sauts B (14:00) : nombre d'athlètes inconnu et fin absente de l'horaire
 
 ## 4. Ce qui manque pour finir le conducteur
 
-- **Namings** des épreuves autres que 60m haies H et 1500m F.
-- **Moments lumière** (salle noire, poursuite…) : aujourd'hui la colonne Lumière est vide.
-- Ouverture des portes, welcome, messages partenaires, jeux concours.
-- **Tunnels pub écran** : heures et durées.
-- **Durée et contenu des 3 animations**, déroulé de la cérémonie d'ouverture.
-- **Protocoles / podiums** (lesquels, quand) et **ITW** (en plus des finales de haies ?).
-- Remerciements, bénévoles, fin du meeting.
-- **TV / streaming** : y a-t-il un direct ? Si oui, heures exactes (contraintes FIXES).
-- Wave light des courses de demi-fond.
-- Fin des triples sauts B (supposée 15:30) ; nombre d'athlètes aux triples sauts B.
-- Voulez-vous garder l'avant-programme dans le conducteur (speaker / DJ présents dès 10:00) ?
+- Triples sauts : confirmer l'alternance et le temps entre deux sauts (tableau du § 0) ; heure de fin des triples B.
+- Déroulé validé des cérémonies (représentant de la Préfecture à confirmer) et durée de la clôture.
+- Lumière : poursuites (à quels moments ?) et moment du retour de la lumière avant le départ.
+- Jeux concours, durée exacte des 3 animations, heure d'ouverture des portes.
+- Temps de wave light ; ITW en plus des finales de haies.
+- Horaire définitif (finales jeunes de haies à espacer, annoncé par l'organisation).
+
+Réunion technique en visio : vendredi 15 janvier à 12h30.
 
 ## 5. Durées supposées (à corriger si besoin)
 

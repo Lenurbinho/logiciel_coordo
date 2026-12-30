@@ -79,11 +79,11 @@ def multi(n, cycle, race):
     return (n - 1) * cycle + race
 
 # ---------------- AVANT-PROGRAMME ----------------
-bloc("technique", "DÉBUT DE L'AVANT-PROGRAMME", "10:00", 0, notes="Heure d'ouverture des portes à préciser")
+bloc("technique", "DÉBUT DE L'AVANT-PROGRAMME", "10:00", 0, cues={"ecran": "VIDÉOS PARTENAIRES EN BOUCLE"}, notes="Vidéos partenaires en boucle dès l'ouverture des portes et pendant l'avant-programme · heure d'ouverture des portes à préciser")
 H = "Présentation de chaque série au départ (int → ext)"
-course("Séries 60m haies CAF", "10:00", "ap", multi(4, 210, 15), f"4 séries · 32 athlètes · {H}")
-course("Séries 60m haies CAH", "10:20", "ap", multi(4, 210, 15), f"4 séries · 32 athlètes · changement hauteur / intervalles CAF → CAH avant · {H}")
-course("Séries 60m haies JH", "10:40", "ap", multi(4, 210, 15), f"4 séries · 32 athlètes · changement hauteur CAH → JH avant · {H}")
+course("Séries 60m haies CAF", "10:00", "ap", multi(2, 210, 15), f"2 séries · 16 athlètes · {H}")
+course("Séries 60m haies CAH", "10:20", "ap", multi(2, 210, 15), f"2 séries · 16 athlètes · changement hauteur / intervalles CAF → CAH avant · {H}")
+course("Séries 60m haies JH", "10:40", "ap", multi(2, 210, 15), f"2 séries · 16 athlètes · changement hauteur CAH → JH avant · {H}")
 course("50m BEG", "11:00", "ap", multi(3, 180, 15), f"3 séries · 24 athlètes · {H}")
 course("50m BEF", "11:15", "ap", multi(3, 180, 15), f"3 séries · 24 athlètes · {H}")
 course("50m MIG", "11:30", "ap", multi(3, 180, 15), f"3 séries · 24 athlètes · {H}")
@@ -98,9 +98,9 @@ course("Finale 60m TCF", "13:10", "ap", 15, "8 athlètes")
 course("400m TCH", "13:20", "ap", multi(6, 240, 60), f"6 séries · 30 athlètes · {H}")
 course("400m TCF", "13:50", "ap", multi(6, 240, 60), f"6 séries · 30 athlètes · {H}")
 concours("Triple saut Femmes B", "14:00", 5400, "concours", "c2",
-         "Jury 12:53 · 1er appel 13:03 · sortie CA 13:13 · présentation sur site 13:58 (F + H ensemble) · fin non indiquée (1 h 30 supposée)")
+         "Jury 12:53 · 1er appel 13:03 · sortie CA 13:13 · présentation sur site 13:58 (F + H ensemble) · 10 athlètes · fin non indiquée dans l'horaire")
 concours("Triple saut Hommes B", "14:00", 5400, "aucune", "c3",
-         "Présenté en même temps que le triple saut Femmes B · fin non indiquée (1 h 30 supposée)")
+         "Présenté en même temps que le triple saut Femmes B · 10 athlètes · fin non indiquée dans l'horaire")
 course("800m TCF C/D/E", "14:20", "ap", multi(3, 270, 150), "3 courses · 24 athlètes")
 course("800m TCH C/D/E", "14:35", "ap", multi(3, 270, 135), "3 courses · 24 athlètes")
 course("4x1 tour CJ Hommes", "14:50", "ap", multi(2, 240, 135), "2 séries · 12 équipes")
@@ -114,19 +114,38 @@ course("1000m MIF", "15:45", "ap", 195, "1 course · 12 athlètes")
 course("1500m TCF", "15:55", "ap", multi(2, 420, 330), "2 séries · 32 athlètes (16 par course)")
 course("1500m TCH", "16:10", "ap", multi(2, 390, 270), "2 séries · 32 athlètes (16 par course)")
 bloc("technique", "FIN DE L'AVANT-PROGRAMME", None, 0, chain=True,
-     cues={"dj": "Tapis musical", "ecran": "VISUEL MEETING"})
+     cues={"dj": "Tapis musical", "ecran": "VIDÉOS PARTENAIRES EN BOUCLE"})
 
 # ---------------- PROGRAMME INTERNATIONAL ----------------
-bloc("ceremonie", "CÉRÉMONIE D'OUVERTURE", "18:00", 600,
-     cues={"dj": "Musique intro", "speaker": "Bienvenue + présentation personnalités & parrains", "ecran": "VISUEL MEETING → SUIVI ENTRÉES"},
-     notes="Durée non indiquée : 10 min maximum (présentation du poids à 18:10). Déroulé, salle noire et namings à préciser.")
+# Déroulé PROVISOIRE (note protocoles du 26/12, en cours de validation) ; durées de chaque passage = estimations.
+bloc("ceremonie", "RASSEMBLEMENT ÉLUS + ATHLÈTES (devant la salle de réception des invités)", "17:50", 0,
+     notes="Lieu différent de l'an dernier")
+ENTREES = [
+    ("PRÉFECTURE", "(à confirmer)", "Grant Holloway (USA, 60m haies)"),
+    ("DÉPARTEMENT DE L'EURE", "Pascal Lehongre, vice-président", "Just Kwaou-Mathey (FRA, 60m haies)"),
+    ("CRÉDIT MUTUEL", "Stéphane Ranger, président du CA Évreux", "Agathe Guillemot (FRA, 3000m)"),
+    ("VILLE DE VAL-DE-REUIL", "Marc-Antoine Jamet, maire", "Saly Sarr (SEN, triple saut)"),
+    ("AGGLO SEINE-EURE", "Bernard Leroy, président", "Megan Simmonds (JAM, 60m haies)"),
+    ("RÉGION NORMANDIE", "Anne Louisy-Louis, vice-présidente", "Salomé Afonso (POR, 1500m)"),
+    ("COMITÉ D'ORGANISATION", "Bernard Amsalem, président", "Adèle Gay (FRA, 800m)"),
+    ("FFA", "Kevin Legrand, vice-président", "Mohamed Attaoui (ESP, 800m)"),
+]
+for k, (qui, elu, athlete) in enumerate(ENTREES):
+    bloc("ceremonie", f"CÉRÉMONIE D'OUVERTURE — ENTRÉE {k+1}/8 {qui}", "18:00", 60, chain=k > 0,
+         cues={"dj": "« PARADISE » (JOP24)", "speaker": f"{elu} avec {athlete}", "ecran": "SUIVI ENTRÉE"},
+         notes=("Déroulé provisoire, en validation. 10 min maximum au total. Direct Athlé TV, sans contrainte horaire. Mascotte en bout de tapis rouge. "
+                "Placement face public, de gauche à droite : FFA – Région – Ville – Département – Préfecture – Crédit Mutuel – Agglo – Comité d'organisation" if k == 0 else ""))
+bloc("ceremonie", "HOMMAGE À DIDIER FEUILLOLEY — 1 MINUTE D'APPLAUDISSEMENTS", None, 90, chain=True,
+     cues={"dj": "SILENCE", "speaker": "TEXTE D'HOMMAGE puis 1 min d'applaudissements, public debout", "ecran": "VISUEL À CONFIRMER"})
+bloc("ceremonie", "FIN DE LA CÉRÉMONIE — DÉBUT DU MEETING", None, 30, chain=True,
+     cues={"dj": "MUSIQUE FIN DE PROTOCOLE", "speaker": "LANCEMENT DU MEETING", "ecran": "VISUEL MEETING"})
 concours("Poids Femmes / Shot put women", "18:12", 3180, "concours", "c1",
          "Jury 17:15 · 1er appel 17:20 · sortie CA 17:30 · présentation sur site 18:10 · fin estimée 19:05")
 course("10x1 tour partenaires", "18:13", "relais10", 330,
        "1er appel 18:02 · sortie CA 18:07 · présentation au départ 18:12 · durée supposée 5'30 (10 tours à ~33\")")
 course("10x1 tour relais fête des clubs", "18:20", "relais10", 300,
        "1er appel 18:09 · sortie CA 18:14 · présentation au départ 18:19 · durée supposée 5' (10 tours à ~30\")")
-bloc("animation", "ANIMATION CRÉDIT MUTUEL", "18:28", 120, priority="secondaire",
+bloc("animation", "ANIMATION CRÉDIT MUTUEL", "18:28", 120, cues={"dj": "MUSIQUE ANIMATION", "speaker": "ANIMATION CRÉDIT MUTUEL", "marketing": "LANCER DE T-SHIRTS — hôtesses + mascotte Speed'Eure"}, priority="secondaire",
      notes="Durée non indiquée (2' supposées). Doit être finie à 18:30:15 (présentation du 400m H finale A).")
 course("400m Hommes finale A", "18:33", "finale-rideau", 60,
        "4 athlètes · banettes départ 18:23 · 1er appel 18:19 · sortie CA → départ 18:24 · sortie pour présentation 18:29 · rideau 18:31")
@@ -154,7 +173,7 @@ course("60m handisport Hommes", "19:44", "comp", 15,
 bloc("technique", "MISE EN PLACE HAIES — 60m haies Femmes (séries)", "19:45", 0)
 course("200m Foulées Louviers TC X", "19:51", "comp", 30,
        "6 athlètes · banettes départ 19:43 · 1er appel 19:39 · sortie CA 19:44 · présentation au départ 19:49")
-bloc("animation", "ANIMATION FOULÉES LOUVIERS", "19:53", 120, priority="secondaire",
+bloc("animation", "ANIMATION FOULÉES LOUVIERS", "19:53", 120, cues={"dj": "MUSIQUE ANIMATION", "speaker": "ANIMATION FOULÉES LOUVIERS", "marketing": "LANCER DE T-SHIRTS — hôtesses + mascotte Speed'Eure"}, priority="secondaire",
      notes="Durée non indiquée (2' supposées). Doit être finie à 19:57 (présentation 60m haies F série A).")
 course("60m haies Femmes série A", "19:59", "serie", 15,
        "8 athlètes · banettes départ 19:51 · 1er appel 19:47 · sortie CA 19:52 · présentation au départ 19:57")
@@ -174,7 +193,7 @@ course("800m Femmes", "20:43", "finale-rideau", 135,
        "8 athlètes · banettes rideau 20:37 · 1er appel 20:33 · sortie CA → rideau 20:38 · rideau 20:41")
 course("800m Hommes", "20:51", "finale-rideau", 120,
        "8 athlètes · banettes rideau 20:45 · 1er appel 20:41 · sortie CA → rideau 20:46 · rideau 20:49")
-bloc("animation", "ANIMATION DÉPARTEMENT DE L'EURE", "20:55", 120, priority="secondaire",
+bloc("animation", "ANIMATION DÉPARTEMENT DE L'EURE", "20:55", 120, cues={"dj": "MUSIQUE ANIMATION", "speaker": "ANIMATION DÉPARTEMENT DE L'EURE", "marketing": "LANCER DE T-SHIRTS — hôtesses + mascotte Speed'Eure"}, priority="secondaire",
      notes="Durée non indiquée (2' supposées). ⚠ Doit être finie à 20:56:15 (présentation finale 60m haies F) : 1'15 seulement.")
 course("Finale 60m haies Femmes", "20:59", "finale-haies", 15,
        "8 athlètes · banettes départ 20:48 · 1er appel 20:44 · sortie CA → départ 20:49 · sortie pour présentation 20:54 · présentation scénarisée 20:57")
@@ -183,14 +202,27 @@ course("3000m Femmes", "21:08", "finale-rideau", 570,
 bloc("technique", "HAIES → HAUTEUR HOMMES (finale 60m haies H)", "21:05", 0, notes="Pendant la présentation et la course du 3000m F")
 course("Finale 60m haies Hommes", "21:21", "finale-haies", 15,
        "8 athlètes · banettes départ 21:10 · 1er appel 21:06 · sortie CA → départ 21:11 · sortie pour présentation 21:16 · présentation scénarisée 21:19")
+bloc("ceremonie", "PRÉPARATION DES PLAQUES (5 meilleures performances)", "21:15", 0, notes="Pendant le 3000m F")
+bloc("ceremonie", "CÉRÉMONIE DE CLÔTURE — REMISE DES PLAQUES", "21:25", 300,
+     cues={"dj": "« RAGS TO WINGS »", "speaker": "5 meilleures performances · remise par Pascal Lehongre, Bernard Amsalem et Stéphane Ranger", "ecran": "SUIVI PODIUM"},
+     notes="Après l'ITW du vainqueur du 60m haies H (vers 21:25). Déroulé provisoire, en validation. Durée non indiquée (5' supposées).")
 bloc("technique", "FIN DU MEETING", None, 0, chain=True,
      cues={"dj": "Tapis musical", "speaker": "Clôture", "ecran": "PANNEAU MEETING"},
-     notes="Remerciements / protocoles / photo bénévoles : à préciser")
+     notes="Presse, partenaires et comité : rendez-vous à l'espace restauration invités")
 
-# ---- Mise à jour du 16/12/2026 (dossier Drive) : namings, records du meeting, plateau du 15/12 ----
-NAMING = {  # fichier « Naming épreuves (2).xlsx »
- "60m haies Hommes série A": "AGGLOMÉRATION SEINE-EURE", "60m haies Hommes série B": "AGGLOMÉRATION SEINE-EURE",
- "Finale 60m haies Hommes": "AGGLOMÉRATION SEINE-EURE", "1500m Femmes": "AGGLOMÉRATION SEINE-EURE"}
+# ---- Mise à jour du 30/12/2026 (Drive + mails) : namings, records du meeting, plateau du 22/12 ----
+AGGLO, DEPT, REGION = "AGGLO SEINE-EURE", "DÉPARTEMENT DE L'EURE", "RÉGION NORMANDIE"
+CM, VDR, FOULEES, LEADER = "CRÉDIT MUTUEL", "VILLE DE VAL-DE-REUIL", "FOULÉES LOUVIERS", "LEADER PATRIMOINE"
+NAMING = {  # colonne « Partenaire » de l'horaire du 27/12 (remplace « Naming épreuves (2).xlsx »)
+ "Poids Femmes / Shot put women": CM, "10x1 tour relais fête des clubs": "COMITÉ DE L'EURE D'ATHLÉTISME",
+ "400m Hommes finale A": LEADER, "400m Hommes finale B": LEADER, "800m sport adapté Hommes": CM,
+ "3000m marche mixte": CM, "Triple saut Femmes": VDR, "Triple saut Hommes": VDR,
+ "800m Hommes course B": AGGLO, "800m Femmes course B": FOULEES, "600m Hommes": "GROUPE GHV",
+ "60m handisport Femmes": CM, "60m handisport Hommes": CM, "200m Foulées Louviers TC X": FOULEES,
+ "60m haies Femmes série A": AGGLO, "60m haies Femmes série B": AGGLO, "Finale 60m haies Femmes": AGGLO,
+ "1500m Femmes": REGION, "1500m Hommes": REGION,
+ "60m haies Hommes série A": DEPT, "60m haies Hommes série B": DEPT, "Finale 60m haies Hommes": DEPT,
+ "800m Femmes": FOULEES, "800m Hommes": AGGLO, "3000m Femmes": DEPT}
 RM = {  # fichier « Records du Meeting de l'Eure + autres.xlsx »
  "Poids Femmes / Shot put women": "RM 19m85 Schilder 2025", "400m Hommes finale A": "RM 46\"09 Bengstrom 2026",
  "400m Hommes finale B": "RM 46\"09 Bengstrom 2026", "3000m marche mixte": "RM H 10'59\"49 Quinion 2026 · F 12'26\"45 Stey 2023",
@@ -201,22 +233,31 @@ RM = {  # fichier « Records du Meeting de l'Eure + autres.xlsx »
  "60m haies Hommes série B": "RM 7\"41 Holloway 2021", "Finale 60m haies Hommes": "RM 7\"41 Holloway 2021",
  "800m Femmes": "RM 1'57\"49 Werro 2026", "800m Hommes": "RM 1'45\"10 Gouaned 2026",
  "3000m Femmes": "RM 8'33\"44 Welteji 2023"}
-PLATEAU = {  # fichier « EURE meeting 2027 plateau 15 decembre.xlsx »
- "Poids Femmes / Shot put women": "plateau 15/12 : 6 athlètes", "400m Hommes finale A": "plateau 15/12 : 7 athlètes pour 8 places (A + B)",
- "600m Hommes": "plateau 15/12 : 1 athlète confirmé sur 6", "800m Hommes": "plateau 15/12 : 8 athlètes + 1 lièvre",
- "1500m Hommes": "plateau 15/12 : 7 athlètes + 1 lièvre", "Triple saut Hommes": "plateau 15/12 : 8 athlètes",
- "Triple saut Femmes": "plateau 15/12 : 9 athlètes", "800m Femmes": "plateau 15/12 : 6 athlètes + 1 lièvre",
- "1500m Femmes": "plateau 15/12 : 11 athlètes + 1 lièvre ⚠ (10 prévus)", "3000m Femmes": "plateau 15/12 : 10 athlètes + 2 lièvres ⚠ (10 prévus)",
- "60m haies Hommes série A": "plateau 15/12 : 14 athlètes pour 16 places", "60m haies Femmes série A": "plateau 15/12 : 12 athlètes pour 16 places"}
+PLATEAU = {  # fichier « PLATEAU EURE meeting 2027 22 decembre.xlsx »
+ "Poids Femmes / Shot put women": "plateau 22/12 : 4 athlètes (+ 2 hors liste)",
+ "400m Hommes finale A": "plateau 22/12 : 6 athlètes pour 8 places (A + B)",
+ "600m Hommes": "plateau 22/12 : 1 athlète confirmé sur 6", "800m Hommes": "plateau 22/12 : 8 athlètes + 1 lièvre",
+ "1500m Hommes": "plateau 22/12 : 9 athlètes + 1 lièvre", "Triple saut Hommes": "plateau 22/12 : 8 athlètes",
+ "Triple saut Femmes": "plateau 22/12 : 8 athlètes", "800m Femmes": "plateau 22/12 : 7 athlètes + 1 lièvre",
+ "1500m Femmes": "plateau 22/12 : 10 athlètes + 1 lièvre", "3000m Femmes": "plateau 22/12 : 11 athlètes + 1 lièvre ⚠ (10 prévues)",
+ "60m haies Hommes série A": "plateau 22/12 : 12 athlètes (+ 1 hors liste) pour 16 places",
+ "60m haies Femmes série A": "plateau 22/12 : 12 athlètes (+ 1 hors liste) pour 16 places"}
+WAVELIGHT = {"400m Hommes finale A", "400m Hommes finale B", "800m Hommes course B", "800m Femmes course B", "600m Hommes",
+             "1500m Femmes", "1500m Hommes", "800m Femmes", "800m Hommes", "3000m Femmes"}  # 400m et plus
 for it in items:
     n = it["name"]
     if n in NAMING: it["naming"] = NAMING[n]
+    if n in WAVELIGHT: it["wavelight"] = "temps à définir"
     extra = [x for x in (RM.get(n), PLATEAU.get(n)) if x]
     if extra: it["notes"] = " · ".join(extra) + (" · " + it["notes"] if it.get("notes") else "")
 
+# Colonne Marketing affichée (hôtesses : lancers de t-shirts, fleurs).
+postes = [{"id": i, "label": l, "group": g, "visible": v} for i, l, g, v in (
+    ("dj", "DJ", "AUDIO", True), ("speaker", "Speaker", "AUDIO", True), ("ecran", "Écran géant", "VIDÉO", True),
+    ("lumiere", "Lumière", "TECHNIQUE", True), ("tv", "TV / Réal", "VIDÉO", False), ("marketing", "Marketing", "PARTENAIRES", True))]
 data = {"version": 1,
         "event": {"name": "Meeting en salle de l'Eure 2027", "date": "2027-01-30", "lieu": "Stade couvert Jesse Owens — Val-de-Reuil"},
-        "zones": zones, "routines": routines, "items": items}
+        "postes": postes, "zones": zones, "routines": routines, "items": items}
 # Triples sauts présentés F + H ensemble : le nom des deux épreuves apparaît sur la ligne de présentation.
 rt = {r["id"]: r for r in data["routines"]}
 rt["concours-duo"]["before"][0]["label"] = "PRÉSENTATION TRIPLE SAUT FEMMES + HOMMES"
@@ -228,12 +269,31 @@ for it in data["items"]:
     if it["name"] == "Triple saut Femmes B": it["routine"] = "concours-duo-b"
 
 # Triples sauts : deux sautoirs (Alexandre, 30/12/2026), 75" par athlète et par essai.
-# Nombre d'athlètes : plateau du 15/12. Triples B : engagés inconnus, pas de fin dans l'horaire.
-ATHLETES = {"Triple saut Femmes": 9, "Triple saut Hommes": 8}
+# 8 max par sexe (mail de l'organisation du 24/12) ; triples B : 10 (horaire), pas de fin dans l'horaire.
+ATHLETES = {"Triple saut Femmes": 8, "Triple saut Hommes": 8, "Triple saut Femmes B": 10, "Triple saut Hommes B": 10}
 SANS_FIN = {"Triple saut Femmes B", "Triple saut Hommes B"}
 for it in data["items"]:
     if it["name"] in ATHLETES: it["athletes"] = ATHLETES[it["name"]]
     if it["name"] in SANS_FIN: it["noEnd"] = True
+
+# Noir salle : uniquement les 3 dernières épreuves (mail du 24/12). Retour de la lumière au départ = supposé.
+noir = json.loads(json.dumps(rt["finale-rideau"]))
+noir.update(id="finale-rideau-noir", name="Finale directe — rideau, NOIR SALLE")
+data["routines"].append(noir)
+for x in data["items"]:
+    if x["name"] == "3000m Femmes": x["routine"] = "finale-rideau-noir"
+for x in (noir, rt["finale-haies"]):
+    x["before"][0]["cues"]["lumiere"] = "NOIR SALLE"
+    x["before"][-1]["cues"]["lumiere"] = "NOIR SALLE (poursuite à confirmer)"
+    x["main"] = dict(x["main"], lumiere="RETOUR LUMIÈRE AVANT LE DÉPART (à confirmer)")
+# Fleurs aux vainqueurs des finales (note animations du 26/12)
+for x in (rt["finale-rideau"], rt["finale-haies"], noir):
+    x["after"][0]["cues"]["marketing"] = "FLEURS AU VAINQUEUR (hôtesses) + panneau si record"
+for x in data["items"]:
+    if x["name"] in ("Poids Femmes / Shot put women", "Triple saut Femmes", "Triple saut Hommes"):
+        x["notes"] += " · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record"
+    if x["name"] in ("Triple saut Femmes", "Triple saut Hommes"):
+        x["notes"] += " · ⚠ F et H annoncés EN ALTERNANCE sur 2 sautoirs (mail du 24/12) : fins d'essai à recaler"
 
 json.dump(data, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
 print(len(items), "éléments")

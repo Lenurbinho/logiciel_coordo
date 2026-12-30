@@ -146,6 +146,9 @@ Voir `docs/cahier-des-charges.md`.
   mise à jour). Fichier fabriqué par `evenements/sources/2027-01-30_meeting-eure.py` → `evenements/
   2027-01-30_meeting-eure.json` ; analyse et points à risque : `evenements/2027-01-30_meeting-eure_analyse.md`.
   Triples sauts F et H sur **deux sautoirs** (Alexandre, 30/12/2026) : essais calculés séparément.
+  ⚠ L'organisation dit « en alternance » : calcul à confirmer par Alexandre. Le Drive partagé du meeting contient
+  aussi un dossier « Meeting international » (le plus à jour) ; vérifier aussi ses mails (lecture seule).
+  Dépôt PUBLIC : ne jamais y mettre coordonnées, mails ou informations confidentielles.
 - Idées d'évolutions proposées à Alexandre : voir `FEUILLE-DE-ROUTE.md` § 6 (rien lancé sans
   son accord).
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
