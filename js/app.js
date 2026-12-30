@@ -183,11 +183,13 @@ const zoneById = id => S.zones.find(z => z.id === id) || null;
 // Concours horizontaux (longueur, triple) : 1 essai = 75" par athlète ; 6 essais, 8 athlètes max après le 3e.
 const HORIZ_RE = /longueur|triple|long jump|triple jump/i;
 const ESSAI_SEC = 75;
+// `essaiSec` : temps entre 2 sauts d'un même concours si différent de 75" (ex. femmes / hommes en alternance).
+const essaiSec = it => { const v = Math.round(parseInt(it.essaiSec, 10) / STEP) * STEP; return v > 0 ? v : ESSAI_SEC; };
 function essais(it) {
   const N = parseInt(it.athletes, 10);
   if (it.type !== 'concours' || !HORIZ_RE.test(it.name || '') || !(N > 0)) return null;
   const F = Math.min(N, 8); let c = 0; const out = [];
-  for (let k = 1; k <= 6; k++) { c += (k <= 3 ? N : F) * ESSAI_SEC; out.push({ n: k, at: c }); }
+  for (let k = 1; k <= 6; k++) { c += (k <= 3 ? N : F) * essaiSec(it); out.push({ n: k, at: c }); }
   return out;
 }
 const concoursDur = it => { const e = essais(it); return e ? e[e.length - 1].at : (it.dur || 0); };
@@ -357,7 +359,8 @@ function itemForm(it) {
     ${it.type === 'concours'
       ? `<label class="f">Fin prévue (horaire officiel)<input id="fi-end" value="${it.time != null && !it.chain && !it.noEnd ? fmtT(it.time + (it.dur || 0)) : ''}" placeholder="ex : 19:10"></label>
          <label class="f">Nombre d'athlètes<input id="fi-ath" type="number" min="0" value="${it.athletes || ''}" placeholder="ex : 10"></label>
-         <p class="hint" style="grid-column:1/-1;margin:0">Longueur / triple : avec le nombre d'athlètes, Coordo ajoute les lignes « fin d'essai » (75" par athlète et par essai, 8 athlètes max après le 3e essai) et calcule la fin estimée tout seul. Si elle s'écarte de la fin prévue par l'horaire, le conducteur le signale.${essais(it) && it.time != null && !it.chain ? ` <b>Fin calculée : ${fmtT(it.time + concoursDur(it))}</b>` : ''}</p>`
+         <label class="f">Temps entre 2 sauts (secondes)<input id="fi-essai" type="number" min="15" step="15" value="${it.essaiSec || ''}" placeholder="75 par défaut"></label>
+         <p class="hint" style="grid-column:1/-1;margin:0">Longueur / triple : avec le nombre d'athlètes, Coordo ajoute les lignes « fin d'essai » (75" par athlète et par essai sauf autre valeur indiquée, 8 athlètes max après le 3e essai ; deux concours en alternance : compter le saut de l'autre concours, ex. 120) et calcule la fin estimée tout seul. Si elle s'écarte de la fin prévue par l'horaire, le conducteur le signale.${essais(it) && it.time != null && !it.chain ? ` <b>Fin calculée : ${fmtT(it.time + concoursDur(it))}</b>` : ''}</p>`
       : `<label class="f">Durée ${isBloc ? '' : 'de course estimée'}<input id="fi-dur" value="${fmtD(it.dur)}" placeholder="ex : 2'15"></label>`}
     ${isBloc
       ? `<label class="f">Catégorie<select id="fi-cat">${opt(CATEGORIES, it.category)}</select></label>`
@@ -398,6 +401,7 @@ function saveItem() {
     if (e != null && it.time != null) { it.dur = Math.max(0, e - it.time); it.noEnd = false; }
     else if (!it.chain && !String(v('fi-end') || '').trim()) it.noEnd = true;
     const na = parseInt(v('fi-ath'), 10); it.athletes = na > 0 ? na : null;
+    const ns = Math.round(parseInt(v('fi-essai'), 10) / STEP) * STEP; if (ns > 0) it.essaiSec = ns; else delete it.essaiSec;
   } else it.dur = parseD(v('fi-dur'));
   if (it.type === 'bloc') it.category = v('fi-cat');
   else { it.routine = v('fi-routine'); it.zone = v('fi-zone'); }
@@ -522,7 +526,7 @@ function renderConducteur() {
   </div>
   ${clashes.length ? `<div class="alertbox no-print"><b>${clashes.length} enchaînement(s) serré(s)</b> — des lignes démarrent avant la fin de la précédente :
      <ul>${clashes.slice(0, 8).map(c => `<li>${fmtT(c.t)} « ${esc(c.main ? c.label : c.label + ' — ' + ((S.items.find(i => i.id === c.itemId) || {}).name || ''))} » chevauche « ${esc(c.clashWith)} » de ${fmtD(c.clash)}</li>`).join('')}${clashes.length > 8 ? '<li>…</li>' : ''}</ul></div>` : ''}
-  ${gaps.length ? `<div class="alertbox no-print"><b>${gaps.length} concours : fin calculée ≠ horaire officiel</b> (75" par athlète et par essai) :
+  ${gaps.length ? `<div class="alertbox no-print"><b>${gaps.length} concours : fin calculée ≠ horaire officiel</b> (nombre d'athlètes × temps entre 2 sauts) :
      <ul>${gaps.map(g => `<li>${esc((S.items.find(i => i.id === g.itemId) || {}).name || '')} : ${esc(endGapText(g))}</li>`).join('')}</ul></div>` : ''}
   <div class="print-main">
     ${condHead(single)}

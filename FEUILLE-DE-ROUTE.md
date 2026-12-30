@@ -94,7 +94,8 @@ rebours à la seconde et ce qui vient après.
   16/12 : 1er naming (Agglomération Seine-Eure), records du meeting et plateau du 15/12 intégrés.
   30/12 : mise à jour avec le Drive et les mails de l'organisation (tous les namings, cérémonies, noir salle,
   animations, plateau du 22/12). Aucune heure d'épreuve modifiée.
-  En attente : mode de calcul des triples sauts (alternance), horaires proposés à l'organisation, cérémonies
+  Triples sauts F et H calculés en alternance (60" par saut) : nouveau réglage « Temps entre 2 sauts ».
+  En attente : horaires proposés à l'organisation, cérémonies
   validées, poursuites, jeux concours, temps de wave light.
 
 ---

@@ -98,6 +98,8 @@ dans `js/app.js` et les adapter.
   seulement) et la fin estimée = fin du 6e essai. Si elle s'écarte de la fin officielle
   (`dur`, sauf `noEnd`) d'au moins 15", le conducteur et `verifier-evenement.js` le signalent.
   Ex. : 10 athlètes, début 17:00 → fin 1er essai 17:12:30, fin 3e 17:37:30, fin 6e 18:07:30.
+- `essaiSec` (facultatif) : temps en secondes entre 2 sauts d'un même concours, si différent de 75
+  (multiple de 15). Deux concours en alternance : 120 = 60" par saut, un saut de chaque concours.
 - Un concours tourne « en fond » dans sa colonne de zone : il ne bloque pas la suite.
 
 ### Bloc (tout ce qui n'est pas une épreuve)

@@ -747,6 +747,7 @@
    "naming": "",
    "notes": "Jury 12:53 · 1er appel 13:03 · sortie CA 13:13 · présentation sur site 13:58 (F + H ensemble) · 10 athlètes · fin non indiquée dans l'horaire",
    "athletes": 10,
+   "essaiSec": 120,
    "noEnd": true
   },
   {
@@ -759,6 +760,7 @@
    "naming": "",
    "notes": "Présenté en même temps que le triple saut Femmes B · 10 athlètes · fin non indiquée dans l'horaire",
    "athletes": 10,
+   "essaiSec": 120,
    "noEnd": true
   },
   {
@@ -1129,8 +1131,9 @@
    "routine": "concours-duo",
    "zone": "c2",
    "naming": "VILLE DE VAL-DE-REUIL",
-   "notes": "RM 14m65 Perez Hernandez 2026 · plateau 22/12 : 8 athlètes · Jury 18:20 · 1er appel 18:25 · sortie CA 18:30 · présentation sur site 19:12 (F + H ensemble) · fin estimée 20:50 · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record · ⚠ F et H annoncés EN ALTERNANCE sur 2 sautoirs (mail du 24/12) : fins d'essai à recaler",
-   "athletes": 8
+   "notes": "RM 14m65 Perez Hernandez 2026 · plateau 22/12 : 8 athlètes · Jury 18:20 · 1er appel 18:25 · sortie CA 18:30 · présentation sur site 19:12 (F + H ensemble) · fin estimée 20:50 · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record · F et H en alternance (bac ligne d'arrivée / bac départ 60m), 60\" par saut supposées",
+   "athletes": 8,
+   "essaiSec": 120
   },
   {
    "type": "concours",
@@ -1140,8 +1143,9 @@
    "routine": "aucune",
    "zone": "c3",
    "naming": "VILLE DE VAL-DE-REUIL",
-   "notes": "RM 17m51 Zango 2021 · plateau 22/12 : 8 athlètes · Présenté en même temps que le triple saut Femmes (19:12) · fin estimée 20:50 · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record · ⚠ F et H annoncés EN ALTERNANCE sur 2 sautoirs (mail du 24/12) : fins d'essai à recaler",
-   "athletes": 8
+   "notes": "RM 17m51 Zango 2021 · plateau 22/12 : 8 athlètes · Présenté en même temps que le triple saut Femmes (19:12) · fin estimée 20:50 · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record · F et H en alternance (bac ligne d'arrivée / bac départ 60m), 60\" par saut supposées",
+   "athletes": 8,
+   "essaiSec": 120
   },
   {
    "type": "course",

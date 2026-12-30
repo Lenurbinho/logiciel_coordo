@@ -268,12 +268,14 @@ data["routines"].append(duo_b)
 for it in data["items"]:
     if it["name"] == "Triple saut Femmes B": it["routine"] = "concours-duo-b"
 
-# Triples sauts : deux sautoirs (Alexandre, 30/12/2026), 75" par athlète et par essai.
+# Triples sauts : deux sautoirs, F et H EN ALTERNANCE, le bac ratissé pendant le saut de l'autre concours
+# (Alexandre, 30/12/2026). 60" par saut supposées (= rythme de la fin officielle 20:50), soit 120" entre 2 sauts
+# d'un même concours.
 # 8 max par sexe (mail de l'organisation du 24/12) ; triples B : 10 (horaire), pas de fin dans l'horaire.
 ATHLETES = {"Triple saut Femmes": 8, "Triple saut Hommes": 8, "Triple saut Femmes B": 10, "Triple saut Hommes B": 10}
 SANS_FIN = {"Triple saut Femmes B", "Triple saut Hommes B"}
 for it in data["items"]:
-    if it["name"] in ATHLETES: it["athletes"] = ATHLETES[it["name"]]
+    if it["name"] in ATHLETES: it["athletes"], it["essaiSec"] = ATHLETES[it["name"]], 120
     if it["name"] in SANS_FIN: it["noEnd"] = True
 
 # Noir salle : uniquement les 3 dernières épreuves (mail du 24/12). Retour de la lumière au départ = supposé.
@@ -293,7 +295,7 @@ for x in data["items"]:
     if x["name"] in ("Poids Femmes / Shot put women", "Triple saut Femmes", "Triple saut Hommes"):
         x["notes"] += " · fin du concours : fleurs au vainqueur (hôtesses) + panneau si record"
     if x["name"] in ("Triple saut Femmes", "Triple saut Hommes"):
-        x["notes"] += " · ⚠ F et H annoncés EN ALTERNANCE sur 2 sautoirs (mail du 24/12) : fins d'essai à recaler"
+        x["notes"] += " · F et H en alternance (bac ligne d'arrivée / bac départ 60m), 60\" par saut supposées"
 
 json.dump(data, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
 print(len(items), "éléments")

@@ -39,7 +39,8 @@ Outil de coordination (« topage ») pour événements sportifs, surtout l'athl�
   6 essais, 8 athlètes max à partir du 4e. Le conducteur affiche « Fin 1er essai … Fin 6e essai
   (fin estimée) » en italique (pas de top ; en live : régie seulement, décalées avec le retard).
   Toujours **signaler l'écart** entre la fin calculée et la fin de concours de l'horaire
-  officiel (si indiquée). Champ `athletes` de l'élément ; `noEnd: true` = pas de fin officielle.
+  officiel (si indiquée). Champ `athletes` de l'élément ; `essaiSec` = temps entre 2 sauts d'un même
+  concours si différent de 75 ; `noEnd: true` = pas de fin officielle.
 - Modèle de référence : conducteur Google Sheets du Meeting de l'Eure Crédit Mutuel 2026
   (colonnes N° / Heure / Durée / Action / DJ / Speaker / Écran géant / Comp 1-2-3,
   routines présentation → start-list → line-up → épreuve → résultat, calcul à rebours
@@ -145,8 +146,8 @@ Voir `docs/cahier-des-charges.md`.
   « Animations/2027/Meeting de l'Eure » (lecture via le connecteur Google Drive ; à relire à chaque
   mise à jour). Fichier fabriqué par `evenements/sources/2027-01-30_meeting-eure.py` → `evenements/
   2027-01-30_meeting-eure.json` ; analyse et points à risque : `evenements/2027-01-30_meeting-eure_analyse.md`.
-  Triples sauts F et H sur **deux sautoirs** (Alexandre, 30/12/2026) : essais calculés séparément.
-  ⚠ L'organisation dit « en alternance » : calcul à confirmer par Alexandre. Le Drive partagé du meeting contient
+  Triples sauts F et H sur **deux sautoirs** (Alexandre, 30/12/2026) : F et H **en alternance**
+  (bac ratissé pendant le saut de l'autre) → `essaiSec: 120` (60" par saut, supposé). Le Drive partagé du meeting contient
   aussi un dossier « Meeting international » (le plus à jour) ; vérifier aussi ses mails (lecture seule).
   Dépôt PUBLIC : ne jamais y mettre coordonnées, mails ou informations confidentielles.
 - Idées d'évolutions proposées à Alexandre : voir `FEUILLE-DE-ROUTE.md` § 6 (rien lancé sans

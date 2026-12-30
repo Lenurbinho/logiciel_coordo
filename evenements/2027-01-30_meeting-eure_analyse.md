@@ -31,24 +31,24 @@ Le fichier est fabriqué par `evenements/sources/2027-01-30_meeting-eure.py`.
   60m haies 12 H et 12 F pour 16 places, triples 8 et 8, 800m F 7 + lièvre, 1500m F 10 + lièvre,
   **3000m F 11 + lièvre (10 prévues)**, poids 4.
 
-### Triples sauts : à trancher
+### Triples sauts : femmes et hommes en alternance
 
-L'organisation annonce 8 athlètes maximum par sexe, **en alternance accélérée sur les 2 sautoirs opposés**.
-Le conducteur calcule encore les deux concours séparément (réponse « deux sautoirs » du 30/12).
+Deux sautoirs en parallèle (un bac côté ligne d'arrivée, un bac côté départ du 60m) : une femme saute, puis un homme,
+et le bac est ratissé pendant le saut de l'autre concours. 8 athlètes maximum par sexe, donc 96 sauts au total.
 
-| Hypothèse | Fin du 6e essai |
+| Temps par saut | Fin du 6e essai |
 |---|---|
-| Concours indépendants, 75" par athlète (conducteur actuel) | 20:15 |
-| Alternance F / H, 75" entre deux sauts | 21:15 |
-| Alternance F / H, environ 60" entre deux sauts | 20:51 (l'horaire officiel dit 20:50) |
+| **60" (retenu dans le conducteur)** | **20:51** (l'horaire officiel dit 20:50) |
+| 75" | 21:15 : en plein sur les finales et le noir salle |
 
-L'horaire officiel correspond donc à l'alternance à ~60". À 75", les triples déborderaient sur les finales
-**et sur le noir salle** (à partir de 20:56:15).
+Les 60" sont une hypothèse, déduite de la fin officielle. **Marge très faible** : au-delà de ~63" par saut en moyenne,
+les triples ne sont pas finis au noir salle de 20:56:15. Réglage : fiche du concours, « Temps entre 2 sauts »
+(120 = 60" femme + 60" homme). Triples B (10 athlètes chacun) calculés de la même façon : fin vers 15:48.
 
 ### Nouveaux points d'attention
 
 - **21:05 : haies montées à la hauteur hommes pendant la présentation du 3000m F, qui est en noir salle.**
-- Le noir salle de 20:56:15 suppose que les triples sauts soient terminés.
+- Le noir salle de 20:56:15 suppose que les triples sauts soient terminés (fin calculée 20:51).
 - Têtes d'affiche annoncées mais absentes du plateau du 22/12 : Peleteiro (triple F), Jepkosgei (1500m F).
 - Titres différents selon les documents pour Simmonds et Gay : à vérifier avant de les annoncer au micro.
 
@@ -112,7 +112,7 @@ Le conducteur livré garde l'horaire officiel. Les heures d'appel et de banettes
 
 ## 4. Ce qui manque pour finir le conducteur
 
-- Triples sauts : confirmer l'alternance et le temps entre deux sauts (tableau du § 0) ; heure de fin des triples B.
+- Triples sauts : confirmer les 60" par saut avec le jury ; alternance aussi pour les triples B ?
 - Déroulé validé des cérémonies (représentant de la Préfecture à confirmer) et durée de la clôture.
 - Lumière : poursuites (à quels moments ?) et moment du retour de la lumière avant le départ.
 - Jeux concours, durée exacte des 3 animations, heure d'ouverture des portes.

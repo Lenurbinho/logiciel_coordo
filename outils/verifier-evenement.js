@@ -33,7 +33,7 @@ const DEF_ZONES = ['piste', 'c1', 'c2'];
 const DEF_ROUTINES = ['reg', 'int-serie', 'int-finale', 'concours', 'aucune'];
 const CATS = ['autre', 'partenaires', 'tunnel', 'animation', 'ceremonie', 'protocole', 'alerte', 'technique'];
 const KINDS = ['presentation', 'startlist', 'lineup', 'resultat', 'autre'];
-const ITEM_KEYS = ['id', 'type', 'name', 'naming', 'time', 'chain', 'dur', 'routine', 'zone', 'fixed', 'priority', 'wavelight', 'notes', 'cues', 'category', 'athletes', 'noEnd'];
+const ITEM_KEYS = ['id', 'type', 'name', 'naming', 'time', 'chain', 'dur', 'routine', 'zone', 'fixed', 'priority', 'wavelight', 'notes', 'cues', 'category', 'athletes', 'essaiSec', 'noEnd'];
 
 if (!data.event || !data.event.name) errors.push('« event.name » manquant (nom de l\'événement).');
 if (data.event && data.event.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.event.date)) errors.push('« event.date » doit être au format AAAA-MM-JJ.');
