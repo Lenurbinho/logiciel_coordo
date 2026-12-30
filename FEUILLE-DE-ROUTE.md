@@ -89,7 +89,11 @@ rebours à la seconde et ce qui vient après.
 
 ## 4. En cours 🔧
 
-Rien en cours : prochaine étape, la répétition à blanc (voir § 5).
+- 🔧 **Meeting de l'Eure 2027 (30/01/2027)** : conducteur initial préparé à partir de l'horaire du 13/12/2026
+  (`evenements/2027-01-30_meeting-eure.json` + analyse `evenements/2027-01-30_meeting-eure_analyse.md`).
+  16/12 : 1er naming (Agglomération Seine-Eure), records du meeting et plateau du 15/12 intégrés.
+  30/12 : fins d'essai des triples sauts (deux sautoirs, 9 F et 8 H).
+  En attente : autres namings, moments lumière / salle noire, tunnels, animations, réponses aux points à risque.
 
 ---
 
@@ -99,7 +103,7 @@ Rien en cours : prochaine étape, la répétition à blanc (voir § 5).
 |---|---|---|---|
 | 1 | **Test sur vrais téléphones** : régie + 2-3 téléphones, un en 4G, un en wifi (`docs/protocole-test.md`) | Alexandre | ✅ fait le 16/12/2026 : les 9 étapes confirmées |
 | 2 | **Répétition à blanc** de la démo en live avec de vrais tops ; noter tout ce qui gêne | Alexandre, puis Claude corrige | ⏳ à faire |
-| 6 | **Premier vrai événement préparé par Claude** à partir de tes documents | Alexandre envoie, Claude prépare | ⏳ à faire |
+| 6 | **Premier vrai événement préparé par Claude** : Meeting de l'Eure 2027 | Alexandre envoie, Claude prépare | 🔧 conducteur initial livré le 16/12/2026, à compléter |
 
 *Règle d'or : tes retours terrain passent avant toute nouvelle idée.*
 
@@ -168,5 +172,6 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 | 14/11/2026 | Conducteur V1, module Live (régie, postes, rattrapage, messages, QR codes) |
 | 15/11/2026 | Mes événements, journal / RETEX, affichage « en avance » |
 | 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel). Test sur vrais téléphones concluant (9 étapes OK) et plan B papier validé par Alexandre. Retour terrain : « PRÉSENTATION [NOM DE L'ÉPREUVE] » au lieu de « PRÉSENTATION ÉPREUVE » |
+| 16/12/2026 | Meeting de l'Eure 2027 : conducteur initial (horaire du 13/12) + analyse des points à risque |
 | 22/12/2026 | Longueur / triple : lignes « fin d'essai » (75" par athlète et par essai, 8 max après le 3e), fin estimée calculée, alerte si elle s'écarte de l'horaire officiel |
-| 30/12/2026 | Check-up complet. Corrigé : ordre de la liste « À venir » en régie en cas de retard sur une contrainte fixe, barre d'espace maintenue (un seul top), affichage des durées de plus d'une heure |
+| 30/12/2026 | Check-up complet. Corrigé : ordre de la liste « À venir » en régie en cas de retard sur une contrainte fixe, barre d'espace maintenue (un seul top), affichage des durées de plus d'une heure. Meeting de l'Eure 2027 ramené dans la version principale |

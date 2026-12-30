@@ -141,6 +141,11 @@ Voir `docs/cahier-des-charges.md`.
 - Check-up du 30/12/2026 : 3 corrections (ordre de la liste « À venir » en régie quand une
   contrainte fixe est menacée ; barre d'espace maintenue = un seul top ; durées ≥ 1 h avec
   secondes « 1h07'30" »). Règle : la liste de la régie suit toujours l'ordre du conducteur.
+- **Meeting de l'Eure 2027 (30/01/2027)** : documents d'Alexandre dans son Google Drive, dossier
+  « Animations/2027/Meeting de l'Eure » (lecture via le connecteur Google Drive ; à relire à chaque
+  mise à jour). Fichier fabriqué par `evenements/sources/2027-01-30_meeting-eure.py` → `evenements/
+  2027-01-30_meeting-eure.json` ; analyse et points à risque : `evenements/2027-01-30_meeting-eure_analyse.md`.
+  Triples sauts F et H sur **deux sautoirs** (Alexandre, 30/12/2026) : essais calculés séparément.
 - Idées d'évolutions proposées à Alexandre : voir `FEUILLE-DE-ROUTE.md` § 6 (rien lancé sans
   son accord).
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill
