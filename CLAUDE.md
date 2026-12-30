@@ -138,6 +138,9 @@ Voir `docs/cahier-des-charges.md`.
   l'environnement « logiciel_coordo » (déjà fait : `s-gke-euw1-nssi3-6`).
 - Retours d'Alexandre (16/12/2026) : test sur vrais téléphones concluant (9 étapes OK),
   plan B papier (PDF, fiches, Excel) validé. Aucun problème signalé.
+- Check-up du 30/12/2026 : 3 corrections (ordre de la liste « À venir » en régie quand une
+  contrainte fixe est menacée ; barre d'espace maintenue = un seul top ; durées ≥ 1 h avec
+  secondes « 1h07'30" »). Règle : la liste de la régie suit toujours l'ordre du conducteur.
 - Idées d'évolutions proposées à Alexandre : voir `FEUILLE-DE-ROUTE.md` § 6 (rien lancé sans
   son accord).
 - 16/12/2026 : circuit « documents → événement prêt à importer » en place (skill

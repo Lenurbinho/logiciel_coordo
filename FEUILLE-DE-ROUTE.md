@@ -169,3 +169,4 @@ Idées classées par intérêt pour le jour J. Rien n'est lancé sans ton accord
 | 15/11/2026 | Mes événements, journal / RETEX, affichage « en avance » |
 | 16/12/2026 | Préparation d'événements par Claude, Firebase branché, écriture réservée à la régie, robustesse réseau, anticipation des tops (30" / 15" / 5" / 3"), plan B papier (PDF, fiches postes, vrai Excel). Test sur vrais téléphones concluant (9 étapes OK) et plan B papier validé par Alexandre. Retour terrain : « PRÉSENTATION [NOM DE L'ÉPREUVE] » au lieu de « PRÉSENTATION ÉPREUVE » |
 | 22/12/2026 | Longueur / triple : lignes « fin d'essai » (75" par athlète et par essai, 8 max après le 3e), fin estimée calculée, alerte si elle s'écarte de l'horaire officiel |
+| 30/12/2026 | Check-up complet. Corrigé : ordre de la liste « À venir » en régie en cas de retard sur une contrainte fixe, barre d'espace maintenue (un seul top), affichage des durées de plus d'une heure |

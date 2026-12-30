@@ -57,7 +57,7 @@ const PRIOS = [['essentiel', 'Essentiel'], ['secondaire', 'Secondaire (raccourci
 /* ---------------- Outils temps ---------------- */
 const pad = n => String(n).padStart(2, '0');
 function fmtT(s) { if (s == null || isNaN(s)) return ''; s = ((Math.round(s) % 86400) + 86400) % 86400; return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
-function fmtD(s) { if (!s) return ''; const m = Math.floor(s / 60), r = s % 60; if (m >= 60) return Math.floor(m / 60) + 'h' + pad(m % 60) + (r ? '' + pad(r) : ''); return m + "'" + pad(r) + '"'; }
+function fmtD(s) { if (!s) return ''; const m = Math.floor(s / 60), r = s % 60; if (m >= 60) return Math.floor(m / 60) + 'h' + pad(m % 60) + (r ? "'" + pad(r) + '"' : ''); return m + "'" + pad(r) + '"'; }
 function round15(s) { return Math.round(s / STEP) * STEP; }
 /* heure : "13:26", "13h26", "13:26:30", "1326" */
 function parseT(v) {
@@ -72,7 +72,7 @@ function parseD(v) {
   if (v == null) return 0; v = String(v).trim().replace(/[’`]/g, "'"); if (!v) return 0;
   let m;
   if ((m = v.match(/^(\d+):(\d{1,2}):(\d{2})$/))) return round15(+m[1] * 3600 + +m[2] * 60 + +m[3]);
-  if ((m = v.match(/^(\d+)\s*h\s*(\d{1,2})?$/i))) return round15(+m[1] * 3600 + (+(m[2] || 0)) * 60);
+  if ((m = v.match(/^(\d+)\s*h\s*(\d{1,2})?(?:\s*'\s*(\d{1,2})\s*(?:"|'')?)?$/i))) return round15(+m[1] * 3600 + (+(m[2] || 0)) * 60 + (+(m[3] || 0)));
   if ((m = v.match(/^(\d+)\s*['m:]\s*(\d{1,2})?\s*(?:"|''|s)?$/i))) return round15(+m[1] * 60 + (+(m[2] || 0)));
   if ((m = v.match(/^(\d+)\s*(?:"|''|s)$/i))) return round15(+m[1]);
   if ((m = v.match(/^\d+([.,]\d+)?$/))) return round15(parseFloat(v.replace(',', '.')) * 60);
@@ -396,7 +396,7 @@ function saveItem() {
   if (it.type === 'concours') {
     const e = parseT(v('fi-end'));
     if (e != null && it.time != null) { it.dur = Math.max(0, e - it.time); it.noEnd = false; }
-    else if (!String(v('fi-end') || '').trim()) it.noEnd = true;
+    else if (!it.chain && !String(v('fi-end') || '').trim()) it.noEnd = true;
     const na = parseInt(v('fi-ath'), 10); it.athletes = na > 0 ? na : null;
   } else it.dur = parseD(v('fi-dur'));
   if (it.type === 'bloc') it.category = v('fi-cat');

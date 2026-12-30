@@ -545,7 +545,9 @@ function regieRender(force) {
     const proj = start + (m.t - mr.t);
     return Object.assign({ mark: true, proj, delta: proj - m.t }, m);
   }).filter(m => m && m.proj >= nowS && (lastP == null || m.proj <= lastP));
-  const shown = list.concat(marks).sort((a, b) => (a.proj != null ? a.proj : a.t) - (b.proj != null ? b.proj : b.t) || (a.mark ? 1 : 0) - (b.mark ? 1 : 0));
+  // les lignes à toper restent TOUJOURS dans l'ordre du conducteur (= ordre des TOP) ; on y glisse seulement les repères
+  const shown = list.slice();
+  marks.sort((a, b) => a.proj - b.proj).forEach(m => { const k = shown.findIndex(r => r.proj != null && r.proj > m.proj); shown.splice(k < 0 ? shown.length : k, 0, m); });
   setHtml('rg-list', `<table class="lt"><thead><tr><th>Prévu</th><th>Projeté</th><th>Durée</th><th>Action</th>${PLAN.postes.map(p => `<th>${lab(p)}</th>`).join('')}</tr></thead><tbody>
     ${shown.map(r => r.mark ? `<tr class="k-essai mark"><td class="tm">${fmtT(r.t)}</td><td class="tm">${r.delta >= 15 ? `<b class="late">${fmtT(r.proj)}</b>` : fmtT(r.proj)}</td><td class="tm"></td>
       <td class="ac">${esc(r.label)}</td>${PLAN.postes.map(() => '<td></td>').join('')}</tr>` : `<tr class="${kindClass(r)} ${r.state} ${r.fixed ? 'fixed' : ''} ${r.threat ? 'threat' : ''}" data-row="${r.i}">
@@ -623,7 +625,7 @@ function regieEvents() {
   setInterval(armTick, 40);
   document.addEventListener('keydown', e => {
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (e.code === 'Space') { e.preventDefault(); goNow(); }
+    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) goNow(); } // touche maintenue = un seul top
     if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); if (LIVE.arm) LIVE.arm = null; undo(); }
     if (e.key === 'Escape') { $('rowmenu').classList.add('hidden'); disarm(); }
   });
