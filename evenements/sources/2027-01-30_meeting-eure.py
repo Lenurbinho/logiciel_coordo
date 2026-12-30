@@ -239,7 +239,7 @@ PLATEAU = {  # fichier « PLATEAU EURE meeting 2027 22 decembre.xlsx »
  "600m Hommes": "plateau 22/12 : 1 athlète confirmé sur 6", "800m Hommes": "plateau 22/12 : 8 athlètes + 1 lièvre",
  "1500m Hommes": "plateau 22/12 : 9 athlètes + 1 lièvre", "Triple saut Hommes": "plateau 22/12 : 8 athlètes",
  "Triple saut Femmes": "plateau 22/12 : 8 athlètes", "800m Femmes": "plateau 22/12 : 7 athlètes + 1 lièvre",
- "1500m Femmes": "plateau 22/12 : 10 athlètes + 1 lièvre", "3000m Femmes": "plateau 22/12 : 11 athlètes + 1 lièvre ⚠ (10 prévues)",
+ "1500m Femmes": "plateau 22/12 : 10 athlètes + 1 lièvre", "3000m Femmes": "plateau 22/12 : 11 athlètes + 1 lièvre (10 prévues), tout le monde est présenté",
  "60m haies Hommes série A": "plateau 22/12 : 12 athlètes (+ 1 hors liste) pour 16 places",
  "60m haies Femmes série A": "plateau 22/12 : 12 athlètes (+ 1 hors liste) pour 16 places"}
 WAVELIGHT = {"400m Hommes finale A", "400m Hommes finale B", "800m Hommes course B", "800m Femmes course B", "600m Hommes",
@@ -278,7 +278,7 @@ for it in data["items"]:
     if it["name"] in ATHLETES: it["athletes"], it["essaiSec"] = ATHLETES[it["name"]], 120
     if it["name"] in SANS_FIN: it["noEnd"] = True
 
-# Noir salle : uniquement les 3 dernières épreuves (mail du 24/12). Retour de la lumière au départ = supposé.
+# Noir salle : uniquement les 3 dernières épreuves (mail du 24/12). Poursuites et retour de la lumière avant le départ : confirmés par Alexandre.
 noir = json.loads(json.dumps(rt["finale-rideau"]))
 noir.update(id="finale-rideau-noir", name="Finale directe — rideau, NOIR SALLE")
 data["routines"].append(noir)
@@ -286,8 +286,8 @@ for x in data["items"]:
     if x["name"] == "3000m Femmes": x["routine"] = "finale-rideau-noir"
 for x in (noir, rt["finale-haies"]):
     x["before"][0]["cues"]["lumiere"] = "NOIR SALLE"
-    x["before"][-1]["cues"]["lumiere"] = "NOIR SALLE (poursuite à confirmer)"
-    x["main"] = dict(x["main"], lumiere="RETOUR LUMIÈRE AVANT LE DÉPART (à confirmer)")
+    x["before"][-1]["cues"]["lumiere"] = "NOIR SALLE + POURSUITE"
+    x["main"] = dict(x["main"], lumiere="RETOUR LUMIÈRE AVANT LE DÉPART")
 # Fleurs aux vainqueurs des finales (note animations du 26/12)
 for x in (rt["finale-rideau"], rt["finale-haies"], noir):
     x["after"][0]["cues"]["marketing"] = "FLEURS AU VAINQUEUR (hôtesses) + panneau si record"

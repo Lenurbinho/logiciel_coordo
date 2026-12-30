@@ -346,7 +346,7 @@
       "dj": "MUSIQUE SCÉNARISÉE",
       "speaker": "PRÉSENTATION SCÉNARISÉE 1 / 8 / 2 / 7 / 3 / 6 / 4 / 5",
       "ecran": "CAM DERRIÈRE LE DÉPART → ATHLÈTE",
-      "lumiere": "NOIR SALLE (poursuite à confirmer)"
+      "lumiere": "NOIR SALLE + POURSUITE"
      }
     }
    ],
@@ -354,7 +354,7 @@
     "dj": "MUSIQUE COURSE",
     "speaker": "COMMENTAIRE",
     "ecran": "SPORT",
-    "lumiere": "RETOUR LUMIÈRE AVANT LE DÉPART (à confirmer)"
+    "lumiere": "RETOUR LUMIÈRE AVANT LE DÉPART"
    },
    "after": [
     {
@@ -541,7 +541,7 @@
       "dj": "TAPIS MUSICAL / SON ENTRÉE",
       "speaker": "PRÉSENTATION RIDEAU — INT → EXT (start réglés)",
       "ecran": "CAM RIDEAU → ATHLÈTE",
-      "lumiere": "NOIR SALLE (poursuite à confirmer)"
+      "lumiere": "NOIR SALLE + POURSUITE"
      }
     }
    ],
@@ -549,7 +549,7 @@
     "dj": "MUSIQUE COURSE",
     "speaker": "COMMENTAIRE",
     "ecran": "SPORT",
-    "lumiere": "RETOUR LUMIÈRE AVANT LE DÉPART (à confirmer)"
+    "lumiere": "RETOUR LUMIÈRE AVANT LE DÉPART"
    },
    "after": [
     {
@@ -1361,7 +1361,7 @@
    "zone": "piste",
    "naming": "DÉPARTEMENT DE L'EURE",
    "dur": 570,
-   "notes": "RM 8'33\"44 Welteji 2023 · plateau 22/12 : 11 athlètes + 1 lièvre ⚠ (10 prévues) · 10 athlètes · banettes rideau 21:00 · 1er appel 20:56 · sortie CA → rideau 21:01 · rideau 21:06 · durée supposée 9'30 (dernière arrivée)",
+   "notes": "RM 8'33\"44 Welteji 2023 · plateau 22/12 : 11 athlètes + 1 lièvre (10 prévues), tout le monde est présenté · 10 athlètes · banettes rideau 21:00 · 1er appel 20:56 · sortie CA → rideau 21:01 · rideau 21:06 · durée supposée 9'30 (dernière arrivée)",
    "wavelight": "temps à définir"
   },
   {

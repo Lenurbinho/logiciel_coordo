@@ -96,7 +96,7 @@ rebours à la seconde et ce qui vient après.
   animations, plateau du 22/12). Aucune heure d'épreuve modifiée.
   Triples sauts F et H calculés en alternance (60" par saut) : nouveau réglage « Temps entre 2 sauts ».
   En attente : horaires proposés à l'organisation, cérémonies
-  validées, poursuites, jeux concours, temps de wave light.
+  validées, jeux concours, temps de wave light.
 
 ---
 

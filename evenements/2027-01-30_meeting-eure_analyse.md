@@ -22,14 +22,15 @@ Le fichier est fabriqué par `evenements/sources/2027-01-30_meeting-eure.py`.
 - **Cérémonie d'ouverture** détaillée (provisoire) : 8 entrées, hommage, lancement. 10 min maximum confirmées.
   Découpage estimé : 8 × 1'00 + 1'30 + 0'30 = 10'00 tout juste, sans marge.
 - **Cérémonie de clôture** (provisoire) vers 21:25, remise de 5 plaques. Durée supposée : 5'.
-- **Lumière** : noir salle uniquement sur les 3 dernières épreuves (finale 60m haies F, 3000m F, finale 60m haies H).
+- **Lumière** : noir salle uniquement sur les 3 dernières épreuves (finale 60m haies F, 3000m F, finale 60m haies H),
+  avec poursuites ; la lumière revient avant chaque départ (confirmé par Alexandre).
 - **Direct** : Athlé TV, aucune contrainte horaire, aucune pub officielle. L'écran géant diffuse tout le live.
   Vidéos partenaires en boucle à l'ouverture des portes et pendant l'avant-programme.
 - **Animations** (Crédit Mutuel, Foulées Louviers, Département) : lancers de t-shirts, hôtesses + mascotte.
 - **Fleurs** aux vainqueurs des finales et des concours. **Wave light** sur les 400m et plus (temps à fournir).
 - **Plateau du 22/12** : 400m H 6 pour 8 places, 600m 1 sur 6, 800m H 8 + lièvre, 1500m H 9 + lièvre,
   60m haies 12 H et 12 F pour 16 places, triples 8 et 8, 800m F 7 + lièvre, 1500m F 10 + lièvre,
-  **3000m F 11 + lièvre (10 prévues)**, poids 4.
+  **3000m F 11 + lièvre (10 prévues)** : tout le monde est présenté, soit 12 personnes en 2' (10" chacune), poids 4.
 
 ### Triples sauts : femmes et hommes en alternance
 
@@ -114,7 +115,6 @@ Le conducteur livré garde l'horaire officiel. Les heures d'appel et de banettes
 
 - Triples sauts : confirmer les 60" par saut avec le jury ; alternance aussi pour les triples B ?
 - Déroulé validé des cérémonies (représentant de la Préfecture à confirmer) et durée de la clôture.
-- Lumière : poursuites (à quels moments ?) et moment du retour de la lumière avant le départ.
 - Jeux concours, durée exacte des 3 animations, heure d'ouverture des portes.
 - Temps de wave light ; ITW en plus des finales de haies.
 - Horaire définitif (finales jeunes de haies à espacer, annoncé par l'organisation).
